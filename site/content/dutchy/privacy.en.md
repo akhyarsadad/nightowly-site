@@ -80,6 +80,8 @@ If something about a question seems wrong, you can report it at your answer with
 
 In the app you can post an idea, a mistake or a question to a public feedback board on our website (nightowly.dev/dutchy/feedback), where others vote and comment. Your post and comments are public once we have read them, under a random name such as ‘Vrolijke Tulp’, never your own. No account and no email address are asked. To count a vote once, your browser keeps a random code; our server keeps only a scrambled form of it, plus a scrambled form of your network address for one day, against spam. Ask us by email and we remove a post or comment of yours.
 
+Now and then, after a lesson, the app asks how it went: thumbs up or down, and after a thumb down what was wrong and an optional line. Your answer goes to our server, without your name or any account, and only we read it.
+
 ## Cookies and tracking
 
 Dutchy sets no cookies and contains no advertising or tracking code: nobody follows you through Dutchy across other apps or websites. The usage statistics above keep, only after your yes, their random install number and their queue in the app’s storage, only for our own figures. The lessons are inside the app itself; it does not fetch them from the internet. The network traffic is: the purchase check under Payments, the usage statistics when they are on, your phone’s speech recognition when that works online, the AI features when you use them (with Owly’s voice, see AI check and Owly), and the voices for A2 to C2 if you download them (see Text to speech).
