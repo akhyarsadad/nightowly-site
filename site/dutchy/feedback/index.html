@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dutchy Feedback</title>
+<meta name="description" content="Ideas, mistakes and questions about Dutchy, in public: post one, vote for the ones you want, and see what is planned.">
+<meta name="theme-color" content="#0e1126">
+<link rel="icon" href="../img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../dutchy.css">
+<link rel="canonical" href="{{SITE_URL}}/dutchy/feedback/">
+<link rel="alternate" hreflang="en" href="{{SITE_URL}}/dutchy/feedback/">
+<link rel="alternate" hreflang="nl" href="{{SITE_URL}}/dutchy/nl/feedback/">
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../">
+      <img src="../img/icon-256.webp" alt="" width="34" height="34">
+      Dutchy
+    </a>
+    <nav class="nav" aria-label="Dutchy">
+      <a href="../#features">Features</a>
+      <a href="../#plans">Plans</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../support/">Support</a>
+      <a href="./" aria-current="page">Feedback</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../terms/">Terms</a>
+      <a class="lang-switch" href="../nl/feedback/" hreflang="nl" lang="nl">Nederlands</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="doc">
+  <div class="wrap">
+    <article>
+      <h1>Feedback</h1>
+      <p>Tell me what Dutchy should do better, or what is wrong. Vote for the ideas you want most. I read everything, and I post it here once I have.</p>
+      <section id="board" class="board" aria-labelledby="board-h">
+        <h2 id="board-h" class="sr-only">Feedback</h2>
+        <div class="board-head">
+          <button type="button" class="button primary board-open">Share an idea</button>
+          <form class="board-form" hidden>
+            <fieldset><legend>What is it?</legend><label><input type="radio" name="kind" value="idee" checked> Idea</label><label><input type="radio" name="kind" value="fout"> Mistake</label><label><input type="radio" name="kind" value="vraag"> Question</label></fieldset>
+            <label class="board-field"><span>Title</span><input name="title" required minlength="4" maxlength="120"></label>
+            <label class="board-field"><span>Explain <small>Which screen or unit, and what you expected.</small></span><textarea name="body" rows="5" maxlength="2000"></textarea></label>
+            <label class="board-field"><span>Your name <small>Optional. Shown with your post.</small></span><input name="name" maxlength="40" autocomplete="nickname"></label>
+            <input class="board-trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="board-actions">
+              <button type="submit" class="button primary">Send</button>
+              <button type="button" class="button secondary board-cancel">Cancel</button>
+            </div>
+            <p class="board-note" role="status"></p>
+            <p class="board-meta">Your post, comments and name are public. No account, no email. See the <a href="../privacy/#sending-feedback">privacy statement</a>.</p>
+          </form>
+        </div>
+        <div class="board-sort" role="group" aria-label="Most votes / Newest">
+          <button type="button" data-sort="top" aria-pressed="true">Most votes</button>
+          <button type="button" data-sort="new" aria-pressed="false">Newest</button>
+        </div>
+        <p class="board-status" role="status"></p>
+        <ul class="board-list"></ul>
+      </section>
+      <script type="application/json" id="board-text">{"locale": "en-GB", "loading": "Loading…", "empty": "Nothing here yet. Be the first.", "vote": "Vote", "voteOne": "vote", "voteMany": "votes", "reply": "Reply", "commentOne": "comment", "commentMany": "comments", "commentLabel": "Your reply", "nameLabel": "Your name (optional)", "sendComment": "Reply", "anonymous": "Anonymous", "thanksPost": "Thank you! It appears here once I have read it.", "thanksComment": "Thank you! Your reply appears once I have read it.", "kinds": {"idee": "Idea", "fout": "Mistake", "vraag": "Question"}, "statuses": {"open": "Open", "planned": "Planned", "done": "Done"}, "errors": {"offline": "The board could not be reached. Check your connection and try again.", "daily_limit": "That is enough for today from this connection. Try again tomorrow.", "too_short": "Write a little more, please.", "not_found": "This post is no longer here.", "failed": "Something went wrong. Try again."}}</script>
+      <script src="board.js" defer></script>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Dutchy by <a href="../../">night owly</a></span>
+    <nav aria-label="Footer">
+      <a href="../privacy/">Privacy statement</a>
+      <a href="../terms/">Terms of use</a>
+      <a href="../support/">Support</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

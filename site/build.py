@@ -114,7 +114,7 @@ TEMPLATE = """<!doctype html>
       <a href="{home}#features">{nav_features}</a>
       <a href="{home}#plans">{nav_plans}</a>
       <a href="{home}#faq">{nav_faq}</a>
-      <a href="../support/">{nav_support}</a>
+      <a href="../support/">{nav_support}</a>{nav_feedback}
       <a href="../privacy/"{privacy_current}>{nav_privacy}</a>
       <a href="../terms/"{terms_current}>{nav_terms}</a>{lang_switch}
     </nav>
@@ -227,6 +227,7 @@ def render(page: dict) -> str:
         nav_plans=labels[1],
         nav_faq=labels[2],
         nav_support=labels[3],
+        nav_feedback='\n      <a href="../feedback/">Feedback</a>' if page["app"] == "dutchy" else "",
         nav_privacy=labels[4],
         nav_terms=labels[5],
         privacy_current=' aria-current="page"' if page["nav"] == "privacy" else "",

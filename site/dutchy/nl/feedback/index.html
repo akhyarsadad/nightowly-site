@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="nl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dutchy Feedback</title>
+<meta name="description" content="Ideeën, fouten en vragen over Dutchy, openbaar: deel er een, stem op wat je wilt en zie wat gepland is.">
+<meta name="theme-color" content="#0e1126">
+<link rel="icon" href="../../img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../../img/icon-180.png">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../dutchy.css">
+<link rel="canonical" href="{{SITE_URL}}/dutchy/nl/feedback/">
+<link rel="alternate" hreflang="en" href="{{SITE_URL}}/dutchy/feedback/">
+<link rel="alternate" hreflang="nl" href="{{SITE_URL}}/dutchy/nl/feedback/">
+<link rel="stylesheet" href="../../feedback/board.css">
+</head>
+<body>
+<a class="skip" href="#main">Ga naar de inhoud</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../">
+      <img src="../../img/icon-256.webp" alt="" width="34" height="34">
+      Dutchy
+    </a>
+    <nav class="nav" aria-label="Dutchy">
+      <a href="../#features">Functies</a>
+      <a href="../#plans">Abonnement</a>
+      <a href="../#faq">Vragen</a>
+      <a href="../support/">Support</a>
+      <a href="./" aria-current="page">Feedback</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../terms/">Voorwaarden</a>
+      <a class="lang-switch" href="../../feedback/" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="doc">
+  <div class="wrap">
+    <article>
+      <h1>Feedback</h1>
+      <p>Vertel wat Dutchy beter moet doen, of wat er fout is. Stem op de ideeën die je het liefst wilt. Ik lees alles, en zet het hier zodra ik het gelezen heb.</p>
+      <section id="board" class="board" aria-labelledby="board-h">
+        <h2 id="board-h" class="sr-only">Feedback</h2>
+        <div class="board-head">
+          <button type="button" class="button primary board-open">Deel een idee</button>
+          <form class="board-form" hidden>
+            <fieldset><legend>Wat is het?</legend><label><input type="radio" name="kind" value="idee" checked> Idee</label><label><input type="radio" name="kind" value="fout"> Fout</label><label><input type="radio" name="kind" value="vraag"> Vraag</label></fieldset>
+            <label class="board-field"><span>Titel</span><input name="title" required minlength="4" maxlength="120"></label>
+            <label class="board-field"><span>Uitleg <small>Welk scherm of welke unit, en wat je verwachtte.</small></span><textarea name="body" rows="5" maxlength="2000"></textarea></label>
+            <label class="board-field"><span>Je naam <small>Mag leeg. Staat bij je bericht.</small></span><input name="name" maxlength="40" autocomplete="nickname"></label>
+            <input class="board-trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="board-actions">
+              <button type="submit" class="button primary">Versturen</button>
+              <button type="button" class="button secondary board-cancel">Annuleren</button>
+            </div>
+            <p class="board-note" role="status"></p>
+            <p class="board-meta">Je bericht, reacties en naam zijn openbaar. Geen account, geen e-mail. Zie de <a href="../privacy/#feedback-sturen">privacyverklaring</a>.</p>
+          </form>
+        </div>
+        <div class="board-sort" role="group" aria-label="Meeste stemmen / Nieuwste">
+          <button type="button" data-sort="top" aria-pressed="true">Meeste stemmen</button>
+          <button type="button" data-sort="new" aria-pressed="false">Nieuwste</button>
+        </div>
+        <p class="board-status" role="status"></p>
+        <ul class="board-list"></ul>
+      </section>
+      <script type="application/json" id="board-text">{"locale": "nl-NL", "loading": "Laden…", "empty": "Nog niets. Wees de eerste.", "vote": "Stem", "voteOne": "stem", "voteMany": "stemmen", "reply": "Reageren", "commentOne": "reactie", "commentMany": "reacties", "commentLabel": "Je reactie", "nameLabel": "Je naam (mag leeg)", "sendComment": "Reageren", "anonymous": "Anoniem", "thanksPost": "Dank je! Het staat hier zodra ik het gelezen heb.", "thanksComment": "Dank je! Je reactie staat hier zodra ik hem gelezen heb.", "kinds": {"idee": "Idee", "fout": "Fout", "vraag": "Vraag"}, "statuses": {"open": "Open", "planned": "Gepland", "done": "Klaar"}, "errors": {"offline": "Het bord is niet bereikbaar. Controleer je verbinding en probeer het opnieuw.", "daily_limit": "Genoeg voor vandaag vanaf deze verbinding. Probeer het morgen.", "too_short": "Schrijf er iets meer bij.", "not_found": "Dit bericht is er niet meer.", "failed": "Er ging iets mis. Probeer het opnieuw."}}</script>
+      <script src="../../feedback/board.js" defer></script>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Dutchy van <a href="../../../" lang="en">night owly</a></span>
+    <nav aria-label="Footer">
+      <a href="../privacy/">Privacyverklaring</a>
+      <a href="../terms/">Gebruiksvoorwaarden</a>
+      <a href="../support/">Support</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
