@@ -1,6 +1,6 @@
 # Gebruiksvoorwaarden
 
-*Laatst bijgewerkt: 14 november 2026*
+*Laatst bijgewerkt: 28 november 2026*
 
 ## Wie Dutchy aanbiedt
 
@@ -16,7 +16,7 @@ Er is geen account. Je hoeft je nergens voor te registreren en je geeft ons geen
 
 ## Wat gratis is
 
-Het hele A1-niveau is gratis, samen met het woordenboek, de zinnengids, de grammaticanaslag, de uitspraakgids, de schrijfhulp en de niveautest. Die blijven gratis.
+Alle lessen en gesprekken van A1 zijn gratis, en het eerste hoofdstuk van het verhaal, samen met het woordenboek, de zinnengids, de grammaticanaslag, de uitspraakgids, de schrijfhulp en de niveautest. Die blijven gratis.
 
 Er zitten geen advertenties in de app en er is geen versie met advertenties.
 
@@ -31,6 +31,20 @@ Het abonnement verlengt automatisch met drie maanden, tenzij je minstens 24 uur 
 Opzeggen doe je in de instellingen van je App Store- of Google Play-account, niet in Dutchy. Wij kunnen je abonnement niet voor je stopzetten, omdat wij het niet beheren.
 
 Je aankoop loopt via Apple of Google. Hun voorwaarden gelden voor de betaling zelf, en restituties lopen ook via hen.
+
+## AI-beoordeling en Owly
+
+De AI-beoordeling van je antwoorden en de gesprekken met Owly komen van een AI. Die kan zich vergissen. Gebruik de beoordeling om te leren, niet als uitslag van een echt examen. Klopt iets niet, gebruik dan "Meld deze beoordeling".
+
+Met Dutchy Volledig laat je in elke periode van 7 dagen 5 schrijf- of spreekantwoorden nakijken door AI; schrijven en spreken tellen samen. Zonder Dutchy Volledig kun je het één keer proberen, en daarna niet meer. Met Owly kun je elke dag 10 gesprekken voeren.
+
+Heb je Dutchy Volledig, dan kun je met tulpen iets extra nemen: een extra AI-beoordeling kost 10 tulpen (hoogstens 3 per 7 dagen) en een extra gesprek met Owly kost 5 tulpen (hoogstens 5 per 7 dagen). Een extra gesprek geldt voor de dag waarop je het neemt.
+
+Tulpen verdien je in de app door te oefenen. Je kunt ze niet kopen, ze hebben geen geldwaarde en je kunt ze niet inwisselen voor geld. Dutchy verkoopt geen AI-credits of ander tegoed voor AI.
+
+De aantallen en prijzen hierboven kunnen veranderen. Wat nu geldt, zie je altijd in de app, bij Jij → AI-gebruik.
+
+Om de AI voor iedereen werkend en betaalbaar te houden, heeft onze server ook een daglimiet, en is een gesprek niet eindeloos lang. Kan de AI niet antwoorden, dan telt dat niet mee.
 
 ## Wat je met de app mag doen
 

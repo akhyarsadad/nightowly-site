@@ -1,6 +1,6 @@
 # Terms of Use
 
-*Last updated: 14 November 2026*
+*Last updated: 28 November 2026*
 
 ## Who provides Dutchy
 
@@ -16,7 +16,7 @@ There is no account. You do not register for anything and you give us no name or
 
 ## What is free
 
-The whole of A1 is free, along with the dictionary, the phrasebook, the grammar reference, the pronunciation guide, the writing desk and the placement test. Those stay free.
+All A1 lessons and conversations are free, and the first chapter of the story, along with the dictionary, the phrasebook, the grammar reference, the pronunciation guide, the writing desk and the placement test. Those stay free.
 
 There are no adverts in the app and there is no advert-supported version.
 
@@ -31,6 +31,20 @@ The subscription renews automatically for another three months unless you cancel
 You cancel in your App Store or Google Play account settings, not in Dutchy. We cannot cancel it for you, because we do not manage it.
 
 Your purchase goes through Apple or Google. Their terms govern the payment itself, and refunds go through them.
+
+## AI check and Owly
+
+The AI check of your answers and the conversations with Owly come from an AI. It can be wrong. Use the check to learn, not as the result of a real exam. If something is off, use "Meld deze beoordeling" (report this check).
+
+With Dutchy Volledig you can have 5 written or spoken answers checked by AI in any 7-day period; writing and speaking count together. Without Dutchy Volledig you can try it once, and not again after that. You can have 10 conversations with Owly every day.
+
+With Dutchy Volledig you can use tulpen (tulips) for a little extra: an extra AI check costs 10 tulpen (at most 3 per 7 days) and an extra conversation with Owly costs 5 tulpen (at most 5 per 7 days). An extra conversation is for the day you take it.
+
+You earn tulpen in the app by practising. You cannot buy them, they have no cash value and they cannot be exchanged for money. Dutchy does not sell AI credits or any other balance for AI.
+
+The numbers and prices above may change. The app always shows what applies now, under Jij → AI-gebruik.
+
+To keep the AI working and affordable for everyone, our server also has a daily limit, and a conversation has a maximum length. If the AI cannot answer, that does not count.
 
 ## What you may do with the app
 

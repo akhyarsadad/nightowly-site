@@ -1,10 +1,10 @@
 # Privacy Statement
 
-*Last updated: 21 November 2026*
+*Last updated: 28 November 2026*
 
 ## The short version
 
-Dutchy has no account and no adverts, and does not track you across other apps or websites. Your progress, notes and word lists live on your own device. What the app sends: usage statistics including screen recordings, without your name, but only if you say yes (below; you can turn them off again in Settings at any time), the purchase check under Payments, and your phone’s speech recognition when that works online.
+Dutchy has no account and no adverts, and does not track you across other apps or websites. Your progress, notes and word lists live on your own device. What the app sends: usage statistics including screen recordings with all text hidden, without your name, but only if you say yes (below; you can turn them off again in Settings at any time), the purchase check under Payments, your phone’s speech recognition when that works online, and, only when you use AI and agreed to it, your answers to the AI service (see AI check and Owly).
 
 Two things deserve an honest explanation, and they are below: speech recognition does not always happen on your device, and the app sends usage statistics to PostHog.
 
@@ -22,9 +22,15 @@ Dutchy itself records nothing and keeps no audio, not even briefly.
 
 Dutchy reads Dutch aloud with recordings of a natural voice. The recordings for A1 are inside the app. Those for A2 to C2 are downloaded only if you choose to, from our website (nightowly.dev, which is hosted by GitHub). During such a download GitHub sees your IP address, as with any visit to a website; nothing about you or your progress is sent along. Where there is no recording, Dutchy uses your device's own voices. Some platforms also offer cloud voices; you choose which voice to use in Settings, where the local ones are marked.
 
-## AI feedback
+## AI check and Owly
 
-In Examen you can have a writing or speaking answer checked by AI. That happens only when you ask for it, and the first time Dutchy asks for your consent first. The task and your text (for speaking: what your phone heard) then go through our server at Cloudflare to the AI service that does the checking. The app names that service and its country before you agree, and asks again if the service changes. At present it is Claude by Anthropic, in the United States: a country outside the EU where your data may be less protected than here, which is why we ask for your explicit consent. What Anthropic does with the text falls under their commercial terms. Your name, your progress and your install number are not sent. Our server does not keep your text; it only counts how many checks there are per day, per network address as a code that lasts one day. For each check it sends PostHog (see Usage statistics) technical data only: which AI model, how long it took, how much text went in and came out, and whether it worked; never the task, your text or the feedback. Do not put real personal details in a text you have checked.
+Dutchy uses AI in three places: in Examen you have a writing or speaking answer checked; in Spreken you hold a conversation with Owly and answer an exam question; and in Praat met Owly you speak freely and Owly gives feedback. That happens only when you start it yourself, and the first time Dutchy asks for your consent first. The task and your text (for speaking: what your phone heard) then go through our server at Cloudflare to the AI service. In a conversation with Owly, each turn also sends the conversation so far (your lines and Owly's), with the topic and the words you are practising, so that Owly can answer. The app names that service and its country before you agree, and asks again if the service changes. At present it is Claude by Anthropic, in the United States: a country outside the EU where your data may be less protected than here, which is why we ask for your explicit consent. What Anthropic does with the text falls under their commercial terms. Your name, your progress and your install number are not sent. Our server does not keep your text or your conversations; it only counts how many requests there are per day, per network address as a code that lasts one day, and per conversation (under a random conversation number) how many replies Owly gave and how long the AI took. For each check it sends PostHog (see Usage statistics) technical data only: which AI model, how long it took, how much text went in and came out, and whether it worked; never the task, your text or the feedback. Do not put real personal details in a text you have checked.
+
+Dutchy sells no AI credits now. If we ever turn them on, the app also sends your restore code with every AI request: a random code like DUTCHY-ABCD-EFGH-JKLM-NPQR, with no name or email address. Our server keeps only your balance per code (bought, used, and the monthly credits of Dutchy Volledig), never what you wrote or said. The same code is the number RevenueCat knows your purchases by. You keep the code yourself; anyone who has it can use your credits.
+
+Owly can also speak its replies in a natural voice. When that is on, our server sends only the text of Owly's reply (not your text) to Google's speech service (Google Cloud Text-to-Speech), which turns it into sound. If Owly repeats something you said, that is part of the text. Google handles that text under its commercial terms; we do not keep the audio.
+
+Legal basis for the AI: your explicit consent (GDPR Article 6(1)(a), and Article 49(1)(a) for the transfer outside the EU). You withdraw it by no longer using the AI features; the app then sends nothing more. If you ever had a balance under a restore code and want us to erase it, email us the code; the balance is then gone.
 
 ## What is stored on your device
 
@@ -36,13 +42,13 @@ You can export all of it to a file and erase all of it, both from Settings. Eras
 
 ## Usage statistics
 
-Only if you say yes to the question ‘Help je Dutchy beter maken?’, which the app asks on first use, does it send data about its use to PostHog. Say no, or close the question, and nothing is sent and the app does not even load PostHog. What for: to see where the course works and where people get stuck. The data goes to PostHog (PostHog, Inc., United States), a product analytics service. We use PostHog’s EU environment, which stores the data in the EU (Frankfurt). There are five kinds. First, short notes of what happens: the app opened; you finished the introduction, a lesson, a review or a round, with how many were right first time and how much XP; you started or ended a practice exam; you saw the subscription screen or subscribed; the app asked the store for a rating; or you gave a thumbs up or down after a lesson. Second, automatically: which screens you open, how long you stay on them, where you tap and scroll (also for heatmaps: maps of where on a screen people tap), with the text on buttons and links. Third, screen recordings: a recording of what happens on the app’s screen, so we can see where someone gets stuck. What you type into text fields is masked in those recordings and not recorded. Recordings are kept for 30 days. Fourth, technical data: error reports, including from the app’s console, how fast screens load and how long the app’s network requests take. Fifth, if we ever run one: short in-app surveys, which you may skip; your answers then go to PostHog.
+Only if you say yes to the question ‘Help je Dutchy beter maken?’, which the app asks on first use, does it send data about its use to PostHog. Say no, or close the question, and nothing is sent and the app does not even load PostHog. What for: to see where the course works and where people get stuck. The data goes to PostHog (PostHog, Inc., United States), a product analytics service. We use PostHog’s EU environment, which stores the data in the EU (Frankfurt). There are five kinds. First, short notes of what happens: the app opened; you finished the introduction, a lesson, a review or a round, with how many were right first time and how much XP; you started or ended a practice exam; you saw the subscription screen or subscribed; the app asked the store for a rating; or you gave a thumbs up or down after a lesson. Second, automatically: which screens you open, how long you stay on them, where you tap and scroll (also for heatmaps: maps of where on a screen people tap), without the text of buttons or links. Third, screen recordings: a recording of the screen’s layout and of where you tap and scroll, so we can see where someone gets stuck. All text is hidden in those recordings: the app’s own text, what you type and what you answer are not recorded. Recordings are kept for 30 days. Fourth, technical data: error reports, including from the app’s console, how fast screens load and how long the app’s network requests take. Fifth, if we ever run one: short in-app surveys, which you may skip; your answers then go to PostHog.
 
-Each note carries the app version, the kind of device (iPhone, Android or web) with its operating system, screen size and language setting, your level, whether you subscribe, and a random number made for this install. PostHog keeps a profile under that number with your level, whether you subscribe, the app version and the kind of device, so we can see how far people get. If you entered a creator’s code (or came through a link with one), it is there too, so we know through whom people find Dutchy. Never your name or your email address, and apart from what a screen recording shows never your answers, your notes, your word lists or your texts. After a thumbs down you may type a short comment yourself; it is sent with it, so please leave personal details out.
+Each note carries the app version, the kind of device (iPhone, Android or web) with its operating system, screen size and language setting, your level, whether you subscribe, and a random number made for this install. PostHog keeps a profile under that number with your level, whether you subscribe, the app version and the kind of device, so we can see how far people get. If you entered a creator’s code (or came through a link with one), it is there too, so we know through whom people find Dutchy. Never your name or your email address, and never your answers, your notes, your word lists or your texts. After a thumbs down you may type a short comment yourself; it is sent with it, so please leave personal details out.
 
 Like any server you connect to, PostHog sees your IP address. PostHog derives a rough location from it, the country and the city, and adds it to the notes. The app never asks for your precise location.
 
-Legal basis: your consent (GDPR Article 6(1)(a), and Article 11.7a of the Dutch Telecommunications Act). You withdraw it as easily as you gave it: Settings → Je gegevens en back-up → Help Dutchy beter maken. The app then sends no more statistics, and anything still waiting is dropped. What was already sent, we delete on request (see Your rights).
+Legal basis: your consent (GDPR Article 6(1)(a), and Article 11.7a of the Dutch Telecommunications Act). You withdraw it as easily as you gave it: Settings → Je gegevens → Help Dutchy beter maken. The app then sends no more statistics, and anything still waiting is dropped. What was already sent, we delete on request (see Your rights).
 
 PostHog handles this data only to provide its service to us, under its data processing terms, and keeps it for as long as we use its service. PostHog’s own policy: https://posthog.com/privacy
 
@@ -56,7 +62,7 @@ This happens when the app starts or comes back on screen, when you open the subs
 
 Legal basis (GDPR): performing the agreement with you, which is the subscription you take, and our legitimate interest in catching fake receipts and keeping purchase figures.
 
-RevenueCat handles this data only to provide its service to us, under its data processing terms. Apart from the speech recognition and the usage statistics described above, no company other than RevenueCat and Apple or Google gets data from the app. RevenueCat processes the data in the United States; transfers from the EU, the UK and other places with rules on sending data abroad rely on the safeguards set out in its data processing terms. RevenueCat keeps the data for as long as we use its service, or until you ask for it to be deleted, under its own retention terms. RevenueCat’s own policy: https://www.revenuecat.com/privacy/
+RevenueCat handles this data only to provide its service to us, under its data processing terms. Apart from the speech recognition, the AI features and the usage statistics described above, no company other than RevenueCat and Apple or Google gets data from the app. RevenueCat processes the data in the United States; transfers from the EU, the UK and other places with rules on sending data abroad rely on the safeguards set out in its data processing terms. RevenueCat keeps the data for as long as we use its service, or until you ask for it to be deleted, under its own retention terms. RevenueCat’s own policy: https://www.revenuecat.com/privacy/
 
 A purchase belongs to your App Store or Google Play account. The “Aankopen herstellen” (Restore purchases) button on the subscription screen asks the store for your purchases and links them to this install. You do not sign in to Dutchy for this.
 
@@ -74,13 +80,13 @@ If something about a question seems wrong, you can report it at your answer with
 
 ## Cookies and tracking
 
-Dutchy sets no cookies and contains no advertising or tracking code: nobody follows you through Dutchy across other apps or websites. The usage statistics above keep, only after your yes, their random install number and their queue in the app’s storage, only for our own figures. The app loads no course content from the internet while you use it: the whole course is in the file you downloaded. The network traffic is the purchase check under Payments, the usage statistics when they are on, and your phone’s speech recognition when that works online.
+Dutchy sets no cookies and contains no advertising or tracking code: nobody follows you through Dutchy across other apps or websites. The usage statistics above keep, only after your yes, their random install number and their queue in the app’s storage, only for our own figures. The lessons are inside the app itself; it does not fetch them from the internet. The network traffic is: the purchase check under Payments, the usage statistics when they are on, your phone’s speech recognition when that works online, the AI features when you use them (with Owly’s voice, see AI check and Owly), and the voices for A2 to C2 if you download them (see Text to speech).
 
 Instead of a cookie banner, the app asks on first use whether you want to share the statistics. Yes and no carry equal weight; without a yes nothing is stored or sent.
 
 ## Children
 
-Dutchy is meant for adults (18 and over) and is listed that way in the app stores. The app asks nobody for a name, email address or other details. All that is sent is the purchase check under Payments and, after your yes, the usage statistics. If you know a child used the app and shared data, email us and we will delete it.
+Dutchy is meant for adults (18 and over) and is listed that way in the app stores. The app asks nobody for a name, email address or other details. All that is sent is the purchase check under Payments and, after your yes, the usage statistics and what you send to the AI. If you know a child used the app and shared data, email us and we will delete it.
 
 ## Your rights
 
@@ -92,7 +98,7 @@ To have RevenueCat delete the purchase records about your install, email us whic
 
 You can always complain to the Dutch Data Protection Authority (Autoriteit Persoonsgegevens, autoriteitpersoonsgegevens.nl) or to the supervisory authority in your own country.
 
-If you still have a question, or think something in this statement is wrong, get in touch at the address below.
+If you still have a question, or think something in this statement is wrong, email nightowlyyyy@gmail.com.
 
 ## Who provides Dutchy
 
