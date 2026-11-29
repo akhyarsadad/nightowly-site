@@ -1,6 +1,6 @@
 # Privacyverklaring
 
-*Laatst bijgewerkt: 28 november 2026*
+*Laatst bijgewerkt: 29 november 2026*
 
 ## De korte versie
 
@@ -77,6 +77,8 @@ In Instellingen kun je een kort rapport sturen dat laat zien waar je in de cursu
 Je ziet de volledige inhoud voordat je iets verstuurt, en dit rapport verstuurt de app niet uit zichzelf: je stuurt het zelf via je eigen mail- of deelvenster. Doe je dat niet, dan gebeurt er niets.
 
 Klopt er iets niet aan een vraag, dan kun je dat bij je antwoord melden met het vlaggetje. Dan opent je eigen mailapp met een bericht aan ons, met de vraag, je antwoord, wat er volgens jou mis is en de appversie. Ook dat verstuur je zelf.
+
+Op de website staat een openbaar feedbackbord (nightowly.dev/dutchy/feedback). Wat je daar plaatst, je reacties en de naam die je opgeeft, als je dat doet, zijn openbaar zodra wij ze gelezen hebben. We vragen geen account en geen e-mailadres. Om een stem maar één keer te tellen, bewaart je browser een willekeurige code; onze server bewaart daarvan alleen een versleutelde vorm, plus een versleutelde vorm van je netwerkadres voor één dag, tegen spam. Vraag het ons per e-mail en we halen een bericht of reactie van je weg.
 
 ## Cookies en tracking
 
