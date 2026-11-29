@@ -69,3 +69,4 @@
 .doc .board .board-title { font-size: 1.2rem; line-height: 1.3; margin: 0; }
 .doc .board-main { gap: 6px; }
 .doc .board-comment-form { margin-top: 8px; }
+.board-me { margin: 0; color: var(--muted); }

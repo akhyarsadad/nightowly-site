@@ -50,14 +50,14 @@
             <fieldset><legend>What is it?</legend><label><input type="radio" name="kind" value="idee" checked> Idea</label><label><input type="radio" name="kind" value="fout"> Mistake</label><label><input type="radio" name="kind" value="vraag"> Question</label></fieldset>
             <label class="board-field"><span>Title</span><input name="title" required minlength="4" maxlength="120"></label>
             <label class="board-field"><span>Explain <small>Which screen or unit, and what you expected.</small></span><textarea name="body" rows="5" maxlength="2000"></textarea></label>
-            <label class="board-field"><span>Your name <small>Optional. Shown with your post.</small></span><input name="name" maxlength="40" autocomplete="nickname"></label>
+            <p class="board-me">You post as <b>…</b></p>
             <input class="board-trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="board-actions">
               <button type="submit" class="button primary">Send</button>
               <button type="button" class="button secondary board-cancel">Cancel</button>
             </div>
             <p class="board-note" role="status"></p>
-            <p class="board-meta">Your post, comments and name are public. No account, no email. See the <a href="../privacy/#sending-feedback">privacy statement</a>.</p>
+            <p class="board-meta">Your post and comments are public, under your random name. No account, no email. See the <a href="../privacy/#sending-feedback">privacy statement</a>.</p>
           </form>
         </div>
         <div class="board-sort" role="group" aria-label="Most votes / Newest">
@@ -67,7 +67,7 @@
         <p class="board-status" role="status"></p>
         <ul class="board-list"></ul>
       </section>
-      <script type="application/json" id="board-text">{"locale": "en-GB", "loading": "Loading…", "empty": "Nothing here yet. Be the first.", "vote": "Vote", "voteOne": "vote", "voteMany": "votes", "reply": "Reply", "commentOne": "comment", "commentMany": "comments", "commentLabel": "Your reply", "nameLabel": "Your name (optional)", "sendComment": "Reply", "anonymous": "Anonymous", "thanksPost": "Thank you! It appears here once I have read it.", "thanksComment": "Thank you! Your reply appears once I have read it.", "kinds": {"idee": "Idea", "fout": "Mistake", "vraag": "Question"}, "statuses": {"open": "Open", "planned": "Planned", "done": "Done"}, "errors": {"offline": "The board could not be reached. Check your connection and try again.", "daily_limit": "That is enough for today from this connection. Try again tomorrow.", "too_short": "Write a little more, please.", "not_found": "This post is no longer here.", "failed": "Something went wrong. Try again."}}</script>
+      <script type="application/json" id="board-text">{"locale": "en-GB", "loading": "Loading…", "empty": "Nothing here yet. Be the first.", "vote": "Vote", "voteOne": "vote", "voteMany": "votes", "reply": "Reply", "commentOne": "comment", "commentMany": "comments", "commentLabel": "Your reply", "sendComment": "Reply", "anonymous": "Anonymous Owl", "thanksPost": "Thank you! It appears here once I have read it.", "thanksComment": "Thank you! Your reply appears once I have read it.", "kinds": {"idee": "Idea", "fout": "Mistake", "vraag": "Question"}, "statuses": {"open": "Open", "planned": "Planned", "done": "Done"}, "errors": {"offline": "The board could not be reached. Check your connection and try again.", "daily_limit": "That is enough for today from this connection. Try again tomorrow.", "too_short": "Write a little more, please.", "not_found": "This post is no longer here.", "failed": "Something went wrong. Try again."}, "meLabel": "You post as"}</script>
       <script src="board.js" defer></script>
     </article>
   </div>
