@@ -60,4 +60,4 @@ continuing to use the app after a change means you accept the updated terms.
 
 ## Contact
 
-Questions or problems: email **nightowlyyyy@gmail.com**.
+Questions or problems: email **hallo@nightowly.dev**.

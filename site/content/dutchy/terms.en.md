@@ -6,7 +6,7 @@
 
 Dutchy is provided by **night owly**, an individual developer, who is responsible for this text and for the data described in it.
 
-Email: nightowlyyyy@gmail.com
+Email: hallo@nightowly.dev
 
 ## What this covers
 
@@ -80,4 +80,4 @@ These terms are governed by Dutch law.
 
 ## Contact
 
-Questions about this text or about the app: nightowlyyyy@gmail.com
+Questions about this text or about the app: hallo@nightowly.dev

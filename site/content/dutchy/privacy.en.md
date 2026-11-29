@@ -102,14 +102,14 @@ To have RevenueCat delete the purchase records about your install, email us whic
 
 You can always complain to the Dutch Data Protection Authority (Autoriteit Persoonsgegevens, autoriteitpersoonsgegevens.nl) or to the supervisory authority in your own country.
 
-If you still have a question, or think something in this statement is wrong, email nightowlyyyy@gmail.com.
+If you still have a question, or think something in this statement is wrong, email hallo@nightowly.dev.
 
 ## Who provides Dutchy
 
 Dutchy is provided by **night owly**, an individual developer, who is responsible for this text and for the data described in it.
 
-Email: nightowlyyyy@gmail.com
+Email: hallo@nightowly.dev
 
 ## Contact
 
-Questions about this text or about the app: nightowlyyyy@gmail.com
+Questions about this text or about the app: hallo@nightowly.dev

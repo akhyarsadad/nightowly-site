@@ -4,7 +4,7 @@ _Last updated: 1 November 2026_
 
 APrompter is a teleprompter app made by **night owly**, an individual developer ("the
 developer"), who is responsible for this policy and for the data described in it. Privacy
-questions and requests: **nightowlyyyy@gmail.com**.
+questions and requests: **hallo@nightowly.dev**.
 
 Short version: **APrompter never sends your scripts or videos anywhere. There is no account,
 no sign-in, no ads and no tracking, and the app contains no analytics or crash-reporting tools;
@@ -144,7 +144,7 @@ doesn't ask anyone, including children, for names, emails or other personal deta
 data APrompter itself sends off the phone is the purchase information described under
 "APrompter Unlimited", used as described there and never to identify, track or advertise to
 anyone. If you're under 18, ask a parent or guardian before buying APrompter Unlimited. If you
-believe a child under 13 has bought it, email nightowlyyyy@gmail.com and the records will be
+believe a child under 13 has bought it, email hallo@nightowly.dev and the records will be
 deleted.
 
 ## Why this data is used
@@ -168,7 +168,7 @@ them in your Google or Apple account's backup settings. Videos in your gallery a
 the gallery app.
 
 **Purchase records:** you can ask for a copy of them, or for them to be corrected, deleted or no
-longer used, wherever you live. Email nightowlyyyy@gmail.com with the subject "My APrompter
+longer used, wherever you live. Email hallo@nightowly.dev with the subject "My APrompter
 data", the store you bought in and the order number from the store's receipt email (Google
 Play: it starts with "GPA."; App Store: the Order ID). The app never shows its identifier, so
 the order number is how your records are found; if you never bought anything, the developer has
@@ -186,5 +186,5 @@ top.
 
 ## Contact
 
-Privacy questions, requests and complaints: **nightowlyyyy@gmail.com**. Emails are used only to
+Privacy questions, requests and complaints: **hallo@nightowly.dev**. Emails are used only to
 answer you and are deleted once the matter is closed. Bugs and ideas can go to the same address.

@@ -102,14 +102,14 @@ Wil je dat RevenueCat de aankoopgegevens over je installatie verwijdert, mail on
 
 Je kunt altijd een klacht indienen bij de Autoriteit Persoonsgegevens (autoriteitpersoonsgegevens.nl) of bij de toezichthouder in jouw land.
 
-Heb je toch een vraag, of denk je dat er iets niet klopt aan deze verklaring, mail dan naar nightowlyyyy@gmail.com.
+Heb je toch een vraag, of denk je dat er iets niet klopt aan deze verklaring, mail dan naar hallo@nightowly.dev.
 
 ## Wie Dutchy aanbiedt
 
 Dutchy wordt aangeboden door **night owly**, een individuele ontwikkelaar, die verantwoordelijk is voor deze tekst en voor de gegevens die erin worden beschreven.
 
-E-mail: nightowlyyyy@gmail.com
+E-mail: hallo@nightowly.dev
 
 ## Contact
 
-Vragen over deze tekst of over de app: nightowlyyyy@gmail.com
+Vragen over deze tekst of over de app: hallo@nightowly.dev
