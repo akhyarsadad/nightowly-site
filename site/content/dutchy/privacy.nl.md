@@ -78,7 +78,7 @@ Je ziet de volledige inhoud voordat je iets verstuurt, en dit rapport verstuurt 
 
 Klopt er iets niet aan een vraag, dan kun je dat bij je antwoord melden met het vlaggetje. Dan opent je eigen mailapp met een bericht aan ons, met de vraag, je antwoord, wat er volgens jou mis is en de appversie. Ook dat verstuur je zelf.
 
-Op de website staat een openbaar feedbackbord (nightowly.dev/dutchy/feedback). Wat je daar plaatst en je reacties zijn openbaar zodra wij ze gelezen hebben, onder een willekeurige naam zoals ‘Vrolijke Tulp’, nooit je eigen naam. We vragen geen account en geen e-mailadres. Om een stem maar één keer te tellen, bewaart je browser een willekeurige code; onze server bewaart daarvan alleen een versleutelde vorm, plus een versleutelde vorm van je netwerkadres voor één dag, tegen spam. Vraag het ons per e-mail en we halen een bericht of reactie van je weg.
+In de app kun je een idee, fout of vraag plaatsen op een openbaar feedbackbord op onze website (nightowly.dev/dutchy/feedback), waar anderen stemmen en reageren. Je bericht en reacties zijn openbaar zodra wij ze gelezen hebben, onder een willekeurige naam zoals ‘Vrolijke Tulp’, nooit je eigen naam. We vragen geen account en geen e-mailadres. Om een stem maar één keer te tellen, bewaart je browser een willekeurige code; onze server bewaart daarvan alleen een versleutelde vorm, plus een versleutelde vorm van je netwerkadres voor één dag, tegen spam. Vraag het ons per e-mail en we halen een bericht of reactie van je weg.
 
 ## Cookies en tracking
 
