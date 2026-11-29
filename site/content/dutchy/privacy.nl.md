@@ -80,6 +80,8 @@ Klopt er iets niet aan een vraag, dan kun je dat bij je antwoord melden met het 
 
 In de app kun je een idee, fout of vraag plaatsen op een openbaar feedbackbord op onze website (nightowly.dev/dutchy/feedback), waar anderen stemmen en reageren. Je bericht en reacties zijn openbaar zodra wij ze gelezen hebben, onder een willekeurige naam zoals ‘Vrolijke Tulp’, nooit je eigen naam. We vragen geen account en geen e-mailadres. Om een stem maar één keer te tellen, bewaart je browser een willekeurige code; onze server bewaart daarvan alleen een versleutelde vorm, plus een versleutelde vorm van je netwerkadres voor één dag, tegen spam. Vraag het ons per e-mail en we halen een bericht of reactie van je weg.
 
+Af en toe vraagt de app na een les hoe het ging: duim omhoog of omlaag, en na een duim omlaag wat er mis was en een regel als je wilt. Je antwoord gaat naar onze server, zonder je naam of een account, en alleen wij lezen het.
+
 ## Cookies en tracking
 
 Dutchy plaatst geen cookies en bevat geen advertentie- of trackingcode: niemand volgt je via Dutchy over andere apps of websites. De gebruiksstatistieken hierboven bewaren, alleen na je ja, hun willekeurige installatienummer en hun wachtrij in de opslag van de app, alleen voor onze eigen cijfers. De lessen zitten in de app zelf; de app haalt ze niet van internet. Het netwerkverkeer is: de aankoopcontrole onder Betalingen, de gebruiksstatistieken als die aan staan, de spraakherkenning van je telefoon als die online werkt, de AI-functies als je die gebruikt (met de stem van Owly, zie AI-beoordeling en Owly), en de stemmen voor A2 tot en met C2 als je die downloadt (zie Voorlezen).
