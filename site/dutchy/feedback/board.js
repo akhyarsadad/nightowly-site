@@ -3,8 +3,9 @@
  * question; others vote and comment. The store is Dutchy's server (akhyarsadad/dutchy,
  * worker/src/board.ts): nothing shows before the owner has read it.
  *
- * No account: this browser keeps a random voter token (localStorage), which the server keeps only
- * as a salted hash, so a vote counts once and can be taken back. All text is set with textContent.
+ * No account, no name: everyone is anonymous, shown with a random cute name the server makes from the
+ * voter token ('Vrolijke Stroopwafel'), the same on all of this browser's posts and comments. This
+ * browser keeps that token (localStorage); the server keeps it only as a salted hash. All text is set with textContent.
  * The page's words come from <script type="application/json" id="board-text"> (English and Dutch).
  */
 (function () {
@@ -130,6 +131,14 @@
     return t
   }
 
+  // "You post as Vrolijke Stroopwafel": the name the server gave this browser.
+  var myName = ''
+  function me() {
+    var m = el('p', 'board-me')
+    m.append(T.meLabel + ' ', el('b', '', myName || '…'))
+    return m
+  }
+
   function commentForm(p) {
     var f = el('form', 'board-comment-form')
     var body = el('textarea')
@@ -137,18 +146,14 @@
     body.required = true
     body.maxLength = 1000
     body.rows = 3
-    var name = el('input')
-    name.name = 'name'
-    name.maxLength = 40
-    name.autocomplete = 'nickname'
     var go = el('button', 'button secondary', T.sendComment)
     var note = el('p', 'board-note')
     note.setAttribute('role', 'status')
-    f.append(field(T.commentLabel, body), field(T.nameLabel, name), trap(), go, note)
+    f.append(field(T.commentLabel, body), me(), trap(), go, note)
     f.onsubmit = function (e) {
       e.preventDefault()
       go.disabled = true
-      send('/comment', { id: p.id, body: body.value, name: name.value, website: f.elements.namedItem('website').value }).then(function (r) {
+      send('/comment', { id: p.id, body: body.value, website: f.elements.namedItem('website').value }).then(function (r) {
         go.disabled = false
         if (!r.ok) return (note.textContent = errorText(r.error))
         body.value = ''
@@ -165,6 +170,8 @@
       .then(function (d) {
         if (!d.ok) throw new Error('board')
         posts = d.posts
+        myName = d.me || ''
+        root.querySelectorAll('.board-me b').forEach(function (b) { b.textContent = myName })
         say('')
         render()
       })
@@ -188,7 +195,7 @@
     var note = form.querySelector('.board-note')
     go.disabled = true
     var v = function (n) { return form.elements.namedItem(n).value }
-    send('', { kind: v('kind'), title: v('title'), body: v('body'), name: v('name'), website: v('website') }).then(function (r) {
+    send('', { kind: v('kind'), title: v('title'), body: v('body'), website: v('website') }).then(function (r) {
       go.disabled = false
       if (!r.ok) return (note.textContent = errorText(r.error))
       form.reset()

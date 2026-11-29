@@ -78,7 +78,7 @@ You see the whole thing before sending, and the app does not send this report on
 
 If something about a question seems wrong, you can report it at your answer with the little flag. That opens your own mail app with a message to us: the question, your answer, what you think is wrong and the app version. You send that yourself too.
 
-On the website there is a public feedback board (nightowly.dev/dutchy/feedback). What you post there, your comments and the name you give, if any, are public once we have read them. No account and no email address are asked. To count a vote once, your browser keeps a random code; our server keeps only a scrambled form of it, plus a scrambled form of your network address for one day, against spam. Ask us by email and we remove a post or comment of yours.
+On the website there is a public feedback board (nightowly.dev/dutchy/feedback). What you post there and your comments are public once we have read them, under a random name such as ‘Vrolijke Tulp’, never your own. No account and no email address are asked. To count a vote once, your browser keeps a random code; our server keeps only a scrambled form of it, plus a scrambled form of your network address for one day, against spam. Ask us by email and we remove a post or comment of yours.
 
 ## Cookies and tracking
 

@@ -50,14 +50,14 @@
             <fieldset><legend>Wat is het?</legend><label><input type="radio" name="kind" value="idee" checked> Idee</label><label><input type="radio" name="kind" value="fout"> Fout</label><label><input type="radio" name="kind" value="vraag"> Vraag</label></fieldset>
             <label class="board-field"><span>Titel</span><input name="title" required minlength="4" maxlength="120"></label>
             <label class="board-field"><span>Uitleg <small>Welk scherm of welke unit, en wat je verwachtte.</small></span><textarea name="body" rows="5" maxlength="2000"></textarea></label>
-            <label class="board-field"><span>Je naam <small>Mag leeg. Staat bij je bericht.</small></span><input name="name" maxlength="40" autocomplete="nickname"></label>
+            <p class="board-me">Je plaatst als <b>…</b></p>
             <input class="board-trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="board-actions">
               <button type="submit" class="button primary">Versturen</button>
               <button type="button" class="button secondary board-cancel">Annuleren</button>
             </div>
             <p class="board-note" role="status"></p>
-            <p class="board-meta">Je bericht, reacties en naam zijn openbaar. Geen account, geen e-mail. Zie de <a href="../privacy/#feedback-sturen">privacyverklaring</a>.</p>
+            <p class="board-meta">Je bericht en reacties zijn openbaar, onder je willekeurige naam. Geen account, geen e-mail. Zie de <a href="../privacy/#feedback-sturen">privacyverklaring</a>.</p>
           </form>
         </div>
         <div class="board-sort" role="group" aria-label="Meeste stemmen / Nieuwste">
@@ -67,7 +67,7 @@
         <p class="board-status" role="status"></p>
         <ul class="board-list"></ul>
       </section>
-      <script type="application/json" id="board-text">{"locale": "nl-NL", "loading": "Laden…", "empty": "Nog niets. Wees de eerste.", "vote": "Stem", "voteOne": "stem", "voteMany": "stemmen", "reply": "Reageren", "commentOne": "reactie", "commentMany": "reacties", "commentLabel": "Je reactie", "nameLabel": "Je naam (mag leeg)", "sendComment": "Reageren", "anonymous": "Anoniem", "thanksPost": "Dank je! Het staat hier zodra ik het gelezen heb.", "thanksComment": "Dank je! Je reactie staat hier zodra ik hem gelezen heb.", "kinds": {"idee": "Idee", "fout": "Fout", "vraag": "Vraag"}, "statuses": {"open": "Open", "planned": "Gepland", "done": "Klaar"}, "errors": {"offline": "Het bord is niet bereikbaar. Controleer je verbinding en probeer het opnieuw.", "daily_limit": "Genoeg voor vandaag vanaf deze verbinding. Probeer het morgen.", "too_short": "Schrijf er iets meer bij.", "not_found": "Dit bericht is er niet meer.", "failed": "Er ging iets mis. Probeer het opnieuw."}}</script>
+      <script type="application/json" id="board-text">{"locale": "nl-NL", "loading": "Laden…", "empty": "Nog niets. Wees de eerste.", "vote": "Stem", "voteOne": "stem", "voteMany": "stemmen", "reply": "Reageren", "commentOne": "reactie", "commentMany": "reacties", "commentLabel": "Je reactie", "sendComment": "Reageren", "anonymous": "Anonieme Uil", "thanksPost": "Dank je! Het staat hier zodra ik het gelezen heb.", "thanksComment": "Dank je! Je reactie staat hier zodra ik hem gelezen heb.", "kinds": {"idee": "Idee", "fout": "Fout", "vraag": "Vraag"}, "statuses": {"open": "Open", "planned": "Gepland", "done": "Klaar"}, "errors": {"offline": "Het bord is niet bereikbaar. Controleer je verbinding en probeer het opnieuw.", "daily_limit": "Genoeg voor vandaag vanaf deze verbinding. Probeer het morgen.", "too_short": "Schrijf er iets meer bij.", "not_found": "Dit bericht is er niet meer.", "failed": "Er ging iets mis. Probeer het opnieuw."}, "meLabel": "Je plaatst als"}</script>
       <script src="../../feedback/board.js" defer></script>
     </article>
   </div>
