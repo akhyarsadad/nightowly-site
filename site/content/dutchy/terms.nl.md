@@ -6,7 +6,7 @@
 
 Dutchy wordt aangeboden door **night owly**, een individuele ontwikkelaar, die verantwoordelijk is voor deze tekst en voor de gegevens die erin worden beschreven.
 
-E-mail: nightowlyyyy@gmail.com
+E-mail: hallo@nightowly.dev
 
 ## Waar dit over gaat
 
@@ -80,4 +80,4 @@ Op deze voorwaarden is Nederlands recht van toepassing.
 
 ## Contact
 
-Vragen over deze tekst of over de app: nightowlyyyy@gmail.com
+Vragen over deze tekst of over de app: hallo@nightowly.dev
