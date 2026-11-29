@@ -1,6 +1,6 @@
 /*
  * Dutchy's public feedback board (the owner, 29 Nov 2026). Learners post an idea, a mistake or a
- * question; others vote and comment. The store is Dutchy's server (akhyarsadad/dutchy,
+ * question from the app; here everyone reads, votes and comments. The store is Dutchy's server (akhyarsadad/dutchy,
  * worker/src/board.ts): nothing shows before the owner has read it.
  *
  * No account, no name: everyone is anonymous, shown with a random cute name the server makes from the
@@ -15,8 +15,6 @@
   var root = document.getElementById('board')
   var listEl = root.querySelector('.board-list')
   var statusEl = root.querySelector('.board-status')
-  var form = root.querySelector('.board-form')
-  var openBtn = root.querySelector('.board-open')
   var posts = []
   var sort = 'top'
 
@@ -178,30 +176,8 @@
       .catch(function () { say(T.errors.offline) })
   }
 
-  // One main button: it opens the form, which then takes its place.
-  openBtn.onclick = function () {
-    openBtn.hidden = true
-    form.hidden = false
-    form.querySelector('[name=title]').focus()
-  }
-  form.querySelector('.board-cancel').onclick = function () {
-    form.hidden = true
-    openBtn.hidden = false
-    openBtn.focus()
-  }
-  form.onsubmit = function (e) {
-    e.preventDefault()
-    var go = form.querySelector('[type=submit]')
-    var note = form.querySelector('.board-note')
-    go.disabled = true
-    var v = function (n) { return form.elements.namedItem(n).value }
-    send('', { kind: v('kind'), title: v('title'), body: v('body'), website: v('website') }).then(function (r) {
-      go.disabled = false
-      if (!r.ok) return (note.textContent = errorText(r.error))
-      form.reset()
-      note.textContent = T.thanksPost
-    })
-  }
+  // New posts come from the app only (Instellingen > Feedback geven > Deel een idee): the server refuses
+  // one from here, so the page has no form for them. Votes and comments stay on the web.
 
   root.querySelectorAll('.board-sort button').forEach(function (b) {
     b.onclick = function () {
