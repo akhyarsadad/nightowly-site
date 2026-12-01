@@ -6,6 +6,8 @@
 
 Dutchy is provided by **night owly**, an individual developer, who is responsible for this text and for the data described in it.
 
+Dutch trade register (KvK): 42238203
+
 Email: hallo@nightowly.dev
 
 ## What this covers
