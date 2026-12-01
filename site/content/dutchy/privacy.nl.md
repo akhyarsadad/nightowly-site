@@ -108,6 +108,8 @@ Heb je toch een vraag, of denk je dat er iets niet klopt aan deze verklaring, ma
 
 Dutchy wordt aangeboden door **night owly**, een individuele ontwikkelaar, die verantwoordelijk is voor deze tekst en voor de gegevens die erin worden beschreven.
 
+KvK-nummer: 42238203
+
 E-mail: hallo@nightowly.dev
 
 ## Contact
