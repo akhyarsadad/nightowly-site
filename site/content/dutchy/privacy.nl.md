@@ -4,7 +4,7 @@
 
 ## De korte versie
 
-Dutchy heeft geen advertenties, een account is niet nodig (inloggen met Google of Apple kan, voor een back-up), en volgt je niet over andere apps of websites. Je voortgang, je aantekeningen en je woordenlijsten staan op je eigen apparaat. Wat de app verstuurt: gebruiksstatistieken met schermopnames waarin alle tekst is afgeschermd, zonder je naam, maar alleen als je daar ja op zegt (hieronder; altijd weer uit te zetten in Instellingen), de aankoopcontrole onder Betalingen, de spraakherkenning van je telefoon als die online werkt, en, alleen als je AI gebruikt en daar akkoord op gaf, je antwoorden naar de AI-dienst (zie AI-beoordeling en Owly).
+Dutchy heeft geen advertenties, vraagt geen account (inloggen met Google of Apple kan, voor een back-up), en volgt je niet over andere apps of websites heen. Je voortgang, je aantekeningen en je woordenlijsten staan op je eigen apparaat. Wat de app verstuurt: gebruiksstatistieken met schermopnames waarin alle tekst is afgeschermd, zonder je naam, maar alleen als je daar ja op zegt (hieronder; altijd weer uit te zetten in Instellingen), de aankoopcontrole onder Betalingen, de spraakherkenning van je telefoon als die online werkt, en, alleen als je AI gebruikt en daar akkoord op gaf, je antwoorden naar de AI-dienst (zie AI-beoordeling en Owly).
 
 Twee dingen verdienen een eerlijke uitleg, en die staan hieronder: spraakherkenning gebeurt niet altijd op je toestel, en de app stuurt gebruiksstatistieken naar PostHog.
 
@@ -28,7 +28,7 @@ Op drie plekken werkt Dutchy met AI: in Examen laat je een schrijf- of spreekant
 
 Dutchy verkoopt nu geen AI-credits. Zetten we ze ooit aan, dan stuurt de app bij elke AI-vraag ook je herstelcode mee: een willekeurige code als DUTCHY-ABCD-EFGH-JKLM-NPQR, zonder naam of e-mailadres. Onze server houdt per code alleen je tegoed bij (gekocht, gebruikt en het maandtegoed van Dutchy Volledig), nooit wat je schreef of zei. Dezelfde code is het nummer waarmee RevenueCat je aankopen kent. Je bewaart de code zelf; wie hem heeft, kan je credits gebruiken.
 
-Owly kan zijn antwoorden ook uitspreken met een natuurlijke stem. Als die aan staat, stuurt onze server alleen de tekst van Owlys antwoord (niet jouw tekst) naar de spraakdienst van Google (Google Cloud Text-to-Speech), die er geluid van maakt. Herhaalt Owly iets wat jij zei, dan zit dat in die tekst. Google verwerkt die tekst onder zijn voorwaarden voor zakelijke klanten; wij bewaren het geluid niet.
+Owly kan zijn antwoorden ook uitspreken met een natuurlijke stem. Als die aan staat, stuurt onze server alleen de tekst van Owly's antwoord (niet jouw tekst) naar de spraakdienst van Google (Google Cloud Text-to-Speech), die er geluid van maakt. Herhaalt Owly iets wat jij zei, dan zit dat in die tekst. Google verwerkt die tekst onder zijn voorwaarden voor zakelijke klanten; wij bewaren het geluid niet.
 
 Grondslag voor de AI: je uitdrukkelijke toestemming (AVG artikel 6 lid 1 onder a en artikel 49 lid 1 onder a voor de doorgifte buiten de EU). Je trekt die in door de AI-functies niet meer te gebruiken; de app stuurt dan niets meer. Heb je ooit een tegoed bij een herstelcode gehad en wil je dat we het wissen, mail ons de code; daarna is het tegoed weg.
 
@@ -96,7 +96,7 @@ Af en toe vraagt de app na een les hoe het ging: duim omhoog of omlaag, en na ee
 
 ## Cookies en tracking
 
-Dutchy plaatst geen cookies en bevat geen advertentie- of trackingcode: niemand volgt je via Dutchy over andere apps of websites. De gebruiksstatistieken hierboven bewaren, alleen na je ja, hun willekeurige installatienummer en hun wachtrij in de opslag van de app, alleen voor onze eigen cijfers. De lessen zitten in de app zelf; de app haalt ze niet van internet. Het netwerkverkeer is: de aankoopcontrole onder Betalingen, de gebruiksstatistieken als die aan staan, de spraakherkenning van je telefoon als die online werkt, de AI-functies als je die gebruikt (met de stem van Owly, zie AI-beoordeling en Owly), en de stemmen voor A2 tot en met C2 als je die downloadt (zie Voorlezen).
+Dutchy plaatst geen cookies en bevat geen advertentie- of trackingcode: niemand volgt je via Dutchy over andere apps of websites heen. De gebruiksstatistieken hierboven bewaren, alleen na je ja, hun willekeurige installatienummer en hun wachtrij in de opslag van de app, alleen voor onze eigen cijfers. De lessen zitten in de app zelf; de app haalt ze niet van internet. Het netwerkverkeer is: de aankoopcontrole onder Betalingen, de gebruiksstatistieken als die aan staan, de spraakherkenning van je telefoon als die online werkt, de AI-functies als je die gebruikt (met de stem van Owly, zie AI-beoordeling en Owly), en de stemmen voor A2 tot en met C2 als je die downloadt (zie Voorlezen).
 
 In plaats van een cookiemelding vraagt de app bij het eerste gebruik of je de statistieken wilt delen. Ja en nee wegen even zwaar; zonder ja wordt er niets opgeslagen of verstuurd.
 

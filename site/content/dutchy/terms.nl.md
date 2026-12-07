@@ -40,7 +40,7 @@ De AI-beoordeling van je antwoorden en de gesprekken met Owly komen van een AI. 
 
 Met Dutchy Volledig laat je in elke periode van 7 dagen 5 schrijf- of spreekantwoorden nakijken door AI; schrijven en spreken tellen samen. Zonder Dutchy Volledig kun je het één keer proberen, en daarna niet meer. Met Owly kun je elke dag 10 gesprekken voeren.
 
-Heb je Dutchy Volledig, dan kun je met tulpen iets extra nemen: een extra AI-beoordeling kost 10 tulpen (hoogstens 3 per 7 dagen) en een extra gesprek met Owly kost 5 tulpen (hoogstens 5 per 7 dagen). Een extra gesprek geldt voor de dag waarop je het neemt.
+Heb je Dutchy Volledig, dan kun je met tulpen iets extra's nemen: een extra AI-beoordeling kost 10 tulpen (hoogstens 3 per 7 dagen) en een extra gesprek met Owly kost 5 tulpen (hoogstens 5 per 7 dagen). Een extra gesprek geldt voor de dag waarop je het neemt.
 
 Tulpen verdien je in de app door te oefenen. Je kunt ze niet kopen, ze hebben geen geldwaarde en je kunt ze niet inwisselen voor geld. Dutchy verkoopt geen AI-credits of ander tegoed voor AI.
 
@@ -66,7 +66,7 @@ De app geeft geen juridisch, medisch of financieel advies. Situaties als de huis
 
 Je voortgang staat op je apparaat en nergens anders. Wij hebben er geen kopie van en kunnen hem dus niet voor je terugzetten.
 
-De app doet wat het kan om hem te beschermen: hij vraagt je browser de opslag niet op te ruimen, bewaart een tweede kopie op je toestel en houdt een momentopname per dag bij. Wis je je browsergegevens of raak je je toestel kwijt zonder export, dan is je voortgang weg. Exporteer daarom af en toe een back-up.
+De app doet wat hij kan om hem te beschermen: hij vraagt je browser de opslag niet op te ruimen, bewaart een tweede kopie op je toestel en houdt een momentopname per dag bij. Wis je je browsergegevens of raak je je toestel kwijt zonder export, dan is je voortgang weg. Exporteer daarom af en toe een back-up.
 
 ## Aansprakelijkheid
 
