@@ -1,6 +1,6 @@
 # Privacyverklaring
 
-*Laatst bijgewerkt: 29 november 2026*
+*Laatst bijgewerkt: 7 december 2026*
 
 ## De korte versie
 
