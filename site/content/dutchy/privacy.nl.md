@@ -4,7 +4,7 @@
 
 ## De korte versie
 
-Dutchy heeft geen account en geen advertenties, en volgt je niet over andere apps of websites. Je voortgang, je aantekeningen en je woordenlijsten staan op je eigen apparaat. Wat de app verstuurt: gebruiksstatistieken met schermopnames waarin alle tekst is afgeschermd, zonder je naam, maar alleen als je daar ja op zegt (hieronder; altijd weer uit te zetten in Instellingen), de aankoopcontrole onder Betalingen, de spraakherkenning van je telefoon als die online werkt, en, alleen als je AI gebruikt en daar akkoord op gaf, je antwoorden naar de AI-dienst (zie AI-beoordeling en Owly).
+Dutchy heeft geen advertenties, een account is niet nodig (inloggen met Google of Apple kan, voor een back-up), en volgt je niet over andere apps of websites. Je voortgang, je aantekeningen en je woordenlijsten staan op je eigen apparaat. Wat de app verstuurt: gebruiksstatistieken met schermopnames waarin alle tekst is afgeschermd, zonder je naam, maar alleen als je daar ja op zegt (hieronder; altijd weer uit te zetten in Instellingen), de aankoopcontrole onder Betalingen, de spraakherkenning van je telefoon als die online werkt, en, alleen als je AI gebruikt en daar akkoord op gaf, je antwoorden naar de AI-dienst (zie AI-beoordeling en Owly).
 
 Twee dingen verdienen een eerlijke uitleg, en die staan hieronder: spraakherkenning gebeurt niet altijd op je toestel, en de app stuurt gebruiksstatistieken naar PostHog.
 
@@ -36,9 +36,21 @@ Grondslag voor de AI: je uitdrukkelijke toestemming (AVG artikel 6 lid 1 onder a
 
 In de opslag van je browser of app bewaart Dutchy: je voortgang en herhalingsschema, je instellingen, je woordenbank en aantekeningen, je geschreven teksten, je uitspraakprofiel per klank, en je naam als je die hebt ingevuld.
 
-Dat blijft daar. Er is geen synchronisatie, geen back-up bij ons, en geen manier waarop wij erbij kunnen. Alleen wat onder Gebruiksstatistieken staat gaat de deur uit, en dat is nooit de inhoud van deze opslag.
+Dat blijft daar. Er is geen back-up bij ons, tenzij je inlogt (zie Inloggen met Google of Apple en back-up), en geen manier waarop wij erbij kunnen. Alleen wat onder Gebruiksstatistieken staat gaat de deur uit, en dat is nooit de inhoud van deze opslag.
 
 Je kunt alles exporteren naar een bestand en alles wissen, allebei vanuit Instellingen. Wissen is direct en definitief.
+
+## Inloggen met Google of Apple en back-up
+
+Inloggen is niet nodig: de hele app werkt zonder. Kies je in Instellingen voor Inloggen met Google (of, op een iPhone, met Apple), dan geeft Google of Apple de app een bewijs dat jij het bent. Onze server bij Cloudflare controleert dat bewijs en maakt er een willekeurig accountnummer van. Je naam, je e-mailadres (ook een verborgen Apple-adres) en je Google- of Apple-nummer bewaren we niet; de app toont je e-mailadres alleen op je telefoon.
+
+Bij dat accountnummer bewaren we je back-up op onze server bij Cloudflare: hetzelfde bestand als Back-up maken (je voortgang, instellingen, woorden, aantekeningen, geschreven teksten en je naam als je die invulde). We houden de laatste drie versies, met hun datum, en niets anders. De app slaat de back-up op na het oefenen en als je op Nu opslaan tikt.
+
+Je aankopen hangen zolang je ingelogd bent aan dit accountnummer bij RevenueCat (zie Betalingen), zodat ze je volgen naar een nieuwe telefoon.
+
+Uitloggen wist niets. Account verwijderen in Instellingen → Account wist meteen alle back-ups bij je account; dat kan ook zonder de app, op de verwijderpagina die we in de store noemen, of per mail. Je voortgang op je telefoon blijft.
+
+Grondslag: de overeenkomst met jou (AVG artikel 6 lid 1 onder b): je vraagt ons je back-up te bewaren.
 
 ## Gebruiksstatistieken
 
@@ -94,7 +106,7 @@ Dutchy is bedoeld voor volwassenen (18 jaar en ouder) en staat zo in de app stor
 
 ## Je rechten
 
-Onder de AVG heb je recht op inzage, correctie, verwijdering, bezwaar, beperking van de verwerking en overdraagbaarheid van je gegevens. Je voortgang bewaren wij niet, dus die rechten oefen je grotendeels zelf uit: exporteren geeft je inzage, en wissen in Instellingen is verwijdering.
+Onder de AVG heb je recht op inzage, correctie, verwijdering, bezwaar, beperking van de verwerking en overdraagbaarheid van je gegevens. Je voortgang bewaren wij niet (alleen je back-up als je inlogt; die wis je met Account verwijderen), dus die rechten oefen je grotendeels zelf uit: exporteren geeft je inzage, en wissen in Instellingen is verwijdering.
 
 De gebruiksstatistieken hangen aan een willekeurig installatienummer, niet aan je naam, dus wij kunnen ze niet per persoon terugvinden. Bezwaar maak je met de schakelaar Help Dutchy beter maken in Instellingen: daarna wordt er niets meer verstuurd.
 
