@@ -1,6 +1,6 @@
 # Privacy Statement
 
-*Last updated: 29 November 2026*
+*Last updated: 7 December 2026*
 
 ## The short version
 
