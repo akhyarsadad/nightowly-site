@@ -4,7 +4,7 @@
 
 ## The short version
 
-Dutchy has no account and no adverts, and does not track you across other apps or websites. Your progress, notes and word lists live on your own device. What the app sends: usage statistics including screen recordings with all text hidden, without your name, but only if you say yes (below; you can turn them off again in Settings at any time), the purchase check under Payments, your phone’s speech recognition when that works online, and, only when you use AI and agreed to it, your answers to the AI service (see AI check and Owly).
+Dutchy has no adverts, needs no account (you can sign in with Google or Apple, for a backup), and does not track you across other apps or websites. Your progress, notes and word lists live on your own device. What the app sends: usage statistics including screen recordings with all text hidden, without your name, but only if you say yes (below; you can turn them off again in Settings at any time), the purchase check under Payments, your phone’s speech recognition when that works online, and, only when you use AI and agreed to it, your answers to the AI service (see AI check and Owly).
 
 Two things deserve an honest explanation, and they are below: speech recognition does not always happen on your device, and the app sends usage statistics to PostHog.
 
@@ -36,9 +36,21 @@ Legal basis for the AI: your explicit consent (GDPR Article 6(1)(a), and Article
 
 In your browser's or app's storage, Dutchy keeps: your progress and review schedule, your settings, your word bank and notes, the texts you have written, your per-sound pronunciation profile, and your name if you entered one.
 
-That stays there. There is no sync, no backup held by us, and no way for us to reach it. Only what Usage statistics lists leaves the device, and that is never the contents of this storage.
+That stays there. There is no backup held by us unless you sign in (see Sign in with Google or Apple and backup), and no way for us to reach it. Only what Usage statistics lists leaves the device, and that is never the contents of this storage.
 
 You can export all of it to a file and erase all of it, both from Settings. Erasing is immediate and final.
+
+## Sign in with Google or Apple and backup
+
+Signing in is not needed: the whole app works without it. If you choose Sign in with Google (or, on an iPhone, with Apple) in Settings, Google or Apple gives the app a proof that it is you. Our server at Cloudflare checks that proof and turns it into a random account number. We do not keep your name, your email address (not even a hidden Apple address) or your Google or Apple number; the app shows your email address only on your phone.
+
+Under that account number we keep your backup on our server at Cloudflare: the same file as Make a backup (your progress, settings, words, notes, written texts and your name if you entered one). We keep the last three versions, with their dates, and nothing else. The app saves the backup after practice and when you tap Save now.
+
+While you are signed in, your purchases belong to this account number at RevenueCat (see Payments), so they follow you to a new phone.
+
+Signing out erases nothing. Delete account in Settings → Account erases every backup under your account at once; you can also do that without the app, on the deletion page we name in the store, or by email. Progress on your phone stays.
+
+Legal basis: our agreement with you (GDPR Article 6(1)(b)): you ask us to keep your backup.
 
 ## Usage statistics
 
@@ -94,7 +106,7 @@ Dutchy is meant for adults (18 and over) and is listed that way in the app store
 
 ## Your rights
 
-Under the GDPR you have rights of access, correction, erasure, objection, restriction and portability. We do not hold your progress, so you exercise most of those rights yourself: export gives you access, and erase in Settings is deletion.
+Under the GDPR you have rights of access, correction, erasure, objection, restriction and portability. We do not hold your progress (only your backup if you sign in; Delete account erases it), so you exercise most of those rights yourself: export gives you access, and erase in Settings is deletion.
 
 The usage statistics hang on a random install number, not on your name, so we cannot look them up per person. You object with the Help Dutchy beter maken switch in Settings: after that nothing more is sent.
 
