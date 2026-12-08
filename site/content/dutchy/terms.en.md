@@ -1,6 +1,6 @@
 # Terms of Use
 
-*Last updated: 28 November 2026*
+*Last updated: 8 December 2026*
 
 ## Who provides Dutchy
 
@@ -14,11 +14,13 @@ Email: hallo@nightowly.dev
 
 Dutchy is a Dutch course that runs on your own device. These terms are between you and the maker of Dutchy, and cover your use of the app and the subscription.
 
-There is no account. You do not register for anything and you give us no name or email address.
+Dutchy is for adults (18 and over).
+
+You do not need an account: the whole app works without one. If you want us to keep a backup of your progress, you can sign in with Google (or, on an iPhone, with Apple); that is optional. We keep no name or email address of yours. You delete your account and its backups yourself in the app: Jij → Account → Account verwijderen (Delete account). What we keep is in the Privacy Statement.
 
 ## What is free
 
-All A1 lessons and conversations are free, and the first chapter of the story, along with the dictionary, the phrasebook, the grammar reference, the pronunciation guide, the writing desk and the placement test. Those stay free.
+All A1 lessons and conversations are free, and the first chapter of the story, along with the dictionary, the phrasebook, the grammar reference, the pronunciation guide, the writing help and the level test. Those stay free.
 
 There are no adverts in the app and there is no advert-supported version.
 
@@ -44,6 +46,8 @@ With Dutchy Volledig you can use tulpen (tulips) for a little extra: an extra AI
 
 You earn tulpen in the app by practising. You cannot buy them, they have no cash value and they cannot be exchanged for money. Dutchy does not sell AI credits or any other balance for AI.
 
+There is also a monthly limit per person: with Dutchy Volledig at most 60 conversations with Owly and 20 AI checks in each 30-day period, counted from your first AI use. When that limit is reached, the AI works again from the date the app shows. A conversation already in progress can be finished, and lessons, exams and words keep working. Extras bought with tulpen do not raise the monthly limit.
+
 The numbers and prices above may change. The app always shows what applies now, under Jij → AI-gebruik.
 
 To keep the AI working and affordable for everyone, our server also has a daily limit, and a conversation has a maximum length. If the AI cannot answer, that does not count.
@@ -58,15 +62,17 @@ The course content — the texts, dialogues, exercises and explanations — belo
 
 Dutchy is a learning tool, not an exam and not a guarantee. The level it reports is an indication; only an official exam establishes your level formally.
 
+The lessons, exercises, example sentences, explanations and practice exams in Dutchy were made with the help of AI and checked by us. They can still contain mistakes. Always double-check what matters to you, such as government rules or exam information, with an official source. If you see a mistake, report it in the app or at hallo@nightowly.dev and we will correct it.
+
 The grammar checker and the pronunciation feedback are rule-based. They miss things. Use them to learn from, not as the final word on a letter that matters.
 
 The app gives no legal, medical or financial advice. Situations like the GP or the municipality appear in it to practise language, not to advise you.
 
 ## Your progress
 
-Your progress lives on your device and nowhere else. We hold no copy of it and so cannot restore it for you.
+Your progress lives on your device. If you are signed in, we also keep a backup under your account, which you can restore when you sign in on another phone. Without signing in we hold no copy and cannot restore your progress for you.
 
-The app does what it can to protect it: it asks your browser not to clear its storage, keeps a second copy on the device, and holds a snapshot of each day. If you clear your browsing data or lose the device without an export, your progress is gone. Export a backup now and then.
+The app does what it can to protect it: it asks your browser not to clear its storage, keeps a second copy on the device, and holds a snapshot of each day. If you clear your browsing data or lose the device without an export and without a backup under your account, your progress is gone. Export a backup now and then.
 
 ## Liability
 

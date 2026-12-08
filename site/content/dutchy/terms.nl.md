@@ -1,6 +1,6 @@
 # Gebruiksvoorwaarden
 
-*Laatst bijgewerkt: 28 november 2026*
+*Laatst bijgewerkt: 8 december 2026*
 
 ## Wie Dutchy aanbiedt
 
@@ -14,7 +14,9 @@ E-mail: hallo@nightowly.dev
 
 Dutchy is een cursus Nederlands die op je eigen apparaat draait. Deze voorwaarden gelden tussen jou en de maker van Dutchy, en gaan over het gebruik van de app en het abonnement.
 
-Er is geen account. Je hoeft je nergens voor te registreren en je geeft ons geen naam of e-mailadres.
+Dutchy is voor volwassenen (18 jaar en ouder).
+
+Een account is niet nodig: de hele app werkt zonder. Wil je dat wij een back-up van je voortgang bewaren, dan kun je inloggen met Google (of, op een iPhone, met Apple); dat is vrijwillig. Wij bewaren daarbij geen naam of e-mailadres van je. Je account en de back-ups erbij verwijder je zelf in de app: Jij → Account → Account verwijderen. Wat we bewaren, staat in de privacyverklaring.
 
 ## Wat gratis is
 
@@ -44,6 +46,8 @@ Heb je Dutchy Volledig, dan kun je met tulpen iets extra's nemen: een extra AI-b
 
 Tulpen verdien je in de app door te oefenen. Je kunt ze niet kopen, ze hebben geen geldwaarde en je kunt ze niet inwisselen voor geld. Dutchy verkoopt geen AI-credits of ander tegoed voor AI.
 
+Daarnaast geldt per persoon een maandgrens: met Dutchy Volledig hoogstens 60 gesprekken met Owly en 20 AI-beoordelingen per periode van 30 dagen, gerekend vanaf je eerste AI-gebruik. Is die grens bereikt, dan werkt de AI weer vanaf de datum die de app laat zien. Een gesprek dat al loopt maak je af, en lessen, examens en woorden werken gewoon door. Extra's met tulpen verhogen de maandgrens niet.
+
 De aantallen en prijzen hierboven kunnen veranderen. Wat nu geldt, zie je altijd in de app, bij Jij → AI-gebruik.
 
 Om de AI voor iedereen werkend en betaalbaar te houden, heeft onze server ook een daglimiet, en is een gesprek niet eindeloos lang. Kan de AI niet antwoorden, dan telt dat niet mee.
@@ -58,15 +62,17 @@ De cursusinhoud — de teksten, dialogen, oefeningen en uitleg — is van de mak
 
 Dutchy is een leermiddel, geen examen en geen garantie. Het niveau dat de app aangeeft is een indicatie; alleen een officieel examen zegt wat je niveau formeel is.
 
+De lessen, oefeningen, voorbeeldzinnen, uitleg en oefenexamens in Dutchy zijn gemaakt met hulp van AI en door ons nagekeken. Er kunnen toch fouten in staan. Controleer wat belangrijk voor je is, bijvoorbeeld regels van de overheid of informatie over het examen, altijd bij een officiële bron. Zie je een fout? Meld hem in de app of via hallo@nightowly.dev; dan passen we hem aan.
+
 De grammaticacontrole en de uitspraakfeedback zijn op regels gebaseerd. Ze missen dingen. Gebruik ze om te leren, niet als eindoordeel over een brief die ertoe doet.
 
 De app geeft geen juridisch, medisch of financieel advies. Situaties als de huisarts of de gemeente komen erin voor om taal te oefenen, niet om je te adviseren.
 
 ## Je voortgang
 
-Je voortgang staat op je apparaat en nergens anders. Wij hebben er geen kopie van en kunnen hem dus niet voor je terugzetten.
+Je voortgang staat op je apparaat. Ben je ingelogd, dan bewaren wij ook een back-up bij je account, en die kun je terugzetten als je op een andere telefoon inlogt. Zonder inloggen hebben wij geen kopie en kunnen we je voortgang niet voor je terugzetten.
 
-De app doet wat hij kan om hem te beschermen: hij vraagt je browser de opslag niet op te ruimen, bewaart een tweede kopie op je toestel en houdt een momentopname per dag bij. Wis je je browsergegevens of raak je je toestel kwijt zonder export, dan is je voortgang weg. Exporteer daarom af en toe een back-up.
+De app doet wat hij kan om hem te beschermen: hij vraagt je browser de opslag niet op te ruimen, bewaart een tweede kopie op je toestel en houdt een momentopname per dag bij. Wis je je browsergegevens of raak je je toestel kwijt zonder export en zonder back-up bij je account, dan is je voortgang weg. Exporteer daarom af en toe een back-up.
 
 ## Aansprakelijkheid
 
