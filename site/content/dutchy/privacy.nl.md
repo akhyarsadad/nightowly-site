@@ -1,16 +1,18 @@
 # Privacyverklaring
 
-*Laatst bijgewerkt: 7 december 2026*
+*Laatst bijgewerkt: 8 december 2026*
 
 ## De korte versie
 
-Dutchy heeft geen advertenties, vraagt geen account (inloggen met Google of Apple kan, voor een back-up), en volgt je niet over andere apps of websites heen. Je voortgang, je aantekeningen en je woordenlijsten staan op je eigen apparaat. Wat de app verstuurt: gebruiksstatistieken met schermopnames waarin alle tekst is afgeschermd, zonder je naam, maar alleen als je daar ja op zegt (hieronder; altijd weer uit te zetten in Instellingen), de aankoopcontrole onder Betalingen, de spraakherkenning van je telefoon als die online werkt, en, alleen als je AI gebruikt en daar akkoord op gaf, je antwoorden naar de AI-dienst (zie AI-beoordeling en Owly).
+Dutchy heeft geen advertenties, vraagt geen account (inloggen met Google of Apple kan, voor een back-up), en volgt je niet over andere apps of websites heen. Je voortgang, je aantekeningen en je woordenlijsten staan op je eigen apparaat. Wat de app verstuurt: gebruiksstatistieken met schermopnames waarin alle tekst is afgeschermd, zonder je naam, maar alleen als je daar ja op zegt (hieronder; altijd weer uit te zetten in Instellingen), de aankoopcontrole onder Betalingen, de spraakherkenning van je telefoon als die online werkt, je back-up naar onze server als je inlogt, en, alleen als je AI gebruikt en daar akkoord op gaf, je antwoorden naar de AI-dienst (zie AI-beoordeling en Owly).
 
 Twee dingen verdienen een eerlijke uitleg, en die staan hieronder: spraakherkenning gebeurt niet altijd op je toestel, en de app stuurt gebruiksstatistieken naar PostHog.
 
 ## Spraakherkenning
 
 Als je een spreekoefening doet, gebruikt Dutchy de spraakherkenning van je browser of besturingssysteem. Dutchy krijgt alleen de tekst terug; wij ontvangen geen audio en slaan niets op.
+
+In een gesprek met Owly hoef je niet per beurt te tikken: als Owly klaar is met praten, gaat de microfoon vanzelf open, en na twee keer stilte op rij pauzeert hij tot je weer tikt. De microfoon luistert alleen zolang zo’n oefening of gesprek open is.
 
 Maar: in een browser sturen Chrome en Safari die audio naar de servers van Google respectievelijk Apple om er tekst van te maken. Dat gebeurt onder hún privacyvoorwaarden, niet de onze.
 
@@ -24,9 +26,9 @@ Dutchy leest Nederlands voor met opnames van een natuurlijke stem. De opnames vo
 
 ## AI-beoordeling en Owly
 
-Op drie plekken werkt Dutchy met AI: in Examen laat je een schrijf- of spreekantwoord nakijken; in Spreken voer je een gesprek met Owly en beantwoord je een examenvraag; en bij Praat met Owly spreek je vrij en geeft Owly feedback. Dat gebeurt alleen als je het zelf start, en de eerste keer vraagt Dutchy eerst je toestemming. Dan gaan de opdracht en jouw tekst (bij spreken: wat je telefoon hoorde) via onze server bij Cloudflare naar de AI-dienst. In een gesprek met Owly gaat bij elke beurt ook het gesprek tot dan toe mee (jouw zinnen en die van Owly), met het onderwerp en de woorden die je oefent, zodat Owly kan antwoorden. De app noemt die dienst en het land voordat je akkoord gaat, en vraagt het opnieuw als de dienst verandert. Nu is dat Claude van Anthropic, in de Verenigde Staten: een land buiten de EU waar je gegevens minder beschermd kunnen zijn dan hier, en daarom vragen we je uitdrukkelijke toestemming. Wat Anthropic met de tekst doet, valt onder hun voorwaarden voor zakelijke klanten. Je naam, je voortgang en je installatienummer gaan niet mee. Onze server bewaart je tekst en je gesprekken niet; hij telt alleen hoeveel vragen er per dag zijn, per netwerkadres als een code die één dag blijft, en per gesprek (onder een willekeurig gespreksnummer) hoeveel antwoorden Owly gaf en hoe lang de AI erover deed. Per controle stuurt hij PostHog (zie Gebruiksstatistieken) alleen technische gegevens: welk AI-model, hoe lang het duurde, hoeveel tekst erin en eruit ging en of het lukte; nooit de opdracht, je tekst of de feedback. Zet geen echte persoonsgegevens in een tekst die je laat nakijken.
+Op drie plekken werkt Dutchy met AI: in Examen laat je een schrijf- of spreekantwoord nakijken; in Spreken voer je een gesprek met Owly en beantwoord je een examenvraag; en bij Praat met Owly spreek je vrij en geeft Owly feedback. Dat gebeurt alleen als je het zelf start, en de eerste keer vraagt Dutchy eerst je toestemming. Dan gaan de opdracht en jouw tekst (bij spreken: wat je telefoon hoorde) via onze server bij Cloudflare naar de AI-dienst. In een gesprek met Owly gaat bij elke beurt ook het gesprek tot dan toe mee (jouw zinnen en die van Owly), met het onderwerp en de woorden die je oefent, zodat Owly kan antwoorden. De app noemt die dienst en het land voordat je akkoord gaat, en vraagt het opnieuw als de dienst verandert. Nu is dat Claude van Anthropic, in de Verenigde Staten: een land buiten de EU waar je gegevens minder beschermd kunnen zijn dan hier, en daarom vragen we je uitdrukkelijke toestemming. Wat Anthropic met de tekst doet, valt onder hun voorwaarden voor zakelijke klanten. Je naam en je voortgang gaan niet mee. Wel stuurt de app bij elke AI-vraag een gebruikerscode mee: je herstelcode, een willekeurige code als DUTCHY-ABCD-EFGH-JKLM-NPQR die de app bij de eerste start maakt, of, als je bent ingelogd, het nummer van je account (zie Inloggen met Google of Apple en back-up). Die code is geen naam en geen e-mailadres; het is hetzelfde willekeurige nummer waarmee RevenueCat je aankopen kent (zie Betalingen). Onze server gebruikt de code om je AI-limieten te tellen (zie de gebruiksvoorwaarden) en om RevenueCat te vragen of je Dutchy Volledig hebt. Onze server bewaart je tekst en je gesprekken niet. Per code bewaart hij alleen wanneer je een AI-beoordeling of een gesprek met Owly begon (alleen de laatste 30 dagen tellen mee), hoeveel dat er in je lopende periode van 30 dagen zijn, hoeveel gratis pogingen je gebruikte, en of je Dutchy Volledig hebt. Verder telt hij hoeveel vragen er per dag zijn, per netwerkadres als een code die één dag blijft, en per gesprek (onder een willekeurig gespreksnummer) hoeveel antwoorden Owly gaf en hoe lang de AI erover deed. En zodat niemand eindeloos gratis kan proberen door de app opnieuw te installeren, bewaart hij bij een gratis poging een versleutelde vorm van je netwerkadres, 30 dagen lang, alleen om die pogingen te tellen. Per controle stuurt hij PostHog (zie Gebruiksstatistieken) alleen technische gegevens: welk AI-model, hoe lang het duurde, hoeveel tekst erin en eruit ging en of het lukte; nooit de opdracht, je tekst of de feedback. Zet geen echte persoonsgegevens in een tekst die je laat nakijken.
 
-Dutchy verkoopt nu geen AI-credits. Zetten we ze ooit aan, dan stuurt de app bij elke AI-vraag ook je herstelcode mee: een willekeurige code als DUTCHY-ABCD-EFGH-JKLM-NPQR, zonder naam of e-mailadres. Onze server houdt per code alleen je tegoed bij (gekocht, gebruikt en het maandtegoed van Dutchy Volledig), nooit wat je schreef of zei. Dezelfde code is het nummer waarmee RevenueCat je aankopen kent. Je bewaart de code zelf; wie hem heeft, kan je credits gebruiken.
+Dutchy verkoopt nu geen AI-credits. Zetten we ze ooit aan, dan houdt onze server bij dezelfde code ook je tegoed bij (gekocht, gebruikt en het maandtegoed van Dutchy Volledig), nooit wat je schreef of zei. Je bewaart de code zelf; wie hem heeft, kan je credits gebruiken.
 
 Owly kan zijn antwoorden ook uitspreken met een natuurlijke stem. Als die aan staat, stuurt onze server alleen de tekst van Owly's antwoord (niet jouw tekst) naar de spraakdienst van Google (Google Cloud Text-to-Speech), die er geluid van maakt. Herhaalt Owly iets wat jij zei, dan zit dat in die tekst. Google verwerkt die tekst onder zijn voorwaarden voor zakelijke klanten; wij bewaren het geluid niet.
 
@@ -42,13 +44,13 @@ Je kunt alles exporteren naar een bestand en alles wissen, allebei vanuit Instel
 
 ## Inloggen met Google of Apple en back-up
 
-Inloggen is niet nodig: de hele app werkt zonder. Kies je in Instellingen voor Inloggen met Google (of, op een iPhone, met Apple), dan geeft Google of Apple de app een bewijs dat jij het bent. Onze server bij Cloudflare controleert dat bewijs en maakt er een willekeurig accountnummer van. Je naam, je e-mailadres (ook een verborgen Apple-adres) en je Google- of Apple-nummer bewaren we niet; de app toont je e-mailadres alleen op je telefoon.
+Inloggen is niet nodig: de hele app werkt zonder. Kies je voor Inloggen met Google (of, op een iPhone, met Apple), dan geeft Google of Apple de app een bewijs dat jij het bent. Onze server bij Cloudflare controleert dat bewijs en maakt er een willekeurig accountnummer van. Je naam, je e-mailadres (ook een verborgen Apple-adres) en je Google- of Apple-nummer bewaren we niet; de app toont je e-mailadres alleen op je telefoon.
 
 Bij dat accountnummer bewaren we je back-up op onze server bij Cloudflare: hetzelfde bestand als Back-up maken (je voortgang, instellingen, woorden, aantekeningen, geschreven teksten en je naam als je die invulde). We houden de laatste drie versies, met hun datum, en niets anders. De app slaat de back-up op na het oefenen en als je op Nu opslaan tikt.
 
 Je aankopen hangen zolang je ingelogd bent aan dit accountnummer bij RevenueCat (zie Betalingen), zodat ze je volgen naar een nieuwe telefoon.
 
-Uitloggen wist niets. Account verwijderen in Instellingen → Account wist meteen alle back-ups bij je account; dat kan ook zonder de app, op de verwijderpagina die we in de store noemen, of per mail. Je voortgang op je telefoon blijft.
+Uitloggen wist niets. Account verwijderen (Jij → Account → Account verwijderen) wist meteen alle back-ups bij je account; dat kan ook zonder de app, op de verwijderpagina die we in de store noemen, of per mail. Je voortgang op je telefoon blijft.
 
 Grondslag: de overeenkomst met jou (AVG artikel 6 lid 1 onder b): je vraagt ons je back-up te bewaren.
 
@@ -74,7 +76,7 @@ Dat gebeurt als de app start of weer op je scherm komt, als je het abonnementssc
 
 Grondslag (AVG): het uitvoeren van de overeenkomst met jou, namelijk het abonnement dat je neemt, en ons gerechtvaardigd belang om valse aankoopbewijzen op te sporen en aankoopcijfers bij te houden.
 
-RevenueCat verwerkt deze gegevens alleen om zijn dienst aan ons te leveren, onder zijn verwerkersvoorwaarden. Behalve voor de spraakherkenning, de AI-functies en de gebruiksstatistieken hierboven krijgen alleen RevenueCat en Apple of Google gegevens van de app. RevenueCat verwerkt ze in de Verenigde Staten; doorgifte vanuit de EU, het Verenigd Koninkrijk en andere plaatsen met regels voor doorgifte naar het buitenland berust op de waarborgen die in zijn verwerkersvoorwaarden staan. RevenueCat bewaart deze gegevens zolang wij zijn dienst gebruiken, of totdat je om verwijdering vraagt, volgens zijn eigen bewaarvoorwaarden. Het eigen beleid van RevenueCat: https://www.revenuecat.com/privacy/
+RevenueCat verwerkt deze gegevens alleen om zijn dienst aan ons te leveren, onder zijn verwerkersvoorwaarden. Behalve voor de spraakherkenning, de AI-functies, het inloggen met je back-up en de gebruiksstatistieken hierboven krijgen alleen RevenueCat en Apple of Google gegevens van de app. RevenueCat verwerkt ze in de Verenigde Staten; doorgifte vanuit de EU, het Verenigd Koninkrijk en andere plaatsen met regels voor doorgifte naar het buitenland berust op de waarborgen die in zijn verwerkersvoorwaarden staan. RevenueCat bewaart deze gegevens zolang wij zijn dienst gebruiken, of totdat je om verwijdering vraagt, volgens zijn eigen bewaarvoorwaarden. Het eigen beleid van RevenueCat: https://www.revenuecat.com/privacy/
 
 Een aankoop hoort bij je App Store- of Google Play-account. Met de knop “Aankopen herstellen” op het abonnementsscherm vraagt de app de store om je aankopen en koppelt ze aan deze installatie. Je logt hiervoor niet in bij Dutchy.
 
@@ -96,13 +98,13 @@ Af en toe vraagt de app na een les hoe het ging: duim omhoog of omlaag, en na ee
 
 ## Cookies en tracking
 
-Dutchy plaatst geen cookies en bevat geen advertentie- of trackingcode: niemand volgt je via Dutchy over andere apps of websites heen. De gebruiksstatistieken hierboven bewaren, alleen na je ja, hun willekeurige installatienummer en hun wachtrij in de opslag van de app, alleen voor onze eigen cijfers. De lessen zitten in de app zelf; de app haalt ze niet van internet. Het netwerkverkeer is: de aankoopcontrole onder Betalingen, de gebruiksstatistieken als die aan staan, de spraakherkenning van je telefoon als die online werkt, de AI-functies als je die gebruikt (met de stem van Owly, zie AI-beoordeling en Owly), en de stemmen voor A2 tot en met C2 als je die downloadt (zie Voorlezen).
+Dutchy plaatst geen cookies en bevat geen advertentie- of trackingcode: niemand volgt je via Dutchy over andere apps of websites heen. De gebruiksstatistieken hierboven bewaren, alleen na je ja, hun willekeurige installatienummer en hun wachtrij in de opslag van de app, alleen voor onze eigen cijfers. De lessen zitten in de app zelf; de app haalt ze niet van internet. Het netwerkverkeer is: de aankoopcontrole onder Betalingen, de gebruiksstatistieken als die aan staan, de spraakherkenning van je telefoon als die online werkt, de AI-functies als je die gebruikt (met de stem van Owly, zie AI-beoordeling en Owly; een scherm met AI vraagt onze server ook vooraf of de AI beschikbaar is, zonder iets van jou mee te sturen), het inloggen en je back-up als je inlogt, en de stemmen voor A2 tot en met C2 als je die downloadt (zie Voorlezen).
 
 In plaats van een cookiemelding vraagt de app bij het eerste gebruik of je de statistieken wilt delen. Ja en nee wegen even zwaar; zonder ja wordt er niets opgeslagen of verstuurd.
 
 ## Kinderen
 
-Dutchy is bedoeld voor volwassenen (18 jaar en ouder) en staat zo in de app stores. De app vraagt van niemand een naam, e-mailadres of andere gegevens. Verstuurd worden alleen de aankoopcontrole onder Betalingen en, na je ja, de gebruiksstatistieken en wat je naar de AI stuurt. Weet je dat een kind de app heeft gebruikt en gegevens heeft gedeeld, mail ons dan; we verwijderen ze.
+Dutchy is bedoeld voor volwassenen (18 jaar en ouder) en staat zo in de app stores. De app vraagt van niemand een naam, e-mailadres of andere gegevens. Verstuurd worden alleen de aankoopcontrole onder Betalingen, je back-up als je inlogt, en, na je ja, de gebruiksstatistieken en wat je naar de AI stuurt. Weet je dat een kind de app heeft gebruikt en gegevens heeft gedeeld, mail ons dan; we verwijderen ze.
 
 ## Je rechten
 
