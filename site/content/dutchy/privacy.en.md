@@ -1,6 +1,6 @@
 # Privacy Statement
 
-*Last updated: 8 December 2026*
+*Last updated: 9 December 2026*
 
 ## The short version
 
@@ -56,7 +56,7 @@ Legal basis: our agreement with you (GDPR Article 6(1)(b)): you ask us to keep y
 
 ## Usage statistics
 
-Only if you say yes to the question ‘Help Dutchy beter maken’, which the app asks on first use, does it send data about its use to PostHog. Say no, or close the question, and nothing is sent and the app does not even load PostHog. What for: to see where the course works and where people get stuck. The data goes to PostHog (PostHog, Inc., United States), a product analytics service. We use PostHog’s EU environment, which stores the data in the EU (Frankfurt). There are five kinds. First, short notes of what happens: the app opened; you finished the introduction, a lesson, a review or a round, with how many were right first time and how much XP; you started or ended a practice exam; you saw the subscription screen or subscribed; the app asked the store for a rating; or you gave a thumbs up or down after a lesson. Second, automatically: which screens you open, how long you stay on them, where you tap and scroll (also for heatmaps: maps of where on a screen people tap), without the text of buttons or links. Third, screen recordings: a recording of the screen’s layout and of where you tap and scroll, so we can see where someone gets stuck. All text is hidden in those recordings: the app’s own text, what you type and what you answer are not recorded. Recordings are kept for 30 days. Fourth, technical data: error reports, including from the app’s console, how fast screens load and how long the app’s network requests take. Fifth, if we ever run one: short in-app surveys, which you may skip; your answers then go to PostHog.
+Only if you say yes to the question ‘Help Dutchy beter maken’, which the app asks after your first lesson, does it send data about its use to PostHog. Say no, or close the question, and nothing is sent and the app does not even load PostHog. What for: to see where the course works and where people get stuck. The data goes to PostHog (PostHog, Inc., United States), a product analytics service. We use PostHog’s EU environment, which stores the data in the EU (Frankfurt). There are five kinds. First, short notes of what happens: the app opened; you finished the introduction, a lesson, a review or a round, with how many were right first time and how much XP; you started or ended a practice exam; you saw the subscription screen or subscribed; the app asked the store for a rating; or you gave a thumbs up or down after a lesson. Second, automatically: which screens you open, how long you stay on them, where you tap and scroll (also for heatmaps: maps of where on a screen people tap), without the text of buttons or links. Third, screen recordings: a recording of the screen’s layout and of where you tap and scroll, so we can see where someone gets stuck. All text is hidden in those recordings: the app’s own text, what you type and what you answer are not recorded. Recordings are kept for 30 days. Fourth, technical data: error reports, including from the app’s console, how fast screens load and how long the app’s network requests take. Fifth, if we ever run one: short in-app surveys, which you may skip; your answers then go to PostHog.
 
 Each note carries the app version, the kind of device (iPhone, Android or web) with its operating system, screen size and language setting, your level, whether you subscribe, and a random number made for this install. PostHog keeps a profile under that number with your level, whether you subscribe, the app version and the kind of device, so we can see how far people get. If you entered a code, for example from a creator (or came through a link with one), it is there too, so we know through whom people find Dutchy. Never your name or your email address, and never your answers, your notes, your word lists or your texts. After a thumbs down you may type a short comment yourself; it is sent with it, so please leave personal details out.
 
@@ -65,6 +65,8 @@ Like any server you connect to, PostHog sees your IP address. PostHog derives a 
 Legal basis: your consent (GDPR Article 6(1)(a), and Article 11.7a of the Dutch Telecommunications Act). You withdraw it as easily as you gave it: Settings → Je gegevens → Help Dutchy beter maken. The app then sends no more statistics, and anything still waiting is dropped. What was already sent, we delete on request (see Your rights).
 
 PostHog handles this data only to provide its service to us, under its data processing terms, and keeps it for as long as we use its service. PostHog’s own policy: https://posthog.com/privacy
+
+Separately, and without PostHog, Dutchy counts how far new users get in the introduction: on each introduction screen and on the first lesson the app sends one bare tally to our own server at Cloudflare, with only the screen’s name, the app version, the kind of device (Android, iPhone or web) and whether it is a test build. No install number, nothing from your device, no cookie, and nothing is stored on your phone. The server keeps only counts per day; your network address counts only as a code that lasts one day, against abuse. That shows us where new users drop out without following anyone. If you said no to ‘Help Dutchy beter maken’, the app does not count you. Legal basis: our legitimate interest in improving the introduction (GDPR Article 6(1)(f)).
 
 ## Payments
 
@@ -100,7 +102,7 @@ Now and then, after a lesson, the app asks how it went: thumbs up or down, and a
 
 Dutchy sets no cookies and contains no advertising or tracking code: nobody follows you through Dutchy across other apps or websites. The usage statistics above keep, only after your yes, their random install number and their queue in the app’s storage, only for our own figures. The lessons are inside the app itself; it does not fetch them from the internet. The network traffic is: the purchase check under Payments, the usage statistics when they are on, your phone’s speech recognition when that works online, the AI features when you use them (with Owly’s voice, see AI check and Owly; a screen with AI also asks our server beforehand whether the AI is available, without sending anything of yours), signing in and your backup if you sign in, and the voices for A2 to C2 if you download them (see Text to speech).
 
-Instead of a cookie banner, the app asks on first use whether you want to share the statistics. Yes and no carry equal weight; without a yes nothing is stored or sent.
+Instead of a cookie banner, the app asks after your first lesson whether you want to share the statistics. Yes and no carry equal weight; without a yes nothing is stored or sent.
 
 ## Children
 
