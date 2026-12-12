@@ -131,6 +131,8 @@
 /* Pay is the one main button: full width on a phone, a comfortable size beside the total on larger screens. */
 @media (max-width: 639px) {
   #gift-pay { width: 100%; }
+  /* The klaar page too: its one main button (copy, retry, back to the gift page) is full width on a phone. */
+  .gift-klaar .actions .button.primary, #gift-copy { width: 100%; justify-content: center; }
 }
 #gift-pay { min-height: 52px; padding-inline: 40px; }
 /* The tick box and its sentence are one 44px+ tap, with the box lined up with the first line of text. */
