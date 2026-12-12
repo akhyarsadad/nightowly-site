@@ -1,6 +1,6 @@
 # Terms of Use
 
-*Last updated: 8 December 2026*
+*Last updated: 12 December 2026*
 
 ## Who provides Dutchy
 
@@ -16,7 +16,7 @@ Dutchy is a Dutch course that runs on your own device. These terms are between y
 
 Dutchy is for adults (18 and over).
 
-You do not need an account: the whole app works without one. If you want us to keep a backup of your progress, you can sign in with Google (or, on an iPhone, with Apple); that is optional. We keep no name or email address of yours. You delete your account and its backups yourself in the app: Jij → Account → Account verwijderen (Delete account). What we keep is in the Privacy Statement.
+You do not need an account: the whole app works without one. If you want us to keep a backup of your progress, you can sign in with Google (or, on an iPhone, with Apple); that is optional. We keep no name or email address of yours, except when you buy a gift code on our website (see Gift codes). You delete your account and its backups yourself in the app: Jij → Account → Account verwijderen (Delete account). What we keep is in the Privacy Statement.
 
 ## What is free
 
@@ -35,6 +35,18 @@ The subscription renews automatically for another three months unless you cancel
 You cancel in your App Store or Google Play account settings, not in Dutchy. We cannot cancel it for you, because we do not manage it.
 
 Your purchase goes through Apple or Google. Their terms govern the payment itself, and refunds go through them.
+
+## Gift codes
+
+You can buy Dutchy Volledig as a gift on nightowly.dev/dutchy/cadeau/. This part applies to that purchase.
+
+- **What you buy.** A gift code for 3, 6 or 12 months of Dutchy Volledig, for €14.99, €27.99 or €54.99. Prices include VAT. You pay once, through Stripe. Nothing renews. A coupon code, if you have one, is entered on the payment page; it lowers the price and has no cash value.
+- **The code.** It is shown on the page after you pay, and we may also email it to the address you gave. You give it to whoever you like. Keep it safe: whoever enters it first gets the months.
+- **Redeeming.** In the app: Instellingen → Cadeaucode (Settings → Gift code). A code works once. Volledig starts when it is redeemed and runs for the months you bought.
+- **Someone who already subscribes.** A gift does not replace a subscription from Google Play or the App Store. The gift months run beside it: they do not pause it, extend it or refund it.
+- **Valid for 12 months.** A code that has not been redeemed 12 months after the purchase expires and cannot be used any more.
+- **Your right of withdrawal.** As a consumer you may withdraw from the purchase within 14 days, without giving a reason. At the purchase you ask us to deliver the code at once and you confirm that your right of withdrawal ends when the code is redeemed. Until it is redeemed, you can still withdraw within those 14 days: email hallo@nightowly.dev with the email address you used. We refund the payment and the code stops working. A code that has been redeemed cannot be refunded.
+- **Who sells it.** night owly, Dutch trade register (KvK) 42238203. A gift code is not a store purchase: Google and Apple are not involved, and a refund goes through us.
 
 ## AI check and Owly
 

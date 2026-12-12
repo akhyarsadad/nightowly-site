@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="nl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Je Dutchy-cadeaucode</title>
+<meta name="description" content="Je Dutchy-cadeaucode, klaar om te geven.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0e1126">
+<link rel="icon" href="../../../img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../../../img/icon-180.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="stylesheet" href="../../../dutchy.css">
+<link rel="stylesheet" href="../../../cadeau/cadeau.css">
+</head>
+<body>
+<a class="skip" href="#main">Ga naar de inhoud</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../">
+      <img src="../../../img/icon-256.webp" alt="" width="34" height="34">
+      Dutchy
+    </a>
+    <nav class="nav" aria-label="Dutchy">
+      <a href="../../#features">Functies</a>
+      <a href="../../#plans">Abonnement</a>
+      <a href="../../#faq">Vragen</a>
+      <a href="../../support/">Support</a>
+      <a href="../../feedback/">Feedback</a>
+      <a href="../../privacy/">Privacy</a>
+      <a href="../../terms/">Voorwaarden</a>
+      <a class="lang-switch" href="../../../cadeau/klaar/" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="doc gift">
+  <div class="wrap">
+    <article id="gift-done">
+      <h1 class="no-print">Je cadeaucode</h1>
+
+      <div id="gift-loading" class="gift-state gift-section" role="status">
+        <p>We controleren je betaling…</p>
+        <p class="gift-muted">Dit duurt een paar seconden. Houd deze pagina open.</p>
+      </div>
+
+      <section id="gift-paid" class="gift-section" hidden aria-labelledby="gift-paid-h">
+        <div class="gift-codebox no-print">
+          <h2 id="gift-paid-h">Bedankt! Hier is je cadeaucode</h2>
+          <p id="gift-code" class="gift-code gift-fill-code"></p>
+          <button id="gift-copy" class="button primary" type="button">Kopieer code</button>
+          <p id="gift-copied" class="gift-copied" role="status"></p>
+          <dl class="gift-facts">
+            <dt>Cadeau</dt><dd>Dutchy Volledig, <span class="gift-fill-months"></span></dd>
+            <dt>Geldig tot</dt><dd class="gift-fill-until"></dd>
+          </dl>
+        </div>
+
+        <h2 class="no-print">Zo geef je hem</h2>
+        <ol class="gift-steps no-print">
+          <li><span><strong>Geef de code</strong>Stuur hem in een bericht, of print de kaart hieronder en geef hem door.</span></li>
+          <li><span><strong>De ander voert hem in de app in</strong>In Dutchy: <em>Instellingen</em> → <em>Cadeaucode</em>. Volledig begint meteen.</span></li>
+        </ol>
+        <p class="gift-muted no-print">Bewaar de code goed: wie hem als eerste invoert, krijgt de maanden. Heeft de ander al Volledig, dan lopen de cadeaumaanden ernaast.</p>
+
+        <h2 class="no-print">Cadeaukaart</h2>
+        <div class="gift-card">
+          <img src="../../../img/icon-256.webp" alt="" width="72" height="72">
+          <p class="gift-card-for">Een cadeau voor jou</p>
+          <p class="gift-card-title">Dutchy Volledig, <span class="gift-fill-months"></span></p>
+          <p class="gift-code gift-fill-code"></p>
+          <p class="gift-card-how">Open Dutchy, ga naar <em>Instellingen</em> → <em>Cadeaucode</em> en typ deze code.</p>
+          <p class="gift-card-until">Geldig tot <span class="gift-fill-until"></span></p>
+          <p class="gift-card-how">nightowly.dev/dutchy</p>
+        </div>
+        <p class="actions no-print"><button id="gift-print" class="button secondary" type="button">Print de kaart</button></p>
+      </section>
+
+      <section id="gift-pending" class="gift-state gift-section" hidden aria-labelledby="gift-pending-h">
+        <h2 id="gift-pending-h">Je betaling is nog niet bevestigd</h2>
+        <p>Dat kan even duren. Controleer het zo opnieuw.</p>
+        <p class="actions"><button class="button primary gift-retry" type="button">Controleer opnieuw</button></p>
+        <p class="gift-muted">Betaald, en na een paar minuten nog niets? Mail <a href="mailto:hallo@nightowly.dev">hallo@nightowly.dev</a> met het e-mailadres dat je gebruikte, dan zoeken we het uit.</p>
+      </section>
+
+      <section id="gift-offline" class="gift-state gift-section" hidden aria-labelledby="gift-offline-h">
+        <h2 id="gift-offline-h">We konden de server niet bereiken</h2>
+        <p>Je betaling is veilig. Controleer je verbinding en probeer het opnieuw.</p>
+        <p class="actions"><button class="button primary gift-retry" type="button">Probeer opnieuw</button></p>
+      </section>
+
+      <section id="gift-missing" class="gift-state gift-section" hidden aria-labelledby="gift-missing-h">
+        <h2 id="gift-missing-h">Deze link is niet compleet</h2>
+        <p>Open de link precies zoals je hem na het betalen kreeg. Wil je een cadeau kopen?</p>
+        <p class="actions"><a class="button primary" href="../">Geef Dutchy cadeau</a></p>
+        <p class="gift-muted">Betaald, en de link kwijt? Mail <a href="mailto:hallo@nightowly.dev">hallo@nightowly.dev</a> met het e-mailadres dat je gebruikte.</p>
+      </section>
+
+      <section id="gift-unknown" class="gift-state gift-section" hidden aria-labelledby="gift-unknown-h">
+        <h2 id="gift-unknown-h">We kennen deze betaling niet</h2>
+        <p>De link klopt misschien niet, of de betaling is niet gelukt. Er is niets afgeschreven als je het betalen niet afrondde.</p>
+        <p class="actions"><a class="button primary" href="../">Geef Dutchy cadeau</a></p>
+        <p class="gift-muted">Vragen? <a href="mailto:hallo@nightowly.dev">hallo@nightowly.dev</a></p>
+      </section>
+
+      <script type="application/json" id="gift-text">{"locale": "nl-NL", "monthOne": "maand", "monthMany": "maanden", "copied": "Gekopieerd", "copyFailed": "Kopiëren lukte niet. Selecteer de code en kopieer hem zelf."}</script>
+      <script src="../../../cadeau/cadeau.js" defer></script>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Dutchy van <a href="../../../../">night owly</a></span>
+    <nav aria-label="Footer">
+      <a href="../../privacy/">Privacyverklaring</a>
+      <a href="../../terms/">Gebruiksvoorwaarden</a>
+      <a href="../../support/">Support</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

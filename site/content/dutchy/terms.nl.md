@@ -1,6 +1,6 @@
 # Gebruiksvoorwaarden
 
-*Laatst bijgewerkt: 8 december 2026*
+*Laatst bijgewerkt: 12 december 2026*
 
 ## Wie Dutchy aanbiedt
 
@@ -16,7 +16,7 @@ Dutchy is een cursus Nederlands die op je eigen apparaat draait. Deze voorwaarde
 
 Dutchy is voor volwassenen (18 jaar en ouder).
 
-Een account is niet nodig: de hele app werkt zonder. Wil je dat wij een back-up van je voortgang bewaren, dan kun je inloggen met Google (of, op een iPhone, met Apple); dat is vrijwillig. Wij bewaren daarbij geen naam of e-mailadres van je. Je account en de back-ups erbij verwijder je zelf in de app: Jij → Account → Account verwijderen. Wat we bewaren, staat in de privacyverklaring.
+Een account is niet nodig: de hele app werkt zonder. Wil je dat wij een back-up van je voortgang bewaren, dan kun je inloggen met Google (of, op een iPhone, met Apple); dat is vrijwillig. Wij bewaren daarbij geen naam of e-mailadres van je, behalve als je op onze website een cadeaucode koopt (zie Cadeaucodes). Je account en de back-ups erbij verwijder je zelf in de app: Jij → Account → Account verwijderen. Wat we bewaren, staat in de privacyverklaring.
 
 ## Wat gratis is
 
@@ -35,6 +35,18 @@ Het abonnement verlengt automatisch met drie maanden, tenzij je minstens 24 uur 
 Opzeggen doe je in de instellingen van je App Store- of Google Play-account, niet in Dutchy. Wij kunnen je abonnement niet voor je stopzetten, omdat wij het niet beheren.
 
 Je aankoop loopt via Apple of Google. Hun voorwaarden gelden voor de betaling zelf, en restituties lopen ook via hen.
+
+## Cadeaucodes
+
+Je kunt Dutchy Volledig cadeau doen op nightowly.dev/dutchy/nl/cadeau/. Dit deel gaat over die aankoop.
+
+- **Wat je koopt.** Een cadeaucode voor 3, 6 of 12 maanden Dutchy Volledig, voor € 14,99, € 27,99 of € 54,99. De prijzen zijn inclusief btw. Je betaalt één keer, via Stripe. Er wordt niets verlengd. Een couponcode, als je er een hebt, vul je in op de betaalpagina; hij verlaagt de prijs en heeft geen geldwaarde.
+- **De code.** Je ziet hem op de pagina nadat je hebt betaald, en we kunnen hem ook mailen naar het adres dat je opgaf. Je geeft hem aan wie je wilt. Bewaar hem goed: wie hem als eerste invoert, krijgt de maanden.
+- **Inwisselen.** In de app: Instellingen → Cadeaucode. Een code werkt één keer. Volledig begint zodra de code is ingewisseld en loopt zoveel maanden als je kocht.
+- **Wie al een abonnement heeft.** Een cadeau vervangt geen abonnement van Google Play of de App Store. De cadeaumaanden lopen ernaast: ze zetten het niet stil, verlengen het niet en betalen het niet terug.
+- **12 maanden geldig.** Een code die 12 maanden na de aankoop nog niet is ingewisseld, vervalt en werkt niet meer.
+- **Je herroepingsrecht.** Als consument mag je binnen 14 dagen zonder opgaaf van reden van de aankoop afzien. Bij de aankoop vraag je ons de code meteen te leveren en bevestig je dat je herroepingsrecht eindigt zodra de code is ingewisseld. Zolang hij niet is ingewisseld, kun je binnen die 14 dagen nog herroepen: mail hallo@nightowly.dev met het e-mailadres dat je gebruikte. Wij betalen het bedrag terug en de code werkt niet meer. Een code die al is ingewisseld, kan niet worden terugbetaald.
+- **Wie verkoopt.** night owly, KvK-nummer 42238203. Een cadeaucode is geen aankoop in een store: Google en Apple doen niet mee, en een terugbetaling loopt via ons.
 
 ## AI-beoordeling en Owly
 
