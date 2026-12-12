@@ -21,6 +21,7 @@ import re
 import shutil
 import sys
 from pathlib import Path
+from urllib.parse import parse_qsl, urlsplit, urlunsplit
 
 import markdown
 
@@ -88,6 +89,77 @@ PAGES = [
          title="Dutchy Gebruiksvoorwaarden", nav="terms",
          description="De voorwaarden voor Dutchy en het abonnement: wat gratis is, hoe verlengen en opzeggen werken, en wat de app niet is."),
 ]
+
+# The web subscription (site/dutchy/abonnement/ and nl/abonnement/): the hosted checkout, a RevenueCat Web
+# Purchase Link, `https://pay.rev.cat/<token>`. EMPTY until the owner has set up RevenueCat Web Billing and
+# Stripe (the app repository's docs/SUBSCRIPTION-SETUP.md, Part F): while it is empty the pages show a disabled
+# 'Binnenkort' button and nothing else is for sale. Put the PRODUCTION link here, never the sandbox one (the
+# build refuses a link with 'sandbox' in it, and anything that is not https).
+WEB_PURCHASE_URL = ""
+
+WEB_FORM_TEXT = {
+    "en": dict(
+        button="Subscribe",
+        soon="Coming soon",
+        soon_note="The web subscription is not open yet.",
+        consent="I want Volledig to be available right away. I know that my 14-day right of withdrawal ends once I have opened the link in the app and started using Volledig. Until then I can still withdraw (see the",
+        terms="terms",
+        terms_href="../terms/#web-subscription-website",
+        fine="You pay on a secure payment page (RevenueCat and Stripe). We never see your card details.",
+    ),
+    "nl": dict(
+        button="Abonneren",
+        soon="Binnenkort",
+        soon_note="Het webabonnement is nog niet open.",
+        consent="Ik wil dat Volledig meteen beschikbaar is. Ik weet dat mijn herroepingsrecht van 14 dagen eindigt zodra ik de link in de app heb geopend en Volledig ga gebruiken. Tot dan kan ik nog herroepen (zie de",
+        terms="voorwaarden",
+        terms_href="../terms/#webabonnement-website",
+        fine="Je betaalt op een beveiligde betaalpagina (RevenueCat en Stripe). Wij zien je kaartgegevens nooit.",
+    ),
+}
+
+
+def check_web_purchase_url(url: str) -> str:
+    """The link, or an exit: empty is fine (the button stays off); anything else must be a plain https link
+    that is not RevenueCat's sandbox."""
+    if not url:
+        return ""
+    parts = urlsplit(url)
+    if parts.scheme != "https" or not parts.netloc or re.search(r"\s|[\"'<>]", url):
+        sys.exit(f"WEB_PURCHASE_URL must be a plain https link (got {url!r})")
+    if "sandbox" in url.lower():
+        sys.exit("WEB_PURCHASE_URL is a sandbox link: publish the production link only")
+    return url
+
+
+def web_purchase_form(lang: str, url: str) -> str:
+    """The one main button of the subscribe page. With a link: a form (GET, so the link is opened as it is, its
+    query kept as hidden fields) with the withdrawal consent as a required box, which the browser enforces even
+    without scripts. Without: a disabled button."""
+    t = WEB_FORM_TEXT[lang]
+    if not url:
+        return (
+            '<div class="sub-buy">\n'
+            f'          <button class="button primary" type="button" disabled aria-disabled="true">{t["soon"]}</button>\n'
+            f'          <p class="sub-soon-note">{t["soon_note"]}</p>\n'
+            "        </div>"
+        )
+    parts = urlsplit(url)
+    action = urlunsplit((parts.scheme, parts.netloc, parts.path, "", ""))
+    hidden = "".join(
+        f'\n          <input type="hidden" name="{html.escape(k, quote=True)}" value="{html.escape(v, quote=True)}">'
+        for k, v in parse_qsl(parts.query, keep_blank_values=True)
+    )
+    return (
+        f'<form class="sub-buy" action="{html.escape(action, quote=True)}" method="get">{hidden}\n'
+        '          <label class="sub-consent">\n'
+        f'            <input type="checkbox" required><span>{t["consent"]} <a href="{t["terms_href"]}">{t["terms"]}</a>).</span>\n'
+        "          </label>\n"
+        f'          <button class="button primary" type="submit">{t["button"]}</button>\n'
+        f'          <p class="sub-muted">{t["fine"]}</p>\n'
+        "        </form>"
+    )
+
 
 # Links between the Markdown files become links between the pages.
 LINKS = {"PRIVACY.md": "../privacy/", "TERMS.md": "../terms/"}
@@ -273,10 +345,17 @@ def main() -> None:
         target = out / page["out"] / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(render(page), encoding="utf-8")
+    web_url = check_web_purchase_url(WEB_PURCHASE_URL)
     for page in out.rglob("*.html"):
         text = page.read_text(encoding="utf-8")
+        before = text
         if "{{SITE_URL}}" in text:
-            page.write_text(text.replace("{{SITE_URL}}", site_url), encoding="utf-8")
+            text = text.replace("{{SITE_URL}}", site_url)
+        if "{{WEB_PURCHASE_FORM}}" in text:
+            lang = "nl" if page.relative_to(out).as_posix().startswith("dutchy/nl/") else "en"
+            text = text.replace("{{WEB_PURCHASE_FORM}}", web_purchase_form(lang, web_url))
+        if text != before:
+            page.write_text(text, encoding="utf-8")
     # GitHub Pages: serve files as they are (no Jekyll processing).
     (out / ".nojekyll").write_text("")
     print(f"Built {out}")

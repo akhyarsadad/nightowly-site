@@ -121,6 +121,24 @@ In de app kun je een idee, fout of vraag plaatsen op een openbaar feedbackbord o
 
 Af en toe vraagt de app na een les hoe het ging: duim omhoog of omlaag, en na een duim omlaag wat er mis was en een regel als je wilt. Je antwoord gaat naar onze server, zonder je naam of een account, en alleen wij lezen het.
 
+## Webabonnement (website)
+
+Dit gaat over een abonnement afsluiten op nightowly.dev/dutchy/nl/abonnement/ en het aanzetten in de app. Het staat los van de aankoopcontrole via Apple of Google onder Betalingen.
+
+Wat we bewaren als je op de website een abonnement afsluit: je e-mailadres, het bedrag, je land (voor de btw), wanneer je het afsloot, de status en de verlengdata van het abonnement, en of en wanneer de link uit je e-mail in de app is geopend, met de willekeurige installatiecode van die app (dezelfde willekeurige code als onder Betalingen; nooit een naam). Je kaart- of bankgegevens zien we nooit.
+
+Wie het verwerkt:
+- **Stripe** (Stripe Payments Europe, Ltd., Ierland; Stripe kan gegevens in de Verenigde Staten verwerken) neemt de betaling aan en handelt btw en verlengingen af. Het ziet je e-mailadres, betaalgegevens en land. Het beleid: https://stripe.com/privacy
+- **RevenueCat** (RevenueCat, Inc., Verenigde Staten) toont de betaalpagina, bewaart het abonnementsrecord, stuurt de e-mail met de link en koppelt het abonnement aan je installatie zodra je die link in de app opent. Het beleid: https://www.revenuecat.com/privacy/
+
+Beide verwerken deze gegevens alleen om hun dienst aan ons te leveren, onder hun verwerkersvoorwaarden. Als je de link in de app opent, stuurt de app de token van de link en zijn willekeurige installatiecode naar RevenueCat. Niets hiervan wordt gebruikt voor advertenties of tracking, en er worden geen geautomatiseerde beslissingen over je genomen.
+
+De betaalpagina is van RevenueCat en Stripe, en zij mogen de cookies gebruiken die een betaling nodig heeft. Onze eigen website zet hiervoor geen cookies en bewaart niets in je browser.
+
+Waarom, en op welke grondslag (AVG): om het abonnement uit te voeren dat je afsluit (uitvoering van de overeenkomst), om aan belasting- en boekhoudplichten te voldoen (wettelijke verplichting), en om fraude en valse links te voorkomen (gerechtvaardigd belang).
+
+Hoelang: zolang je abonnement loopt, en daarna zolang de wet ons verplicht betalingsgegevens te bewaren. Stripe bewaart betalingsgegevens zolang de wet dat eist, onder zijn eigen voorwaarden. Mail ons en we laten de overige gegevens over jou verwijderen, voor zover de wet dat toestaat.
+
 ## Cookies en tracking
 
 Dutchy plaatst geen cookies en bevat geen advertentie- of trackingcode: niemand volgt je via Dutchy over andere apps of websites heen. De gebruiksstatistieken hierboven bewaren, alleen na je ja, hun willekeurige installatienummer en hun wachtrij in de opslag van de app, alleen voor onze eigen cijfers. De lessen zitten in de app zelf; de app haalt ze niet van internet. Het netwerkverkeer is: de aankoopcontrole onder Betalingen, de gebruiksstatistieken als die aan staan, de spraakherkenning van je telefoon als die online werkt, de AI-functies als je die gebruikt (met de stem van Owly, zie AI-beoordeling en Owly; een scherm met AI vraagt onze server ook vooraf of de AI beschikbaar is, zonder iets van jou mee te sturen), het inloggen en je back-up als je inlogt, en de stemmen voor A2 tot en met C2 als je die downloadt (zie Voorlezen).

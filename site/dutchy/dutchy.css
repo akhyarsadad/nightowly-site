@@ -23,6 +23,26 @@
   color: var(--violet);
 }
 
+/* A quiet offer under the plans: subscribe on the web (abonnement/). */
+.web-teaser {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-radius: var(--radius);
+  background: var(--violet-soft);
+}
+.web-teaser h3 {
+  margin: 0 0 4px;
+}
+.web-teaser p {
+  margin: 0;
+  max-width: 52ch;
+}
+
 /* Two real screens, the second one lower, like a hand holding two cards. */
 .duo {
   justify-self: center;
