@@ -1,6 +1,6 @@
 # Gebruiksvoorwaarden
 
-*Laatst bijgewerkt: 8 december 2026*
+*Laatst bijgewerkt: 12 december 2026*
 
 ## Wie Dutchy aanbiedt
 
@@ -51,6 +51,20 @@ Daarnaast geldt per persoon een maandgrens: met Dutchy Volledig hoogstens 60 ges
 De aantallen en prijzen hierboven kunnen veranderen. Wat nu geldt, zie je altijd in de app, bij Jij → AI-gebruik.
 
 Om de AI voor iedereen werkend en betaalbaar te houden, heeft onze server ook een daglimiet, en is een gesprek niet eindeloos lang. Kan de AI niet antwoorden, dan telt dat niet mee.
+
+## Webabonnement (website)
+
+Je kunt Dutchy Volledig ook afsluiten op nightowly.dev/dutchy/nl/abonnement/. Dit deel geldt voor dat abonnement; de rest van deze voorwaarden geldt ook.
+
+- **Wat je koopt.** Dutchy Volledig, hetzelfde als in de app, als abonnement: € 14,99 per drie maanden, inclusief btw. Ben je een nieuwe abonnee, dan kosten je eerste drie maanden € 9,99. De betaalpagina toont de prijs die je betaalt voordat je betaalt.
+- **Betaling.** Je betaalt op een beveiligde betaalpagina van RevenueCat, via Stripe. Je hebt een e-mailadres nodig, geen account.
+- **Verlengen.** Het abonnement verlengt automatisch met drie maanden, voor € 14,99, tot je opzegt. Verandert de prijs, dan hoor je dat voordat die ingaat en kun je daarvoor opzeggen.
+- **Aanzetten in de app.** Na je betaling krijg je een e-mail met een link. Geopend op een telefoon met de Dutchy-app zet de link Volledig aan. Houd de link voor jezelf: hij zet Volledig aan op de telefoon die hem als eerste opent. Is de link verlopen, dan zegt de app dat en wordt er een nieuwe link naar hetzelfde e-mailadres gestuurd.
+- **Opzeggen.** Je kunt altijd opzeggen, met de link in de e-mail met je bon, of per e-mail aan hallo@nightowly.dev. Opzeggen stopt de volgende verlenging. Je houdt Volledig tot het einde van de periode die je hebt betaald. Het deel van een periode dat al is begonnen betalen we niet terug, tenzij de wet dat eist.
+- **Je herroepingsrecht.** Als consument mag je binnen 14 dagen zonder opgave van reden herroepen. Bij de aankoop vraag je ons om Volledig meteen beschikbaar te maken en bevestig je dat je herroepingsrecht eindigt zodra je de link in de app hebt geopend en Volledig gaat gebruiken. Tot dan kun je binnen die 14 dagen nog herroepen: mail hallo@nightowly.dev met het e-mailadres dat je gebruikte. We betalen het bedrag terug en de link werkt niet meer.
+- **Terugbetaling.** Een webabonnement is geen aankoop in een store: Google en Apple zijn er niet bij betrokken, en een terugbetaling loopt via ons, terug naar het betaalmiddel dat je gebruikte.
+- **Ander abonnement.** Een abonnement in Google Play of de App Store staat los hiervan. Het ene opzeggen zegt het andere niet op.
+- **Wie verkoopt.** night owly, Kamer van Koophandel (KvK) 42238203.
 
 ## Wat je met de app mag doen
 

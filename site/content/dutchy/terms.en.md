@@ -1,6 +1,6 @@
 # Terms of Use
 
-*Last updated: 8 December 2026*
+*Last updated: 12 December 2026*
 
 ## Who provides Dutchy
 
@@ -51,6 +51,20 @@ There is also a monthly limit per person: with Dutchy Volledig at most 60 conver
 The numbers and prices above may change. The app always shows what applies now, under Jij → AI-gebruik.
 
 To keep the AI working and affordable for everyone, our server also has a daily limit, and a conversation has a maximum length. If the AI cannot answer, that does not count.
+
+## Web subscription (website)
+
+You can also subscribe to Dutchy Volledig on nightowly.dev/dutchy/abonnement/. This part applies to that subscription; the rest of these terms applies too.
+
+- **What you buy.** Dutchy Volledig, the same as in the app, as a subscription: €14.99 per three months, including VAT. If you are a new subscriber, your first three months cost €9.99. The payment page shows the price you pay before you pay.
+- **Payment.** You pay on a secure payment page of RevenueCat, through Stripe. You need an email address, not an account.
+- **Renewal.** The subscription renews automatically for another three months, at €14.99, until you cancel. If the price changes, you are told before it applies and you can cancel before then.
+- **Unlocking in the app.** After you pay you get an email with a link. Opened on a phone with the Dutchy app, the link turns Volledig on. Keep the link to yourself: it unlocks Volledig on the phone that opens it first. If the link has expired, the app says so and a new link is sent to the same email address.
+- **Cancelling.** You can cancel at any time, with the link in the email with your receipt, or by email to hallo@nightowly.dev. Cancelling stops the next renewal. You keep Volledig until the end of the period you have paid for. We do not refund the part of a period that has already started, unless the law requires it.
+- **Your right of withdrawal.** As a consumer you may withdraw from the purchase within 14 days, without giving a reason. At the purchase you ask us to make Volledig available at once and you confirm that your right of withdrawal ends once you have opened the link in the app and started using Volledig. Until then you can still withdraw within those 14 days: email hallo@nightowly.dev with the email address you used. We refund the payment and the link stops working.
+- **Refunds.** A web subscription is not a store purchase: Google and Apple are not involved, and a refund goes through us, back to the payment method you used.
+- **Another subscription.** A subscription in Google Play or the App Store is separate. Cancelling one does not cancel the other.
+- **Who sells it.** night owly, Dutch trade register (KvK) 42238203.
 
 ## What you may do with the app
 

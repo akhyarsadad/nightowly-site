@@ -1,6 +1,6 @@
 # Privacyverklaring
 
-*Laatst bijgewerkt: 9 december 2026*
+*Laatst bijgewerkt: 12 december 2026*
 
 ## De korte versie
 
@@ -97,6 +97,24 @@ Klopt er iets niet aan een vraag, dan kun je dat bij je antwoord melden met het 
 In de app kun je een idee, fout of vraag plaatsen op een openbaar feedbackbord op onze website (nightowly.dev/dutchy/feedback), waar anderen stemmen en reageren. Je bericht en reacties zijn openbaar zodra wij ze gelezen hebben, onder een willekeurige naam zoals ‘Vrolijke Tulp’, nooit je eigen naam. We vragen geen account en geen e-mailadres. Om een stem maar één keer te tellen, bewaart je browser een willekeurige code; onze server bewaart daarvan alleen een versleutelde vorm, plus een versleutelde vorm van je netwerkadres voor één dag, tegen spam. Vraag het ons per e-mail en we halen een bericht of reactie van je weg.
 
 Af en toe vraagt de app na een les hoe het ging: duim omhoog of omlaag, en na een duim omlaag wat er mis was en een regel als je wilt. Je antwoord gaat naar onze server, zonder je naam of een account, en alleen wij lezen het.
+
+## Webabonnement (website)
+
+Dit gaat over een abonnement afsluiten op nightowly.dev/dutchy/nl/abonnement/ en het aanzetten in de app. Het staat los van de aankoopcontrole via Apple of Google onder Betalingen.
+
+Wat we bewaren als je op de website een abonnement afsluit: je e-mailadres, het bedrag, je land (voor de btw), wanneer je het afsloot, de status en de verlengdata van het abonnement, en of en wanneer de link uit je e-mail in de app is geopend, met de willekeurige installatiecode van die app (dezelfde willekeurige code als onder Betalingen; nooit een naam). Je kaart- of bankgegevens zien we nooit.
+
+Wie het verwerkt:
+- **Stripe** (Stripe Payments Europe, Ltd., Ierland; Stripe kan gegevens in de Verenigde Staten verwerken) neemt de betaling aan en handelt btw en verlengingen af. Het ziet je e-mailadres, betaalgegevens en land. Het beleid: https://stripe.com/privacy
+- **RevenueCat** (RevenueCat, Inc., Verenigde Staten) toont de betaalpagina, bewaart het abonnementsrecord, stuurt de e-mail met de link en koppelt het abonnement aan je installatie zodra je die link in de app opent. Het beleid: https://www.revenuecat.com/privacy/
+
+Beide verwerken deze gegevens alleen om hun dienst aan ons te leveren, onder hun verwerkersvoorwaarden. Als je de link in de app opent, stuurt de app de token van de link en zijn willekeurige installatiecode naar RevenueCat. Niets hiervan wordt gebruikt voor advertenties of tracking, en er worden geen geautomatiseerde beslissingen over je genomen.
+
+De betaalpagina is van RevenueCat en Stripe, en zij mogen de cookies gebruiken die een betaling nodig heeft. Onze eigen website zet hiervoor geen cookies en bewaart niets in je browser.
+
+Waarom, en op welke grondslag (AVG): om het abonnement uit te voeren dat je afsluit (uitvoering van de overeenkomst), om aan belasting- en boekhoudplichten te voldoen (wettelijke verplichting), en om fraude en valse links te voorkomen (gerechtvaardigd belang).
+
+Hoelang: zolang je abonnement loopt, en daarna zolang de wet ons verplicht betalingsgegevens te bewaren. Stripe bewaart betalingsgegevens zolang de wet dat eist, onder zijn eigen voorwaarden. Mail ons en we laten de overige gegevens over jou verwijderen, voor zover de wet dat toestaat.
 
 ## Cookies en tracking
 
