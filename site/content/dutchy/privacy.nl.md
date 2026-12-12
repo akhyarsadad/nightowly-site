@@ -96,7 +96,7 @@ Wat wij bewaren als je een cadeaucode koopt: je e-mailadres (dat je op de pagina
 
 Wie het verwerkt:
 - **Stripe** (Stripe Payments Europe, Ltd., Ierland; Stripe kan gegevens in de Verenigde Staten verwerken) neemt de betaling aan op zijn eigen pagina, stuurt de bon en regelt de btw. Stripe ziet je e-mailadres, je betaalgegevens en je land. Zijn beleid: https://stripe.com/privacy
-- **Onze e-maildienst** stuurt de code naar je e-mailadres, als we die gebruiken. Die ziet je adres en het bericht.
+- **Resend** (Resend, Inc., verstuurt vanuit zijn EU-regio in Ierland) stuurt de code naar je e-mailadres. Die ziet je adres en het bericht.
 - **Cloudflare**, dat onze server draait, zoals onder AI-beoordeling en Owly. Onze server bewaart korte tijd een versleutelde vorm van je netwerkadres, tegen misbruik (bijvoorbeeld codes raden).
 
 Als je een code inwisselt, stuurt de app de code en zijn willekeurige installatiecode naar onze server, die RevenueCat (zie Betalingen) vraagt de maanden toe te voegen.

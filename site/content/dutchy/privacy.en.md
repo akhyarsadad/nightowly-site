@@ -96,7 +96,7 @@ What we keep when you buy a gift code: your email address (the one you type on t
 
 Who handles it:
 - **Stripe** (Stripe Payments Europe, Ltd., Ireland; Stripe may process data in the United States) takes the payment on its own page, sends the receipt and handles VAT. It sees your email address, payment details and country. Its policy: https://stripe.com/privacy
-- **Our email service** sends the code to your email address, when we use it. It sees your address and the message.
+- **Resend** (Resend, Inc., sending from its EU region in Ireland) sends the code to your email address. It sees your address and the message.
 - **Cloudflare**, which runs our server, as under AI check and Owly. For a short time our server keeps a scrambled form of your network address, to stop abuse (for example, guessing codes).
 
 When you redeem a code, the app sends the code and its random install code to our server, which asks RevenueCat (see Payments) to add the months.
