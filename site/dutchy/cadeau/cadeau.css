@@ -126,3 +126,19 @@
   .gift-card * { color: #000 !important; background: transparent !important; }
   .gift-card .gift-code { border: 2px solid #000; }
 }
+
+/* ---- Polish pass ---- */
+/* Pay is the one main button: full width on a phone, a comfortable size beside the total on larger screens. */
+@media (max-width: 639px) {
+  #gift-pay { width: 100%; }
+}
+#gift-pay { min-height: 52px; padding-inline: 40px; }
+/* The tick box and its sentence are one 44px+ tap, with the box lined up with the first line of text. */
+.gift-consent, label:has(> input[type="checkbox"]) { min-height: 44px; }
+.gift-plan-body { min-height: 76px; }
+.gift-plan-months { align-self: center; grid-row: 1 / span 2; }
+@media (min-width: 640px) { .gift-plan-months { grid-row: auto; } }
+.gift-plan-price { align-self: end; }
+.gift-plan-vat { align-self: start; }
+@media (min-width: 640px) { .gift-plan-price, .gift-plan-vat { align-self: auto; } }
+.doc.gift article { max-width: 44rem; }

@@ -46,3 +46,17 @@
 .sub-steps strong { display: block; }
 .sub-good { margin: 0; }
 .doc.sub ul.sub-good { padding-left: 1.2em; }
+
+/* ---- Polish pass ---- */
+/* The facts under the price are a tidy ticked list, not a ragged wrap of pills. */
+.sub-points { flex-direction: column; gap: 6px; }
+.doc.sub .sub-points li {
+  display: flex; gap: 10px; align-items: baseline; padding: 0; border: 0; background: none;
+  font-size: var(--step-0); font-weight: 600;
+}
+.doc.sub .sub-points li::before { content: "\2713"; color: var(--violet); font-weight: 700; }
+@media (max-width: 639px) {
+  .sub-buy { justify-items: stretch; }
+  .sub-buy .button { width: 100%; justify-content: center; text-align: center; }
+}
+.doc.sub article { max-width: 44rem; }

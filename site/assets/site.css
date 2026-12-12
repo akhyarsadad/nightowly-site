@@ -267,9 +267,56 @@ p {
   text-decoration-thickness: 2px;
   text-underline-offset: 6px;
 }
-@media (max-width: 379px) {
+/* Every link is a 44px tap. On a phone the links stay in one row beside
+   the brand's row, and slide sideways instead of wrapping onto a second
+   and third line. */
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 0;
+  white-space: nowrap;
+}
+.nav .lang-switch {
+  min-height: 44px;
+  padding-inline: 14px;
+  box-sizing: border-box;
+}
+@media (max-width: 899px) {
+  .site-header {
+    padding-block: 10px 0;
+  }
+  .site-header .wrap {
+    gap: 0;
+  }
   .nav {
-    gap: 4px 10px;
+    flex: 1 0 100%;
+    flex-wrap: nowrap;
+    gap: 0 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+  .nav a {
+    padding-inline: 8px;
+    flex: none;
+  }
+  /* The language switch stays in sight on the brand's row. */
+  .site-header .wrap {
+    position: relative;
+  }
+  .nav .lang-switch {
+    position: absolute;
+    top: 0;
+    right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .nav {
+    padding-right: 16px;
   }
 }
 
@@ -453,4 +500,20 @@ section {
 }
 .doc ol {
   padding-left: 1.3em;
+}
+
+/* 44px taps in the header brand and the footer. */
+.brand {
+  min-height: 44px;
+}
+.site-footer .wrap {
+  align-items: center;
+}
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.site-footer nav {
+  gap: 0 20px;
 }
