@@ -48,10 +48,6 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <div class="app-title">
-          <img src="img/icon-256.webp" alt="" width="56" height="56">
-          <span>Dutchy</span>
-        </div>
         <p class="pill"><span class="dot" aria-hidden="true"></span>Android test starting</p>
         <h1>A Dutch course, from <em>A1 to C2.</em></h1>
         <p class="lede">For people who live, work or study in the Netherlands. One calm task at a time, for the letter from the <span lang="nl">gemeente</span>, the phone call to the <span lang="nl">huisarts</span> and, if you need one, the exam. Owly the owl grows up as you do.</p>
@@ -63,13 +59,12 @@
       </div>
 
       <div class="duo">
-        <img class="shot" src="img/01-vandaag.webp" alt="Vandaag, the home screen: the next lesson with one button, and the day's tasks on one card." width="540" height="1169">
-        <img class="shot" src="img/05-spreken.webp" alt="Spreken with Owly: a job-interview conversation with Owly's question in Dutch and a suggested answer." width="540" height="1169">
+        <img class="shot" src="img/02-leren.webp" alt="Leren: Owly in a Dutch landscape, the level chips A1 to C2 and the current unit with a Verder button." width="540" height="1169">
+        <img class="shot" src="img/04-examen.webp" alt="Examen for B1 (Staatsexamen NT2 I and KNM) with scores for reading, listening, writing, speaking and KNM, and tabs for A2, B1 and B2." width="540" height="1169">
       </div>
     </div>
   </section>
 
-  <div class="wrap" aria-hidden="true"><p class="guide"><span></span></p></div>
 
   <section aria-label="The course in numbers">
     <div class="wrap">
@@ -90,6 +85,7 @@
         <p>Real screens from the app. Swipe or scroll sideways.</p>
       </div>
     </div>
+    <div class="wrap gallery-ctl"><button type="button" aria-label="Previous screens">&#8592;</button><button type="button" aria-label="Next screens">&#8594;</button></div>
     <ul class="gallery" role="list" tabindex="0" aria-label="Screenshots of Dutchy">
       <li>
         <img class="shot" src="img/01-vandaag.webp" alt="Vandaag with a study plan: week dots, a road of lessons with Owly, the goal B1 in 2027 and a Start button." width="540" height="1169" loading="lazy">
@@ -335,5 +331,20 @@
     </nav>
   </div>
 </footer>
+<script>
+(function () {
+  var g = document.querySelector('.gallery'), c = document.querySelector('.gallery-ctl');
+  if (!g || !c) return;
+  var b = c.querySelectorAll('button');
+  function sync() {
+    b[0].disabled = g.scrollLeft < 8;
+    b[1].disabled = g.scrollLeft > g.scrollWidth - g.clientWidth - 8;
+  }
+  b[0].onclick = function () { g.scrollBy({ left: -g.clientWidth * 0.8, behavior: 'smooth' }); };
+  b[1].onclick = function () { g.scrollBy({ left: g.clientWidth * 0.8, behavior: 'smooth' }); };
+  g.addEventListener('scroll', sync, { passive: true });
+  sync();
+})();
+</script>
 </body>
 </html>

@@ -199,3 +199,81 @@
   display: grid;
   gap: 4px;
 }
+
+/* ---- Polish pass (site UI review) ---- */
+
+/* Calmer rhythm: the shared section padding is for APrompter's long, airy
+   page; on Dutchy it left 200px gaps between blocks. */
+main > section {
+  padding-block: clamp(40px, 6vw, 80px);
+}
+main > section.hero {
+  padding-block: clamp(20px, 4vw, 48px) clamp(32px, 5vw, 64px);
+}
+main > section[aria-label="The course in numbers"],
+main > section[aria-label="De cursus in cijfers"] {
+  padding-block: clamp(8px, 2vw, 24px) clamp(24px, 4vw, 48px);
+}
+.hero .note {
+  max-width: 48ch;
+}
+
+/* The hero's two phones keep the same frame size as the gallery's and sit
+   level on a phone, so neither is cut or floats on its own. */
+@media (max-width: 719px) {
+  .duo {
+    width: min(340px, 100%);
+    margin-top: 8px;
+  }
+}
+
+/* Gallery: arrows for mouse users (touch users swipe), an edge fade that
+   says "more this way", and a bottom padding that never clips a caption. */
+.gallery-ctl {
+  display: none;
+}
+@media (hover: hover) and (min-width: 720px) {
+  .gallery-ctl {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: -56px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .gallery-ctl button {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .gallery-ctl button:hover {
+    border-color: var(--violet);
+    color: var(--violet);
+  }
+  .gallery-ctl button:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+  .gallery-ctl button[disabled] {
+    opacity: 0.35;
+    cursor: default;
+  }
+}
+.gallery {
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 8px;
+}
+.gallery::-webkit-scrollbar {
+  display: none;
+}
+.gallery li:last-child {
+  margin-right: max(0px, calc((100vw - 1056px) / 2));
+}
