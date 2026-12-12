@@ -39,7 +39,7 @@
 .gift-plan input:focus-visible ~ .gift-plan-body { outline: 3px solid var(--focus); outline-offset: 3px; }
 .gift-pick {
   position: absolute; top: -12px; left: 16px; z-index: 2; pointer-events: none;
-  padding: 2px 10px; border-radius: 999px; background: var(--violet); color: var(--bg);
+  padding: 2px 10px; border-radius: 999px; background: var(--violet); color: var(--on-violet);
   font-size: var(--step--1); font-weight: 700;
 }
 @media (min-width: 640px) { .gift-pick { left: 18px; } }
@@ -47,10 +47,10 @@
 .gift-field { display: grid; gap: 6px; font-weight: 700; }
 .gift-field small { font-weight: 400; color: var(--muted); font-size: var(--step--1); }
 .gift-field input[type="email"] {
-  font: inherit; font-weight: 400; color: var(--ink); background: var(--bg);
-  border: 1px solid var(--muted); border-radius: 10px; padding: 10px 12px; min-height: 48px; width: 100%; box-sizing: border-box;
+  font: inherit; font-weight: 400; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--control-line); border-radius: 10px; padding: 10px 12px; min-height: 48px; width: 100%; box-sizing: border-box;
 }
-.gift-field input[aria-invalid="true"], .gift-consent input[aria-invalid="true"] { outline: 2px solid #ff8a8a; outline-offset: 2px; }
+.gift-field input[aria-invalid="true"], .gift-consent input[aria-invalid="true"] { outline: 2px solid var(--err-line); outline-offset: 2px; }
 
 .gift-consent { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: start; padding-block: 4px; cursor: pointer; }
 .gift-consent input { width: 24px; height: 24px; margin: 10px 0 0; accent-color: var(--violet); cursor: pointer; }
@@ -60,7 +60,7 @@
 .gift-total { margin: 0; font-weight: 700; font-size: var(--step-0); }
 .gift-buy .button { cursor: pointer; font: inherit; font-weight: 700; min-height: 52px; padding-inline: 32px; }
 .gift-buy .button[disabled] { opacity: 0.6; cursor: progress; }
-.gift-error { margin: 0; padding: 12px 14px; border-radius: 10px; border: 1px solid #ff8a8a; background: #3a1a1a; color: #ffd6d6; }
+.gift-error { margin: 0; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--err-line); background: var(--err-bg); color: var(--err-ink); }
 .gift-error[hidden], .gift-state[hidden], [hidden].gift-section { display: none; }
 /* Off-screen, not display:none: a bot that skips hidden fields would skip this one too. */
 .gift-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
@@ -81,7 +81,7 @@
 .doc.gift .gift-section > h2 { margin-top: 2em; }
 .doc.gift .gift-codebox h2, .doc.gift .gift-state h2 { margin-top: 0; }
 .doc.gift h2[tabindex="-1"]:focus { outline: none; }
-.gift button.button.secondary { background: transparent; color: var(--ink); border-color: var(--muted); }
+.gift button.button.secondary { background: transparent; color: var(--ink); border-color: var(--control-line); }
 .gift .gift-section > .actions { margin-top: 1.2em; }
 .gift-card { margin-top: 0.6em; }
 .gift-state { display: grid; gap: 14px; padding: 22px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }

@@ -14,7 +14,7 @@
 .board-field small { font-weight: 400; color: var(--muted); }
 .board-field input, .board-field textarea {
   font: inherit; font-weight: 400; color: var(--ink); background: var(--bg);
-  border: 1px solid var(--muted); border-radius: 10px; padding: 10px 12px; min-height: 44px; width: 100%; box-sizing: border-box;
+  border: 1px solid var(--control-line); border-radius: 10px; padding: 10px 12px; min-height: 44px; width: 100%; box-sizing: border-box;
 }
 .board-field textarea { resize: vertical; }
 .board-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
@@ -27,7 +27,7 @@
 .board-sort { display: flex; gap: 8px; }
 .board-sort button {
   font: inherit; min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer;
-  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  border: 1px solid var(--control-line); background: var(--surface); color: var(--ink);
 }
 .board-sort button[aria-pressed="true"] { border-color: var(--violet); color: var(--violet); font-weight: 700; }
 .board-status:empty { display: none; }
@@ -40,7 +40,7 @@
 .board-empty { color: var(--muted); }
 .board-vote {
   display: grid; justify-items: center; gap: 2px; min-width: 52px; min-height: 56px; padding: 6px 8px;
-  border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  border-radius: 12px; border: 1px solid var(--control-line); background: var(--bg); color: var(--ink);
   font: inherit; font-weight: 700; cursor: pointer;
 }
 .board-vote[aria-pressed="true"] { border-color: var(--violet); color: var(--violet); background: var(--violet-soft); }

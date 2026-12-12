@@ -14,6 +14,9 @@ Rules for every session in this repository.
 
 APrompter and Dutchy pages (landing, support, privacy, terms; English and Dutch) share the same header and links.
 Change it in `site/build.py` and in each hand-written page together.
+The header also holds the theme switch (`.theme-btn`, hidden until `assets/site.js` runs) and every `<head>` has the two
+`theme-color` metas plus the inline script that sets `data-theme` before paint; keep them when adding a page.
+The site follows the system light/dark setting; colours are tokens in `assets/site.css` (Dutchy's are in `dutchy/dutchy.css`).
 Build before pushing: `pip install markdown==3.7 && python site/build.py _site`.
 
 ## About Dutchy
