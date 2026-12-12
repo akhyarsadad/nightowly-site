@@ -3,9 +3,23 @@
    comes from site.css and app.css. */
 
 :root {
+  /* Light follows the app: warm cream paper (#fbf7f0), white cards, warm ink
+     and the app's pink (#c4174f). Dark keeps the site's night indigo with a
+     lighter pink. */
+  --bg: #fbf7f0;
+  --surface: #ffffff;
+  --ink: #1c1713;
+  --muted: #675f55;
+  --line: #e4dccd;
+  --control-line: #857b6e;
   --violet: #c4174f;
-  --violet-soft: #fff0f4;
+  --violet-soft: #fdecf1;
+  --moon: #d99a00;
+  --night: #261520;
+  --night-2: #34202c;
   --focus: #c4174f;
+  --shot-ring: rgb(28 23 19 / 0.16);
+  --shot-shadow: 0 22px 36px -26px rgb(60 30 20 / 0.5);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {

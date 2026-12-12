@@ -87,9 +87,11 @@
 }
 .shot {
   border-radius: 26px;
+  /* A dark bezel with a hairline ring: it frames the light-theme screenshots
+     on a light page and keeps its edge on a dark one. */
   border: 6px solid #0b0d1c;
   background: #0b0d1c;
-  box-shadow: 0 24px 48px -32px rgb(18 21 48 / 0.6);
+  box-shadow: 0 0 0 1px var(--shot-ring), var(--shot-shadow);
   overflow: hidden;
 }
 

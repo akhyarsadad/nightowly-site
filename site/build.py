@@ -167,14 +167,21 @@ LINKS = {"PRIVACY.md": "../privacy/", "TERMS.md": "../terms/"}
 BARE_URL = re.compile(r"(?<![<(\"'=])\b(https?://[^\s<>()]+[^\s<>().,;:!?])")
 BARE_EMAIL = re.compile(r"(?<![<\w.@/])([\w.+-]+@[\w-]+(?:\.[\w-]+)+)(?![\w>])")
 
+THEME_BTN = {
+    "en": '''<button class="theme-btn" type="button" hidden aria-label="Switch to the dark theme" data-to-dark="Switch to the dark theme" data-to-light="Switch to the light theme"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="i-moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><g class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>''',
+    "nl": '''<button class="theme-btn" type="button" hidden aria-label="Schakel over naar het donkere thema" data-to-dark="Schakel over naar het donkere thema" data-to-light="Schakel over naar het lichte thema"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="i-moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><g class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>''',
+}
+
 TEMPLATE = """<!doctype html>
-<html lang="{lang}" data-theme="dark">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{description}">
-<meta name="theme-color" content="#0e1126">
+<meta name="theme-color" content="{light}" media="(prefers-color-scheme: light)" data-t="light">
+<meta name="theme-color" content="#0e1126" media="(prefers-color-scheme: dark)" data-t="dark">
+<script>try{{var d=document.documentElement,s=localStorage.getItem("nightowly-theme"),t=s==="light"||s==="dark"?s:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t);if(s===t)for(var m=document.querySelectorAll('meta[name="theme-color"]'),i=0;i<m.length;i++)m[i].media=m[i].getAttribute("data-t")===t?"all":"not all"}}catch(e){{}}</script>
 <link rel="icon" href="{icons}icon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="{icons}icon-180.png">
 <link rel="stylesheet" href="{root}assets/site.css">{extra_head}
@@ -186,7 +193,7 @@ TEMPLATE = """<!doctype html>
   <div class="wrap">
     <a class="brand" href="{home}">
       <img src="{icons}icon-256.webp" alt="" width="34" height="34">
-      {name}
+      <span class="brand-name">{name}</span>
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" aria-label="{name}" id="site-nav">
@@ -197,6 +204,7 @@ TEMPLATE = """<!doctype html>
       <a href="../privacy/"{privacy_current}>{nav_privacy}</a>
       <a href="../terms/"{terms_current}>{nav_terms}</a>
     </nav>{lang_switch}
+    {theme_btn}
   </div>
 </header>
 <script src="{root}assets/site.js"></script>
@@ -313,6 +321,8 @@ def render(page: dict) -> str:
         privacy_current=' aria-current="page"' if page["nav"] == "privacy" else "",
         terms_current=' aria-current="page"' if page["nav"] == "terms" else "",
         lang_switch=lang_switch,
+        theme_btn=THEME_BTN[page["lang"]],
+        light="#fbf7f0" if page["app"] == "dutchy" else "#f5f4fb",
         body=body,
         by=app["by"],
         footer_privacy=footer[0],
