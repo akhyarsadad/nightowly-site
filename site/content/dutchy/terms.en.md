@@ -40,7 +40,7 @@ Your purchase goes through Apple or Google. Their terms govern the payment itsel
 
 You can buy Dutchy Volledig as a gift on nightowly.dev/dutchy/cadeau/. This part applies to that purchase.
 
-- **What you buy.** A gift code for 3, 6 or 12 months of Dutchy Volledig, for €14.99, €27.99 or €54.99. Prices include VAT. You pay once, through Stripe. Nothing renews. A coupon code, if you have one, is entered on the payment page; it lowers the price and has no cash value.
+- **What you buy.** A gift code for 3, 6 or 12 months of Dutchy Volledig, for €14.99, €27.99 or €49.99. Prices include VAT. You pay once, through Stripe. Nothing renews. A coupon code, if you have one, is entered on the payment page; it lowers the price and has no cash value.
 - **The code.** It is shown on the page after you pay, and we may also email it to the address you gave. You give it to whoever you like. Keep it safe: whoever enters it first gets the months.
 - **Redeeming.** In the app: Instellingen → Cadeaucode (Settings → Gift code). A code works once. Volledig starts when it is redeemed and runs for the months you bought.
 - **Someone who already has Volledig.** The gift months start when their current Volledig ends, so no day is lost. A gift does not pause, cancel or refund a subscription from Google Play or the App Store.

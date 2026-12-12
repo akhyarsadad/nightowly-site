@@ -40,7 +40,7 @@ Je aankoop loopt via Apple of Google. Hun voorwaarden gelden voor de betaling ze
 
 Je kunt Dutchy Volledig cadeau doen op nightowly.dev/dutchy/nl/cadeau/. Dit deel gaat over die aankoop.
 
-- **Wat je koopt.** Een cadeaucode voor 3, 6 of 12 maanden Dutchy Volledig, voor € 14,99, € 27,99 of € 54,99. De prijzen zijn inclusief btw. Je betaalt één keer, via Stripe. Er wordt niets verlengd. Een couponcode, als je er een hebt, vul je in op de betaalpagina; hij verlaagt de prijs en heeft geen geldwaarde.
+- **Wat je koopt.** Een cadeaucode voor 3, 6 of 12 maanden Dutchy Volledig, voor € 14,99, € 27,99 of € 49,99. De prijzen zijn inclusief btw. Je betaalt één keer, via Stripe. Er wordt niets verlengd. Een couponcode, als je er een hebt, vul je in op de betaalpagina; hij verlaagt de prijs en heeft geen geldwaarde.
 - **De code.** Je ziet hem op de pagina nadat je hebt betaald, en we kunnen hem ook mailen naar het adres dat je opgaf. Je geeft hem aan wie je wilt. Bewaar hem goed: wie hem als eerste invoert, krijgt de maanden.
 - **Inwisselen.** In de app: Instellingen → Cadeaucode. Een code werkt één keer. Volledig begint zodra de code is ingewisseld en loopt zoveel maanden als je kocht.
 - **Wie al Volledig heeft.** De cadeaumaanden beginnen als hun huidige Volledig afloopt, zo gaat er geen dag verloren. Een cadeau zet een abonnement van Google Play of de App Store niet stil, zegt het niet op en betaalt het niet terug.
