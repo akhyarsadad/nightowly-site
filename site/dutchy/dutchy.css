@@ -138,3 +138,64 @@
   margin: 0;
   max-width: 52ch;
 }
+
+/* The screens, one row you swipe (or scroll) through. The row scrolls on its
+   own; the page never scrolls sideways. */
+.gallery {
+  list-style: none;
+  margin: 0;
+  padding: 4px max(20px, calc((100vw - 1056px) / 2)) 20px;
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: max(20px, calc((100vw - 1056px) / 2));
+  -webkit-overflow-scrolling: touch;
+}
+.gallery li {
+  flex: 0 0 auto;
+  width: min(236px, 62vw);
+  scroll-snap-align: start;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.gallery .shot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.gallery h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.gallery p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.gallery:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+
+/* What is inside: a grid of short blocks. */
+.more-grid.cards div {
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+@media (min-width: 1000px) {
+  .more-grid.cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.price-list {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
