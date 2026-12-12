@@ -1,6 +1,6 @@
 # Privacy Statement
 
-*Last updated: 9 December 2026*
+*Last updated: 12 December 2026*
 
 ## The short version
 
@@ -97,6 +97,24 @@ If something about a question seems wrong, you can report it at your answer with
 In the app you can post an idea, a mistake or a question to a public feedback board on our website (nightowly.dev/dutchy/feedback), where others vote and comment. Your post and comments are public once we have read them, under a random name such as ‘Vrolijke Tulp’, never your own. No account and no email address are asked. To count a vote once, your browser keeps a random code; our server keeps only a scrambled form of it, plus a scrambled form of your network address for one day, against spam. Ask us by email and we remove a post or comment of yours.
 
 Now and then, after a lesson, the app asks how it went: thumbs up or down, and after a thumbs down what was wrong and an optional line. Your answer goes to our server, without your name or any account, and only we read it.
+
+## Web subscription (website)
+
+This is about subscribing on nightowly.dev/dutchy/abonnement/ and unlocking it in the app. It is separate from the purchase check through Apple or Google under Payments.
+
+What we keep when you subscribe on the website: your email address, the amount, your country (for VAT), when you subscribed, the status and renewal dates of the subscription, and whether and when the link from your email was opened in the app, with the random install code of that app (the same random code as under Payments; never a name). We never see your card or bank details.
+
+Who handles it:
+- **Stripe** (Stripe Payments Europe, Ltd., Ireland; Stripe may process data in the United States) takes the payment and handles VAT and renewals. It sees your email address, payment details and country. Its policy: https://stripe.com/privacy
+- **RevenueCat** (RevenueCat, Inc., United States) shows the payment page, keeps the subscription record, sends the email with the link and, when you open that link in the app, links the subscription to your install. Its policy: https://www.revenuecat.com/privacy/
+
+Both handle this data only to provide their service to us, under their data processing terms. When you open the link in the app, the app sends the link’s token and its random install code to RevenueCat. Nothing here is used for adverts or tracking, and no decisions about you are made automatically.
+
+The payment page belongs to RevenueCat and Stripe, and they may use the cookies a payment needs. Our own website sets no cookies for this and keeps nothing in your browser.
+
+Why, and on what basis (GDPR): to carry out the subscription you take (performing the agreement), to meet tax and bookkeeping duties (legal obligation), and to stop fraud and fake links (legitimate interest).
+
+How long: while your subscription runs, and after that as long as the law requires us to keep payment records. Stripe keeps payment records as long as the law requires, under its own terms. Ask us by email and we have the other records about you deleted, as far as the law allows.
 
 ## Cookies and tracking
 
