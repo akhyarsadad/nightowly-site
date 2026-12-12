@@ -43,7 +43,7 @@ APPS = {
         "name": "Dutchy",
         "home": "dutchy",
         "icons": "dutchy/img",
-        "nav": ("Features", "Plans", "FAQ", "Support", "Privacy", "Terms"),
+        "nav": ("Features", "Pricing", "FAQ", "Support", "Privacy", "Terms"),
         "footer": ("Privacy statement", "Terms of use", "Support"),
         "by": "Dutchy by",
         "skip": "Skip to content",
@@ -54,7 +54,7 @@ APPS = {
         "name": "Dutchy",
         "home": "dutchy/nl",
         "icons": "dutchy/img",
-        "nav": ("Functies", "Abonnement", "Vragen", "Support", "Privacy", "Voorwaarden"),
+        "nav": ("Functies", "Prijzen", "Vragen", "Support", "Privacy", "Voorwaarden"),
         "footer": ("Privacyverklaring", "Gebruiksvoorwaarden", "Support"),
         "by": "Dutchy van",
         "skip": "Ga naar de inhoud",
@@ -102,6 +102,8 @@ WEB_FORM_TEXT = {
         button="Subscribe",
         soon="Coming soon",
         soon_note="The web subscription is not open yet.",
+        alt_note="Want Volledig right now? Buy a code on the gift page and enter it in the app, for yourself or someone else.",
+        alt_button="Buy a gift code now",
         consent="I want Volledig to be available right away. I know that my 14-day right of withdrawal ends once I have opened the link in the app and started using Volledig. Until then I can still withdraw (see the",
         terms="terms",
         terms_href="../terms/#web-subscription-website",
@@ -111,6 +113,8 @@ WEB_FORM_TEXT = {
         button="Abonneren",
         soon="Binnenkort",
         soon_note="Het webabonnement is nog niet open.",
+        alt_note="Wil je Volledig nu al? Koop een code op de cadeaupagina en voer hem in de app in, voor jezelf of een ander.",
+        alt_button="Nu al cadeau doen",
         consent="Ik wil dat Volledig meteen beschikbaar is. Ik weet dat mijn herroepingsrecht van 14 dagen eindigt zodra ik de link in de app heb geopend en Volledig ga gebruiken. Tot dan kan ik nog herroepen (zie de",
         terms="voorwaarden",
         terms_href="../terms/#webabonnement-website",
@@ -142,6 +146,8 @@ def web_purchase_form(lang: str, url: str) -> str:
             '<div class="sub-buy">\n'
             f'          <button class="button primary" type="button" disabled aria-disabled="true">{t["soon"]}</button>\n'
             f'          <p class="sub-soon-note">{t["soon_note"]}</p>\n'
+            f'          <p class="sub-alt">{t["alt_note"]}</p>\n'
+            f'          <a class="button primary" href="../cadeau/">{t["alt_button"]}</a>\n'
             "        </div>"
         )
     parts = urlsplit(url)
@@ -198,7 +204,7 @@ TEMPLATE = """<!doctype html>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" aria-label="{name}" id="site-nav">
       <a href="{home}#features">{nav_features}</a>
-      <a href="{home}#plans">{nav_plans}</a>
+      <a class="nav-buy" href="{home}#plans">{nav_plans}</a>
       <a href="{home}#faq">{nav_faq}</a>
       <a href="../support/">{nav_support}</a>{nav_feedback}
       <a href="../privacy/"{privacy_current}>{nav_privacy}</a>

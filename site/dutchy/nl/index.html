@@ -36,7 +36,7 @@
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" aria-label="Dutchy" id="site-nav">
       <a href="#features">Functies</a>
-      <a href="#plans">Abonnement</a>
+      <a class="nav-buy" href="#plans">Prijzen</a>
       <a href="#faq">Vragen</a>
       <a href="support/">Support</a>
       <a href="feedback/">Feedback</a>
@@ -57,10 +57,10 @@
         <h1>Een cursus Nederlands, van <em>A1 tot C2.</em></h1>
         <p class="lede">Voor wie in Nederland woont, werkt of studeert. Elke dag één rustige taak: voor de brief van de gemeente, het telefoontje naar de huisarts en, als het moet, het examen. Owly de uil groeit met je mee.</p>
         <div class="actions">
-          <a class="button primary" href="mailto:hallo@nightowly.dev?subject=Dutchy%20Android-test&amp;body=Mijn%20Google-account%3A%20">Doe mee met de Android-test</a>
-          <a class="button secondary" href="mailto:hallo@nightowly.dev?subject=Laat%20me%20weten%20wanneer%20Dutchy%20op%20iPhone%20komt">Bericht voor iPhone</a>
+          <a class="button primary" href="abonnement/">Neem Dutchy Volledig</a>
+          <a class="button secondary" href="cadeau/">Geef cadeau</a>
         </div>
-        <p class="note">Heel A1 is gratis. Je hebt geen account nodig, en er zijn geen advertenties. Voor volwassenen, vanaf 18 jaar.</p>
+        <p class="note">Vanaf € 14,99 per 3 maanden, zeg op wanneer je wilt. Heel A1 is gratis. Eerst proberen? <a href="#beta">Doe mee met de Android-test</a>.</p>
       </div>
 
       <div class="duo">
@@ -230,6 +230,9 @@
             <li>De niveautest</li>
             <li>Geen advertenties</li>
           </ul>
+          <div class="plan-cta">
+            <a class="button secondary" href="#beta">Doe mee met de Android-test</a>
+          </div>
         </div>
         <div class="plan paid">
           <div class="plan-head">
@@ -244,16 +247,13 @@
             <li>AI-feedback op je schrijven en spreken, en dagelijks gesprekken met Owly</li>
             <li><strong>Je eerste drie maanden: € 9,99</strong> voor nieuwe abonnees in de app-stores, daarna € 14,99 per drie maanden</li>
           </ul>
+          <p class="plan-opts">3 maanden € 14,99 · 6 maanden € 27,99 · 12 maanden € 49,99</p>
+          <div class="plan-cta">
+            <a class="button primary" href="abonnement/">Abonneer via het web</a>
+          </div>
         </div>
       </div>
       <p class="fine">In de app-stores: € 14,99 per drie maanden in Nederland; in andere landen toont de store de prijs in jouw valuta voordat je koopt. Neem je voor het eerst een abonnement, dan kosten je eerste drie maanden € 9,99 (één keer per store-account), daarna € 14,99 per drie maanden. Het abonnement verlengt automatisch, tenzij je minstens 24 uur voor het einde van de periode opzegt in je Google Play- of App Store-account. Op het web: 3 maanden € 14,99, 6 maanden € 27,99 of 12 maanden € 49,99, en je zegt op wanneer je wilt. Er is geen gratis proefperiode, behalve een gratis periode die een promotiecode kan geven. Zie de <a href="terms/">gebruiksvoorwaarden</a>.</p>
-      <div class="web-teaser">
-        <div>
-          <h3>Abonneer via het web</h3>
-          <p>Betaal op deze website, krijg een e-mail met een link, open hem op je telefoon en Volledig staat aan. 3 maanden € 14,99, 6 maanden € 27,99, 12 maanden € 49,99. Zeg op wanneer je wilt.</p>
-        </div>
-        <a class="button secondary" href="abonnement/">Abonneer via het web</a>
-      </div>
       <div class="gift-teaser">
         <div>
           <h3>Geef Dutchy cadeau</h3>
@@ -311,15 +311,30 @@
     </div>
   </section>
 
-  <section aria-labelledby="beta-title">
+  <section id="beta" aria-labelledby="beta-title">
     <div class="wrap">
       <div class="beta">
         <p class="kicker">Android-test</p>
         <h2 id="beta-title">Test Dutchy mee</h2>
         <p>Dutchy begint binnenkort aan een gesloten test op Google Play. Mail me het adres van je Google-account en ik stuur je een uitnodiging, zodat je hem kunt installeren voordat hij uit is.</p>
         <div class="actions">
-          <a class="button primary" href="mailto:hallo@nightowly.dev?subject=Dutchy%20Android-test&amp;body=Mijn%20Google-account%3A%20">Doe mee met de test</a>
+          <a class="button secondary" href="mailto:hallo@nightowly.dev?subject=Dutchy%20Android-test&amp;body=Mijn%20Google-account%3A%20">Doe mee met de test</a>
           <span class="email">hallo@nightowly.dev</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <h2 id="cta-title">Klaar om met Dutchy te beginnen?</h2>
+          <p>Volledig vanaf € 14,99 per 3 maanden, zeg op wanneer je wilt. A1 blijft gratis. Of geef het cadeau.</p>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="abonnement/">Neem Dutchy Volledig</a>
+          <a class="button secondary" href="cadeau/">Geef cadeau</a>
         </div>
       </div>
     </div>

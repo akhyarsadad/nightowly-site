@@ -301,3 +301,95 @@ main > section[aria-label="De cursus in cijfers"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ---- Buy path (landing): header link, plan buttons, closing band ---- */
+
+/* The header's Pricing / Prijzen link is the buy link: bold in the menu, a filled pill beside the logo on a wide screen. */
+.nav a.nav-buy {
+  color: var(--violet);
+  font-weight: 700;
+}
+@media (min-width: 900px) {
+  .nav a.nav-buy {
+    background: var(--violet);
+    color: var(--on-violet);
+    border-radius: 999px;
+    padding-inline: 16px;
+  }
+  .nav a.nav-buy:hover {
+    color: var(--on-violet);
+    filter: brightness(1.08);
+  }
+}
+
+/* Plan cards: the button sits at the bottom of each card, so the two line up. */
+.plan {
+  display: flex;
+  flex-direction: column;
+}
+.plan-opts {
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--step--1);
+}
+.plan-cta {
+  margin-top: auto;
+  padding-top: 8px;
+}
+@media (max-width: 719px) {
+  .plan-cta .button {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+.hero .note a {
+  color: var(--ink);
+  text-underline-offset: 0.18em;
+}
+
+/* Closing band: the same two choices as the hero, last thing before the footer. */
+main > section.cta-band {
+  padding-block: 8px clamp(40px, 6vw, 72px);
+}
+.band {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(24px, 4vw, 40px);
+  border-radius: 22px;
+  background: var(--violet-soft);
+}
+.band h2 {
+  margin: 0 0 6px;
+  font-size: var(--step-2);
+}
+.band p {
+  margin: 0;
+  max-width: 48ch;
+}
+@media (max-width: 719px) {
+  .band .actions {
+    width: 100%;
+    flex-direction: column;
+  }
+  .band .actions .button {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* Hero on a phone: the two choices are full-width buttons, like the band and the plan cards. */
+@media (max-width: 719px) {
+  .hero .actions {
+    flex-direction: column;
+  }
+  .hero .actions .button {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
