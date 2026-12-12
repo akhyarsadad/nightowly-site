@@ -17,13 +17,14 @@
 <body>
 <a class="skip" href="#main">Ga naar de inhoud</a>
 
-<header class="site-header">
+<header class="site-header has-menu">
   <div class="wrap">
     <a class="brand" href="../">
       <img src="../../img/icon-256.webp" alt="" width="34" height="34">
       Dutchy
     </a>
-    <nav class="nav" aria-label="Dutchy">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" aria-label="Dutchy" id="site-nav">
       <a href="../#features">Functies</a>
       <a href="../#plans">Abonnement</a>
       <a href="../#faq">Vragen</a>
@@ -31,10 +32,11 @@
       <a href="../feedback/">Feedback</a>
       <a href="../privacy/">Privacy</a>
       <a href="../terms/">Voorwaarden</a>
-      <a class="lang-switch" href="../../support/" hreflang="en" lang="en">English</a>
     </nav>
+    <a class="lang-switch" href="../../support/" hreflang="en" lang="en">English</a>
   </div>
 </header>
+<script src="../../../assets/site.js"></script>
 
 <main id="main" class="doc">
   <div class="wrap">

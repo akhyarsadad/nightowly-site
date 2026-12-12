@@ -267,56 +267,102 @@ p {
   text-decoration-thickness: 2px;
   text-underline-offset: 6px;
 }
-/* Every link is a 44px tap. On a phone the links stay in one row beside
-   the brand's row, and slide sideways instead of wrapping onto a second
-   and third line. */
-.nav a {
+/* Every header link is a 44px tap, padded so each is about 44px wide too. */
+.nav a,
+.lang-switch {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 44px;
-  padding-block: 0;
+  min-width: 44px;
+  padding: 0 12px;
+  box-sizing: border-box;
   white-space: nowrap;
 }
-.nav .lang-switch {
-  min-height: 44px;
-  padding-inline: 14px;
-  box-sizing: border-box;
+.nav {
+  gap: 0;
 }
+.lang-switch {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: var(--step--1);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding-inline: 16px;
+  margin-left: 6px;
+}
+.lang-switch:hover {
+  color: var(--ink);
+  border-color: var(--violet);
+}
+.menu-btn {
+  display: none;
+}
+/* Below 900px the links sit behind one Menu button, never off to the side.
+   Without JavaScript they stay in view and wrap. */
 @media (max-width: 899px) {
-  .site-header {
-    padding-block: 10px 0;
-  }
   .site-header .wrap {
-    gap: 0;
+    gap: 0 8px;
   }
-  .nav {
+  .brand {
+    margin-right: auto;
+  }
+  .has-menu .lang-switch {
+    order: 2;
+    margin-left: 0;
+  }
+  .has-menu .menu-btn {
+    order: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    font: inherit;
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .has-menu .menu-btn::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.15s;
+  }
+  .has-menu .menu-btn[aria-expanded="true"]::after {
+    transform: translateY(2px) rotate(-135deg);
+  }
+  .has-menu .menu-btn:hover {
+    border-color: var(--violet);
+  }
+  .has-menu .menu-btn:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .has-menu .nav {
+    order: 4;
     flex: 1 0 100%;
-    flex-wrap: nowrap;
-    gap: 0 6px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    margin-inline: -16px;
-    padding-inline: 16px;
-    -webkit-overflow-scrolling: touch;
+    flex-direction: column;
+    margin-top: 8px;
+    border-top: 1px solid var(--line);
   }
-  .nav::-webkit-scrollbar {
+  .has-menu .nav a {
+    justify-content: flex-start;
+    padding-inline: 4px;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--step-0);
+  }
+  .js .has-menu .nav:not(.open) {
     display: none;
-  }
-  .nav a {
-    padding-inline: 8px;
-    flex: none;
-  }
-  /* The language switch stays in sight on the brand's row. */
-  .site-header .wrap {
-    position: relative;
-  }
-  .nav .lang-switch {
-    position: absolute;
-    top: 0;
-    right: max(16px, env(safe-area-inset-right, 0px));
-  }
-  .nav {
-    padding-right: 16px;
   }
 }
 
@@ -512,8 +558,15 @@ section {
 .site-footer a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 44px;
+  min-width: 44px;
 }
 .site-footer nav {
   gap: 0 20px;
+}
+
+/* The demo's pause button is a full 44px tap. */
+.motion-toggle {
+  min-height: 44px;
 }
