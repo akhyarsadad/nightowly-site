@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="nl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geef Dutchy cadeau</title>
+<meta name="description" content="Geef iemand Dutchy Volledig voor 3, 6 of 12 maanden. Jij betaalt één keer en krijgt een code; die voert de ander in de app in. Er wordt niets verlengd.">
+<meta name="theme-color" content="#0e1126">
+<link rel="icon" href="../../img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../../img/icon-180.png">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../dutchy.css">
+<link rel="canonical" href="{{SITE_URL}}/dutchy/nl/cadeau/">
+<link rel="alternate" hreflang="en" href="{{SITE_URL}}/dutchy/cadeau/">
+<link rel="alternate" hreflang="nl" href="{{SITE_URL}}/dutchy/nl/cadeau/">
+<link rel="stylesheet" href="../../cadeau/cadeau.css">
+</head>
+<body>
+<a class="skip" href="#main">Ga naar de inhoud</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../">
+      <img src="../../img/icon-256.webp" alt="" width="34" height="34">
+      Dutchy
+    </a>
+    <nav class="nav" aria-label="Dutchy">
+      <a href="../#features">Functies</a>
+      <a href="../#plans">Abonnement</a>
+      <a href="../#faq">Vragen</a>
+      <a href="../support/">Support</a>
+      <a href="../feedback/">Feedback</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../terms/">Voorwaarden</a>
+      <a class="lang-switch" href="../../cadeau/" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="doc gift">
+  <div class="wrap">
+    <article>
+      <h1>Geef Dutchy cadeau</h1>
+      <p class="gift-lede">Drie, zes of twaalf maanden Dutchy Volledig: A2 tot C2, de oefenexamens en de gesprekken met Owly. Jij betaalt één keer. Wie je het geeft, voert een code in de app in. Er wordt niets verlengd.</p>
+
+      <form id="gift-form" class="gift-form" novalidate>
+        <fieldset class="gift-plans">
+          <legend>Hoe lang?</legend>
+          <label class="gift-plan">
+            <input type="radio" name="months" value="3" data-price="€ 14,99">
+            <span class="gift-plan-body">
+              <span class="gift-plan-months">3 maanden</span>
+              <span class="gift-plan-price">€ 14,99</span>
+              <span class="gift-plan-vat">incl. btw</span>
+            </span>
+          </label>
+          <label class="gift-plan">
+            <input type="radio" name="months" value="6" data-price="€ 27,99" checked>
+            <span class="gift-pick">Onze keuze</span>
+            <span class="gift-plan-body">
+              <span class="gift-plan-months">6 maanden</span>
+              <span class="gift-plan-price">€ 27,99</span>
+              <span class="gift-plan-vat">incl. btw</span>
+            </span>
+          </label>
+          <label class="gift-plan">
+            <input type="radio" name="months" value="12" data-price="€ 54,99">
+            <span class="gift-plan-body">
+              <span class="gift-plan-months">12 maanden</span>
+              <span class="gift-plan-price">€ 54,99</span>
+              <span class="gift-plan-vat">incl. btw</span>
+            </span>
+          </label>
+        </fieldset>
+
+        <label class="gift-field" for="gift-email">
+          Jouw e-mailadres
+          <input id="gift-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="gift-email-hint">
+          <small id="gift-email-hint">De code staat op de volgende pagina. We kunnen hem ook naar dit adres mailen.</small>
+        </label>
+
+        <label class="gift-consent" for="gift-consent">
+          <input id="gift-consent" name="consent" type="checkbox" required>
+          <span>Ik wil de cadeaucode meteen krijgen. Ik weet dat mijn herroepingsrecht van 14 dagen eindigt zodra de code in de app is ingewisseld. Tot dan kan ik nog herroepen (zie de <a href="../terms/#cadeaucodes">voorwaarden</a>).</span>
+        </label>
+
+        <input class="gift-trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="gift-buy">
+          <p id="gift-error" class="gift-error" role="alert" hidden></p>
+          <p class="gift-total">Totaal: <span id="gift-total-amount">€ 27,99</span> incl. btw</p>
+          <button id="gift-pay" class="button primary" type="submit">Betalen</button>
+          <p class="gift-muted">Je betaalt op de beveiligde betaalpagina van Stripe. Heb je een couponcode? Vul die daar in, op de betaalpagina.</p>
+        </div>
+      </form>
+
+      <h2>Zo werkt het</h2>
+      <ol class="gift-steps">
+        <li><span><strong>Betaal</strong>Kies de maanden en betaal één keer. Een account is niet nodig.</span></li>
+        <li><span><strong>Krijg de code</strong>Je ziet hem meteen na het betalen (zoals <code>CADEAU-XXXX-XXXX</code>), met een kaart die je kunt printen.</span></li>
+        <li><span><strong>Geef hem door</strong>Stuur hem in een bericht, of geef de geprinte kaart.</span></li>
+        <li><span><strong>De ander voert hem in de app in</strong>In Dutchy: <em>Instellingen</em> → <em>Cadeaucode</em>. Volledig begint meteen.</span></li>
+      </ol>
+
+      <h2>Goed om te weten</h2>
+      <ul class="gift-good">
+        <li>Heeft de ander al Volledig? De cadeaumaanden lopen naast het abonnement; er wordt niets stilgezet of terugbetaald.</li>
+        <li>Een code werkt één keer en is 12 maanden geldig na je aankoop.</li>
+        <li>De prijzen zijn inclusief btw. Verkocht door night owly (KvK 42238203).</li>
+        <li>Vragen? <a href="mailto:hallo@nightowly.dev">hallo@nightowly.dev</a>. Lees de <a href="../terms/#cadeaucodes">voorwaarden</a> en de <a href="../privacy/#cadeaucodes-website">privacyverklaring</a>.</li>
+      </ul>
+
+      <script type="application/json" id="gift-text">{"pay": "Betalen", "paying": "Een moment…", "errors": {"bad_months": "Kies hoe lang het cadeau duurt.", "bad_email": "Vul een geldig e-mailadres in.", "no_consent": "Vink het vakje aan om verder te gaan.", "busy": "Te veel pogingen vanaf deze verbinding. Probeer het over een poosje opnieuw.", "not_configured": "Cadeaucodes zijn nog niet te koop. Probeer het later opnieuw.", "offline": "De betaalpagina was niet bereikbaar. Controleer je verbinding en probeer het opnieuw.", "failed": "Er ging iets mis. Er is niets afgeschreven. Probeer het opnieuw."}}</script>
+      <script src="../../cadeau/cadeau.js" defer></script>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Dutchy van <a href="../../../">night owly</a></span>
+    <nav aria-label="Footer">
+      <a href="../privacy/">Privacyverklaring</a>
+      <a href="../terms/">Gebruiksvoorwaarden</a>
+      <a href="../support/">Support</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

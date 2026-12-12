@@ -1,10 +1,12 @@
 # Privacy Statement
 
-*Last updated: 9 December 2026*
+*Last updated: 12 December 2026*
 
 ## The short version
 
 Dutchy has no adverts, needs no account (you can sign in with Google or Apple, for a backup), and does not track you across other apps or websites. Your progress, notes and word lists live on your own device. What the app sends: usage statistics including screen recordings with all text hidden, without your name, but only if you say yes (below; you can turn them off again in Settings at any time), the purchase check under Payments, your phone’s speech recognition when that works online, your backup to our server if you sign in, and, only when you use AI and agreed to it, your answers to the AI service (see AI check and Owly).
+
+Buying a gift code on our website is separate from the app: see Gift codes (website).
 
 Two things deserve an honest explanation, and they are below: speech recognition does not always happen on your device, and the app sends usage statistics to PostHog.
 
@@ -84,7 +86,28 @@ A purchase belongs to your App Store or Google Play account. The “Aankopen her
 
 We do not sell or share personal information, as California law uses those words, and Dutchy does not track you across apps or websites.
 
-In the web version nothing can be purchased, so none of this happens at all.
+In the web version of the app nothing can be purchased, so none of this happens at all.
+
+## Gift codes (website)
+
+This is about buying a gift code on nightowly.dev/dutchy/cadeau/ and redeeming it. It is separate from the app’s own purchase check above.
+
+What we keep when you buy a gift code: your email address (the one you type on the page), the number of months, the amount, the coupon code you used (if any), when you bought, the code itself, and whether and when it was redeemed, with the random install code of the app that redeemed it (the same random code the AI limits use; never a name). We never see your card or bank details.
+
+Who handles it:
+- **Stripe** (Stripe Payments Europe, Ltd., Ireland; Stripe may process data in the United States) takes the payment on its own page, sends the receipt and handles VAT. It sees your email address, payment details and country. Its policy: https://stripe.com/privacy
+- **Our email service** sends the code to your email address, when we use it. It sees your address and the message.
+- **Cloudflare**, which runs our server, as under AI check and Owly. For a short time our server keeps a scrambled form of your network address, to stop abuse (for example, guessing codes).
+
+When you redeem a code, the app sends the code and its random install code to our server, which asks RevenueCat (see Payments) to add the months.
+
+The website sets no cookies and keeps nothing in your browser for this. The link to the page that shows your code contains a random payment number; do not share that link.
+
+Why, and on what basis (GDPR): to carry out the purchase and deliver the code (performing the agreement), to meet tax and bookkeeping duties (legal obligation), and to stop fraud and abuse (legitimate interest).
+
+How long: we keep your email address with the code record until the code is redeemed or has expired, and remove it from our server a month after that. Stripe keeps payment records as long as the law requires, under its own terms.
+
+Ask us by email and we delete your email address from our records earlier; we cannot delete what Stripe must keep by law.
 
 ## Sending feedback
 
