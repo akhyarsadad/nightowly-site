@@ -95,7 +95,7 @@ PAGES = [
 # Stripe (the app repository's docs/SUBSCRIPTION-SETUP.md, Part F): while it is empty the pages show a disabled
 # 'Binnenkort' button and nothing else is for sale. Put the PRODUCTION link here, never the sandbox one (the
 # build refuses a link with 'sandbox' in it, and anything that is not https).
-WEB_PURCHASE_URL = ""
+WEB_PURCHASE_URL = "https://pay.rev.cat/vmyvshbuanzttaip/"
 
 WEB_FORM_TEXT = {
     "en": dict(
