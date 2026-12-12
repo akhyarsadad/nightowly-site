@@ -62,3 +62,6 @@
 .doc.sub article { max-width: 44rem; }
 /* The steps line up with the text around them (the shared .doc ol inset is not wanted here). */
 .doc.sub ol.sub-steps { padding-left: 0; }
+
+/* While the web link is not set: the gift page is the working way to buy now. */
+.sub-alt { color: var(--ink); font-size: var(--step--1); max-width: 44ch; padding-top: 14px; border-top: 1px solid var(--line); width: 100%; }
