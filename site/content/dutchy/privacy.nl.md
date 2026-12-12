@@ -1,10 +1,12 @@
 # Privacyverklaring
 
-*Laatst bijgewerkt: 9 december 2026*
+*Laatst bijgewerkt: 12 december 2026*
 
 ## De korte versie
 
 Dutchy heeft geen advertenties, vraagt geen account (inloggen met Google of Apple kan, voor een back-up), en volgt je niet over andere apps of websites heen. Je voortgang, je aantekeningen en je woordenlijsten staan op je eigen apparaat. Wat de app verstuurt: gebruiksstatistieken met schermopnames waarin alle tekst is afgeschermd, zonder je naam, maar alleen als je daar ja op zegt (hieronder; altijd weer uit te zetten in Instellingen), de aankoopcontrole onder Betalingen, de spraakherkenning van je telefoon als die online werkt, je back-up naar onze server als je inlogt, en, alleen als je AI gebruikt en daar akkoord op gaf, je antwoorden naar de AI-dienst (zie AI-beoordeling en Owly).
+
+Een cadeaucode kopen op onze website staat los van de app: zie Cadeaucodes (website).
 
 Twee dingen verdienen een eerlijke uitleg, en die staan hieronder: spraakherkenning gebeurt niet altijd op je toestel, en de app stuurt gebruiksstatistieken naar PostHog.
 
@@ -84,7 +86,28 @@ Een aankoop hoort bij je App Store- of Google Play-account. Met de knop “Aanko
 
 Wij verkopen of delen geen persoonsgegevens (“sell” en “share” in de zin van de Californische privacywet), en Dutchy volgt je niet over apps of websites heen.
 
-In de webversie kun je niets kopen en gebeurt er dus helemaal niets.
+In de webversie van de app kun je niets kopen en gebeurt er dus helemaal niets.
+
+## Cadeaucodes (website)
+
+Dit gaat over het kopen van een cadeaucode op nightowly.dev/dutchy/nl/cadeau/ en het inwisselen ervan. Het staat los van de aankoopcontrole van de app hierboven.
+
+Wat wij bewaren als je een cadeaucode koopt: je e-mailadres (dat je op de pagina typt), het aantal maanden, het bedrag, de couponcode die je gebruikte (als die er was), wanneer je kocht, de code zelf, en of en wanneer hij is ingewisseld, met de willekeurige installatiecode van de app die hem inwisselde (dezelfde willekeurige code als bij de AI-limieten; nooit een naam). Je kaart- of bankgegevens zien wij nooit.
+
+Wie het verwerkt:
+- **Stripe** (Stripe Payments Europe, Ltd., Ierland; Stripe kan gegevens in de Verenigde Staten verwerken) neemt de betaling aan op zijn eigen pagina, stuurt de bon en regelt de btw. Stripe ziet je e-mailadres, je betaalgegevens en je land. Zijn beleid: https://stripe.com/privacy
+- **Onze e-maildienst** stuurt de code naar je e-mailadres, als we die gebruiken. Die ziet je adres en het bericht.
+- **Cloudflare**, dat onze server draait, zoals onder AI-beoordeling en Owly. Onze server bewaart korte tijd een versleutelde vorm van je netwerkadres, tegen misbruik (bijvoorbeeld codes raden).
+
+Als je een code inwisselt, stuurt de app de code en zijn willekeurige installatiecode naar onze server, die RevenueCat (zie Betalingen) vraagt de maanden toe te voegen.
+
+De website plaatst geen cookies en bewaart hiervoor niets in je browser. De link naar de pagina met je code bevat een willekeurig betaalnummer; deel die link niet.
+
+Waarom, en op welke grondslag (AVG): om de aankoop uit te voeren en de code te leveren (uitvoering van de overeenkomst), om aan fiscale en boekhoudkundige plichten te voldoen (wettelijke verplichting), en om fraude en misbruik tegen te gaan (gerechtvaardigd belang).
+
+Hoe lang: we bewaren je e-mailadres bij het coderecord tot de code is ingewisseld of vervallen, en verwijderen het een maand daarna van onze server. Stripe bewaart betaalgegevens zolang de wet dat eist, onder zijn eigen voorwaarden.
+
+Mail ons en we verwijderen je e-mailadres eerder uit onze gegevens; wat Stripe volgens de wet moet bewaren, kunnen we niet verwijderen.
 
 ## Feedback sturen
 

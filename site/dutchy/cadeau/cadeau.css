@@ -1,0 +1,128 @@
+/* Dutchy cadeau (cadeau.js): the buy page (three plans, e-mail, consent, one button) and the success page
+   (the code, a copy button, a gift card to print). Shared by the English and the Dutch pages. */
+
+.doc.gift article { max-width: 46rem; }
+.doc.gift article > * { margin-block: 0; }
+.doc.gift article > * + * { margin-top: 1.4em; }
+.doc.gift h1 { margin-bottom: 0; }
+.doc.gift h2 { font-size: var(--step-1); margin-top: 2em; margin-bottom: 0; }
+.gift-lede { font-size: var(--step-0); max-width: 60ch; }
+.gift-muted { color: var(--muted); font-size: var(--step--1); }
+
+/* ---- buy page ---- */
+.gift-form { display: grid; gap: 26px; }
+
+.gift-plans { border: 0; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.gift-plans legend { font-weight: 700; padding: 0; margin-bottom: 12px; }
+@media (min-width: 640px) {
+  .gift-plans { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+}
+.gift-plan { position: relative; display: block; }
+.gift-plan input {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1;
+}
+.gift-plan-body {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center;
+  min-height: 72px; padding: 16px 18px; border-radius: 18px; border: 2px solid var(--line); background: var(--surface);
+}
+@media (min-width: 640px) {
+  .gift-plan-body { grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: start; padding-top: 28px; min-height: 140px; }
+}
+.gift-plan-months { font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); line-height: 1.2; }
+.gift-plan-price { font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); text-align: right; }
+.gift-plan-vat { grid-column: 2; grid-row: 2; color: var(--muted); font-size: var(--step--1); text-align: right; }
+@media (min-width: 640px) {
+  .gift-plan-price, .gift-plan-vat { text-align: left; grid-column: auto; grid-row: auto; }
+  .gift-plan-price { font-size: var(--step-2); }
+}
+.gift-plan input:checked ~ .gift-plan-body { border-color: var(--violet); background: var(--violet-soft); }
+.gift-plan input:focus-visible ~ .gift-plan-body { outline: 3px solid var(--focus); outline-offset: 3px; }
+.gift-pick {
+  position: absolute; top: -12px; left: 16px; z-index: 2; pointer-events: none;
+  padding: 2px 10px; border-radius: 999px; background: var(--violet); color: var(--bg);
+  font-size: var(--step--1); font-weight: 700;
+}
+@media (min-width: 640px) { .gift-pick { left: 18px; } }
+
+.gift-field { display: grid; gap: 6px; font-weight: 700; }
+.gift-field small { font-weight: 400; color: var(--muted); font-size: var(--step--1); }
+.gift-field input[type="email"] {
+  font: inherit; font-weight: 400; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--muted); border-radius: 10px; padding: 10px 12px; min-height: 48px; width: 100%; box-sizing: border-box;
+}
+.gift-field input[aria-invalid="true"], .gift-consent input[aria-invalid="true"] { outline: 2px solid #ff8a8a; outline-offset: 2px; }
+
+.gift-consent { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: start; padding-block: 4px; cursor: pointer; }
+.gift-consent input { width: 24px; height: 24px; margin: 10px 0 0; accent-color: var(--violet); cursor: pointer; }
+.gift-consent span { padding-block: 10px; }
+
+.gift-buy { display: grid; gap: 12px; justify-items: start; }
+.gift-total { margin: 0; font-weight: 700; font-size: var(--step-0); }
+.gift-buy .button { cursor: pointer; font: inherit; font-weight: 700; min-height: 52px; padding-inline: 32px; }
+.gift-buy .button[disabled] { opacity: 0.6; cursor: progress; }
+.gift-error { margin: 0; padding: 12px 14px; border-radius: 10px; border: 1px solid #ff8a8a; background: #3a1a1a; color: #ffd6d6; }
+.gift-error[hidden], .gift-state[hidden], [hidden].gift-section { display: none; }
+/* Off-screen, not display:none: a bot that skips hidden fields would skip this one too. */
+.gift-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.gift-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; counter-reset: step; }
+.doc.gift .gift-steps li { margin: 0; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; align-items: start; counter-increment: step; }
+.gift-steps li::before {
+  content: counter(step); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--violet-soft); color: var(--violet); font-weight: 700;
+}
+.gift-steps strong { display: block; }
+.gift-good { margin: 0; }
+.doc.gift ul.gift-good { padding-left: 1.2em; }
+
+/* ---- success page ---- */
+.gift-section { padding: 0; }
+.gift-section > * + * { margin-top: 1.2em; }
+.doc.gift .gift-section > h2 { margin-top: 2em; }
+.doc.gift .gift-codebox h2, .doc.gift .gift-state h2 { margin-top: 0; }
+.doc.gift h2[tabindex="-1"]:focus { outline: none; }
+.gift button.button.secondary { background: transparent; color: var(--ink); border-color: var(--muted); }
+.gift .gift-section > .actions { margin-top: 1.2em; }
+.gift-card { margin-top: 0.6em; }
+.gift-state { display: grid; gap: 14px; padding: 22px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.gift-state > * { margin: 0; }
+.gift-state .actions { margin-top: 4px; }
+.gift-state .button { cursor: pointer; font: inherit; font-weight: 700; min-height: 48px; }
+.gift-codebox {
+  display: grid; gap: 14px; justify-items: start; padding: 22px; border-radius: 22px;
+  border: 2px solid var(--violet); background: var(--violet-soft);
+}
+.gift-codebox > * { margin: 0; }
+.gift-code {
+  font-family: var(--font-mono); font-weight: 500; font-size: clamp(1.45rem, 7.2vw, 2.4rem); letter-spacing: 0.04em;
+  line-height: 1.2; overflow-wrap: anywhere; user-select: all; color: var(--ink);
+}
+.gift-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; margin: 0; }
+.gift-facts dt { color: var(--muted); }
+.gift-facts dd { margin: 0; font-weight: 700; }
+.gift-copied { min-height: 1.5em; color: var(--violet); font-weight: 700; }
+.gift-copied:empty { display: none; }
+
+.gift-card {
+  display: grid; gap: 14px; justify-items: center; text-align: center; padding: 28px 22px;
+  border-radius: 22px; border: 2px dashed var(--violet); background: var(--surface); max-width: 26rem;
+}
+.gift-card > * { margin: 0; }
+.gift-card img { border-radius: 14px; }
+.gift-card-for { font-size: var(--step--1); color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+.gift-card-title { font-family: var(--font-display); font-weight: 700; font-size: var(--step-2); line-height: 1.15; }
+.gift-card .gift-code { font-size: clamp(1.25rem, 6.4vw, 1.8rem); padding: 10px 14px; border-radius: 12px; background: var(--violet-soft); }
+.gift-card-how { font-size: var(--step--1); color: var(--muted); max-width: 30ch; }
+.gift-card-until { font-size: var(--step--1); }
+
+@media print {
+  html, body { background: #fff !important; color: #000 !important; }
+  .site-header, .site-footer, .skip, .no-print { display: none !important; }
+  .doc.gift { padding: 0; }
+  .doc.gift article { max-width: none; }
+  .gift-card {
+    display: grid; margin: 0 auto; border: 3px solid #000; background: #fff; color: #000; break-inside: avoid; max-width: 16cm; padding: 1.2cm;
+  }
+  .gift-card * { color: #000 !important; background: transparent !important; }
+  .gift-card .gift-code { border: 2px solid #000; }
+}
