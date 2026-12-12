@@ -142,3 +142,5 @@
 .gift-plan-vat { align-self: start; }
 @media (min-width: 640px) { .gift-plan-price, .gift-plan-vat { align-self: auto; } }
 .doc.gift article { max-width: 44rem; }
+/* The steps line up with the text around them (the shared .doc ol inset is not wanted here). */
+.doc.gift ol.gift-steps { padding-left: 0; }

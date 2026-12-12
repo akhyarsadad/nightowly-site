@@ -197,7 +197,7 @@
     gap: 16px;
   }
   .motion-toggle {
-    min-height: 40px;
+    min-height: 44px;
     padding: 6px 16px;
     font-size: var(--step--1);
     background: transparent;
@@ -216,13 +216,14 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
+<header class="site-header has-menu">
   <div class="wrap">
     <a class="brand" href="./">
       <img src="img/icon-256.webp" alt="" width="34" height="34">
       APrompter
     </a>
-    <nav class="nav" aria-label="APrompter">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" aria-label="APrompter" id="site-nav">
       <a href="#features">Features</a>
       <a href="#plans">Plans</a>
       <a href="#faq">FAQ</a>
@@ -232,6 +233,7 @@
     </nav>
   </div>
 </header>
+<script src="../assets/site.js"></script>
 
 <main id="main">
   <section class="hero">

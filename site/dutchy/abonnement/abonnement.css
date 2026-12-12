@@ -60,3 +60,5 @@
   .sub-buy .button { width: 100%; justify-content: center; text-align: center; }
 }
 .doc.sub article { max-width: 44rem; }
+/* The steps line up with the text around them (the shared .doc ol inset is not wanted here). */
+.doc.sub ol.sub-steps { padding-left: 0; }

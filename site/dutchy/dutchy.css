@@ -277,3 +277,13 @@ main > section[aria-label="De cursus in cijfers"] {
 .gallery li:last-child {
   margin-right: max(0px, calc((100vw - 1056px) / 2));
 }
+
+/* Offline first and Take it with you: two cards like the list above, two across. */
+.more-grid.cards.pair {
+  margin-top: 24px;
+}
+@media (min-width: 1000px) {
+  .more-grid.cards.pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

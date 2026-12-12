@@ -182,22 +182,24 @@ TEMPLATE = """<!doctype html>
 <body>
 <a class="skip" href="#main">{skip}</a>
 
-<header class="site-header">
+<header class="site-header has-menu">
   <div class="wrap">
     <a class="brand" href="{home}">
       <img src="{icons}icon-256.webp" alt="" width="34" height="34">
       {name}
     </a>
-    <nav class="nav" aria-label="{name}">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" aria-label="{name}" id="site-nav">
       <a href="{home}#features">{nav_features}</a>
       <a href="{home}#plans">{nav_plans}</a>
       <a href="{home}#faq">{nav_faq}</a>
       <a href="../support/">{nav_support}</a>{nav_feedback}
       <a href="../privacy/"{privacy_current}>{nav_privacy}</a>
-      <a href="../terms/"{terms_current}>{nav_terms}</a>{lang_switch}
-    </nav>
+      <a href="../terms/"{terms_current}>{nav_terms}</a>
+    </nav>{lang_switch}
   </div>
 </header>
+<script src="{root}assets/site.js"></script>
 
 <main id="main" class="doc">
   <div class="wrap">
@@ -279,7 +281,7 @@ def render(page: dict) -> str:
             "dutchy/", "dutchy/nl/", 1
         )
         lang_switch = (
-            f'\n      <a class="lang-switch" href="{rel(alt_out, out)}" hreflang="{alt_lang}" '
+            f'\n    <a class="lang-switch" href="{rel(alt_out, out)}" hreflang="{alt_lang}" '
             f'lang="{alt_lang}">{alt_label}</a>'
         )
         en_out = out if page["lang"] == "en" else alt_out
