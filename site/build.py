@@ -238,6 +238,82 @@ TEMPLATE = """<!doctype html>
 """
 
 
+# Search and share tags: the canonical address, the EN/NL language pair, Open Graph and Twitter card.
+# `path` is the page's folder from the site root ("dutchy/support"); `alt` the other language's folder.
+OG_IMAGE = "dutchy/img/og.jpg"
+OG_IMAGE_ALT = {
+    "en": "Dutchy, a Dutch course app from A1 to C2, with exam practice for inburgering, NT2 and KNM.",
+    "nl": "Dutchy, een cursus Nederlands van A1 tot C2, met oefenexamens voor inburgering, NT2 en KNM.",
+}
+OG_LOCALE = {"en": "en_US", "nl": "nl_NL"}
+
+
+def seo_tags(path: str, lang: str, title: str, description: str, alt: str | None = None) -> str:
+    """The <head> lines that matter to search engines and share previews, for a Dutchy page.
+    {{SITE_URL}} is filled in by main()."""
+    url = lambda p: "{{SITE_URL}}/" + (p.strip("/") + "/" if p.strip("/") else "")
+    t, d = html.escape(title, quote=True), html.escape(description, quote=True)
+    lines = [f'<link rel="canonical" href="{url(path)}">']
+    if alt:
+        en, nl = (path, alt) if lang == "en" else (alt, path)
+        lines += [
+            f'<link rel="alternate" hreflang="en" href="{url(en)}">',
+            f'<link rel="alternate" hreflang="nl" href="{url(nl)}">',
+            f'<link rel="alternate" hreflang="x-default" href="{url(en)}">',
+        ]
+    other = "nl" if lang == "en" else "en"
+    lines += [
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="Dutchy by night owly">',
+        f'<meta property="og:url" content="{url(path)}">',
+        f'<meta property="og:title" content="{t}">',
+        f'<meta property="og:description" content="{d}">',
+        f'<meta property="og:locale" content="{OG_LOCALE[lang]}">',
+    ]
+    if alt:
+        lines.append(f'<meta property="og:locale:alternate" content="{OG_LOCALE[other]}">')
+    lines += [
+        f'<meta property="og:image" content="{{{{SITE_URL}}}}/{OG_IMAGE}">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        f'<meta property="og:image:alt" content="{html.escape(OG_IMAGE_ALT[lang], quote=True)}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<meta name="twitter:title" content="{t}">',
+        f'<meta name="twitter:description" content="{d}">',
+        f'<meta name="twitter:image" content="{{{{SITE_URL}}}}/{OG_IMAGE}">',
+    ]
+    return "\n".join(lines)
+
+
+def write_sitemap(out: Path, site_url: str) -> None:
+    """sitemap.xml with every public page (noindex pages and the 404 left out), each with its EN/NL
+    alternates, and robots.txt pointing at it. Needs the site address, so only for a build with --url."""
+    entries = []
+    for page in sorted(out.rglob("index.html")):
+        rel_path = page.relative_to(out).as_posix()
+        if rel_path.startswith("dutchy/voices/"):
+            continue
+        text = page.read_text(encoding="utf-8")
+        if re.search(r'<meta name="robots" content="[^"]*noindex', text):
+            continue
+        m = re.search(r'<link rel="canonical" href="([^"]+)"', text)
+        loc = m.group(1) if m else site_url + "/" + rel_path.removesuffix("index.html")
+        alts = re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"', text)
+        links = "".join(
+            f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{h}"/>' for l, h in alts
+        )
+        entries.append(f"  <url>\n    <loc>{loc}</loc>{links}\n  </url>")
+    (out / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(entries) + "\n</urlset>\n",
+        encoding="utf-8",
+    )
+    robots = out / "robots.txt"
+    body = robots.read_text(encoding="utf-8").rstrip("\n") if robots.exists() else "User-agent: *\nAllow: /"
+    robots.write_text(f"{body}\n\nSitemap: {site_url}/sitemap.xml\n", encoding="utf-8")
+
+
 def link_bare_addresses(text: str) -> str:
     """Turns bare URLs and email addresses into Markdown autolinks, leaving
     ones that are already inside a link alone."""
@@ -289,6 +365,7 @@ def render(page: dict) -> str:
     if "css" in app:
         folder, _, sheet = app["css"].rpartition("/")
         extra_head += f'\n<link rel="stylesheet" href="{rel(folder, out)}{sheet}">'
+    alt_out = None
     if "alt" in app:
         alt_lang, alt_label = app["alt"]
         alt_out = out.replace("dutchy/nl/", "dutchy/") if alt_lang == "en" else out.replace(
@@ -298,13 +375,10 @@ def render(page: dict) -> str:
             f'\n    <a class="lang-switch" href="{rel(alt_out, out)}" hreflang="{alt_lang}" '
             f'lang="{alt_lang}">{alt_label}</a>'
         )
-        en_out = out if page["lang"] == "en" else alt_out
-        nl_out = out if page["lang"] == "nl" else alt_out
-        extra_head += (
-            f'\n<link rel="canonical" href="{{{{SITE_URL}}}}/{out}/">'
-            f'\n<link rel="alternate" hreflang="en" href="{{{{SITE_URL}}}}/{en_out}/">'
-            f'\n<link rel="alternate" hreflang="nl" href="{{{{SITE_URL}}}}/{nl_out}/">'
-        )
+    if page["app"] == "dutchy":
+        extra_head += "\n" + seo_tags(out, page["lang"], page["title"], description, alt_out)
+    else:
+        extra_head += f'\n<link rel="canonical" href="{{{{SITE_URL}}}}/{out}/">'
     labels = app["nav"]
     footer = app["footer"]
     return TEMPLATE.format(
@@ -374,6 +448,8 @@ def main() -> None:
             text = text.replace("{{WEB_PURCHASE_FORM}}", web_purchase_form(lang, web_url))
         if text != before:
             page.write_text(text, encoding="utf-8")
+    if site_url:
+        write_sitemap(out, site_url)
     # GitHub Pages: serve files as they are (no Jekyll processing).
     (out / ".nojekyll").write_text("")
     print(f"Built {out}")
