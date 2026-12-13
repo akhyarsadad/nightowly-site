@@ -147,43 +147,7 @@
 /* The steps line up with the text around them (the shared .doc ol inset is not wanted here). */
 .doc.gift ol.gift-steps { padding-left: 0; }
 
-/* ---- Green palette (owner, 13 Dec 2026; design A of the landing study) ----
-   Scoped to the gift pages by body.gift-page, so every other page keeps its palette.
-   The site's tokens are re-pointed: --violet is the accent (buttons, selected plan, links), --violet-soft the tint. */
-body.gift-page {
-  --bg: #f6f3ea;
-  --surface: #ffffff;
-  --ink: #16241d;
-  --muted: #4f5f55;
-  --line: #dcd8c8;
-  --control-line: #6c7d72;
-  --violet: #1f6b4f;
-  --violet-soft: #e4f1e9;
-  --on-violet: #ffffff;
-  --focus: #1f6b4f;
-  --night: #0f1913;
-  --shot-ring: rgb(22 36 29 / 0.14);
-  --shot-shadow: 0 24px 40px -28px rgb(10 30 20 / 0.5);
-}
-:root[data-theme="dark"] body.gift-page {
-  --bg: #0f1913;
-  --surface: #17261e;
-  --ink: #eaf3ed;
-  --muted: #a9c0b2;
-  --line: #2a4034;
-  --control-line: #6f9181;
-  --violet: #46bf8a;
-  --violet-soft: #1b3125;
-  --on-violet: #06150d;
-  --focus: #6fd3a5;
-  --night: #0a120e;
-  --shot-ring: rgb(255 255 255 / 0.2);
-  --shot-shadow: 0 24px 40px -28px rgb(0 0 0 / 0.9);
-}
-body.gift-page .button { border-radius: 14px; }
-body.gift-page .gift-plan-body, body.gift-page .gift-codebox, body.gift-page .gift-card, body.gift-page .gift-state { border-radius: 16px; }
-
-/* Owly with the gift: a real render of the app's owl, on a soft green band. Beside the text on a wide screen, under it on a phone. */
+/* Owly with the gift: a real render of the app's owl, on a soft tint band. Beside the text on a wide screen, under it on a phone. */
 .gift-hero { display: grid; gap: 22px; align-items: center; }
 .gift-hero-text > * { margin-block: 0; }
 .gift-hero-text > * + * { margin-top: 1.1em; }
