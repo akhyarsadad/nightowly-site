@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Give Dutchy as a gift</title>
 <meta name="description" content="Give someone Dutchy Volledig for 3, 6 or 12 months. You pay once and get a code; they enter it in the app. Nothing renews.">
-<meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" data-t="light">
-<meta name="theme-color" content="#0e1126" media="(prefers-color-scheme: dark)" data-t="dark">
+<meta name="theme-color" content="#f6f3ea" media="(prefers-color-scheme: light)" data-t="light">
+<meta name="theme-color" content="#0f1913" media="(prefers-color-scheme: dark)" data-t="dark">
 <script>try{var d=document.documentElement,s=localStorage.getItem("nightowly-theme"),t=s==="light"||s==="dark"?s:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t);if(s===t)for(var m=document.querySelectorAll('meta[name="theme-color"]'),i=0;i<m.length;i++)m[i].media=m[i].getAttribute("data-t")===t?"all":"not all"}catch(e){}</script>
 <link rel="icon" href="../img/icon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="../img/icon-180.png">
@@ -17,7 +17,7 @@
 <link rel="alternate" hreflang="nl" href="{{SITE_URL}}/dutchy/nl/cadeau/">
 <link rel="stylesheet" href="cadeau.css">
 </head>
-<body>
+<body class="gift-page">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header has-menu">
@@ -45,8 +45,13 @@
 <main id="main" class="doc gift">
   <div class="wrap">
     <article>
-      <h1>Give Dutchy as a gift</h1>
-      <p class="gift-lede">Three, six or twelve months of Dutchy Volledig: A2 to C2, the practice exams and the conversations with Owly. You pay once. The person you give it to enters a code in the app. Nothing renews.</p>
+      <div class="gift-hero">
+        <div class="gift-hero-text">
+          <h1>Give Dutchy as a gift</h1>
+          <p class="gift-lede">Three, six or twelve months of Dutchy Volledig: A2 to C2, the practice exams and the conversations with Owly. You pay once. The person you give it to enters a code in the app. Nothing renews.</p>
+        </div>
+        <figure class="gift-hero-img"><img src="../img/owly-gift.webp" alt="" width="744" height="678" fetchpriority="high"></figure>
+      </div>
 
       <form id="gift-form" class="gift-form" novalidate>
         <fieldset class="gift-plans">
