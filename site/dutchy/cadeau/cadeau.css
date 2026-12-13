@@ -188,14 +188,14 @@ body.gift-page .gift-plan-body, body.gift-page .gift-codebox, body.gift-page .gi
 .gift-hero-text > * { margin-block: 0; }
 .gift-hero-text > * + * { margin-top: 1.1em; }
 .gift-hero-img {
-  margin: 0; justify-self: center; width: 100%; max-width: 240px; padding: 14px 18px 10px;
+  margin: 0; justify-self: center; width: 100%; max-width: 150px; padding: 10px 12px 6px;
   border-radius: 24px; background: var(--violet-soft); line-height: 0;
 }
 .gift-hero-img img { width: 100%; height: auto; display: block; }
 @media (min-width: 640px) {
-  .gift-hero { grid-template-columns: minmax(0, 1fr) 220px; gap: 32px; }
+  .gift-hero { grid-template-columns: minmax(0, 1fr) 150px; gap: 28px; }
 }
 @media (max-width: 639px) {
-  .gift-hero-img { max-width: 168px; }
+  .gift-hero-img { max-width: 108px; border-radius: 18px; }
 }
 @media print { .gift-hero-img { display: none; } }
