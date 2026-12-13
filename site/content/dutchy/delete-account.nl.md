@@ -4,7 +4,7 @@ Dutchy is gemaakt door **night owly**. Je kunt de hele app zonder account gebrui
 
 ## Zo verwijder je je account
 
-**In de app:** open Dutchy, ga naar **Jij → Account → Account verwijderen** en bevestig.
+**In de app:** open Dutchy, ga naar **Instellingen → Account → Account verwijderen** en bevestig.
 
 **Zonder de app:** open de [pagina om je account te verwijderen](https://dutchy-ai.akhyarsadad.workers.dev/v1/account/delete), log in met hetzelfde Google-account en bevestig.
 

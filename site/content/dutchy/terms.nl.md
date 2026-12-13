@@ -16,7 +16,7 @@ Dutchy is een cursus Nederlands die op je eigen apparaat draait. Deze voorwaarde
 
 Dutchy is voor volwassenen (18 jaar en ouder).
 
-Een account is niet nodig: de hele app werkt zonder. Wil je dat wij een back-up van je voortgang bewaren, dan kun je inloggen met Google (of, op een iPhone, met Apple); dat is vrijwillig. Wij bewaren daarbij geen naam of e-mailadres van je, behalve als je op onze website een cadeaucode koopt (zie Cadeaucodes). Je account en de back-ups erbij verwijder je zelf in de app: Jij → Account → Account verwijderen. Wat we bewaren, staat in de privacyverklaring.
+Een account is niet nodig: de hele app werkt zonder. Wil je dat wij een back-up van je voortgang bewaren, dan kun je inloggen met Google (of, op een iPhone, met Apple); dat is vrijwillig. Wij bewaren daarbij geen naam of e-mailadres van je, behalve als je op onze website een cadeaucode koopt (zie Cadeaucodes). Je account en de back-ups erbij verwijder je zelf in de app: Instellingen → Account → Account verwijderen. Wat we bewaren, staat in de privacyverklaring.
 
 ## Wat gratis is
 
@@ -26,7 +26,9 @@ Er zitten geen advertenties in de app en er is geen versie met advertenties.
 
 ## Het abonnement
 
-Dutchy Volledig kost € 14,99 per drie maanden en geeft toegang tot A2 tot en met C2, de gespreksoefeningen boven A1, de oefenexamens en het hele verhaal. In andere landen geldt de prijs die de store daar toont.
+Dutchy Volledig kost € 14,99 per drie maanden en geeft toegang tot A2 tot en met C2, de gespreksoefeningen boven A1, alle Spreken-onderwerpen met Owly (één per niveau is gratis), de oefenexamens en het hele verhaal. In andere landen geldt de prijs die de store daar toont.
+
+Dutchy Pro kost € 24,99 per drie maanden, waar het te koop is. Je krijgt alles van Dutchy Volledig en daarbij Dutchy Zakelijk: Nederlands voor je werk. Heb je al Dutchy Volledig, dan stap je over: Pro vervangt Volledig en het deel van Volledig dat je nog niet gebruikt hebt, wordt verrekend. Je betaalt nooit voor allebei. De korting voor je eerste drie maanden geldt alleen voor Dutchy Volledig.
 
 Neem je voor het eerst een abonnement, dan betaal je voor je eerste drie maanden € 9,99. Dat kan één keer per App Store- of Google Play-account. Daarna betaal je € 14,99 per drie maanden. Je betaalt de eerste keer meteen bij het afsluiten. Er is geen gratis proefperiode. Een promotiecode kan wel een gratis periode geven; wat een code geeft, zie je in de store voordat je hem inwisselt.
 
@@ -52,13 +54,11 @@ Je kunt Dutchy Volledig cadeau doen op nightowly.dev/dutchy/nl/cadeau/. Dit deel
 
 De AI-beoordeling van je antwoorden en de gesprekken met Owly komen van een AI. Die kan zich vergissen. Gebruik de beoordeling om te leren, niet als uitslag van een echt examen. Klopt iets niet, gebruik dan "Meld deze beoordeling".
 
-Met Dutchy Volledig laat je in elke periode van 7 dagen 5 schrijf- of spreekantwoorden nakijken door AI; schrijven en spreken tellen samen. Zonder Dutchy Volledig kun je het één keer proberen, en daarna niet meer. Met Owly kun je elke dag 10 gesprekken voeren.
+Met Dutchy Volledig laat je in elke periode van 7 dagen 5 schrijf- of spreekantwoorden nakijken door AI; schrijven en spreken tellen samen. Zonder Dutchy Volledig is de AI-beoordeling in Examen niet beschikbaar. Met Owly kun je elke dag 10 gesprekken voeren. Zonder Dutchy Volledig kan dat alleen in het gratis Spreken-onderwerp van elk niveau; de andere onderwerpen en Praat met Owly horen bij Dutchy Volledig. Met Dutchy Pro heb je ruimere grenzen en daarbovenop 20 AI-controles voor e-mails en rapporten per 7 dagen en 45 per periode van 30 dagen; de actuele aantallen zie je bij Jij → AI-gebruik.
 
-Heb je Dutchy Volledig, dan kun je met tulpen iets extra's nemen: een extra AI-beoordeling kost 10 tulpen (hoogstens 3 per 7 dagen) en een extra gesprek met Owly kost 5 tulpen (hoogstens 5 per 7 dagen). Een extra gesprek geldt voor de dag waarop je het neemt.
+Tulpen verdien je in de app door te oefenen en geef je alleen uit in Owly’s winkel, niet aan AI. Een extra die je eerder met tulpen nam, loopt binnen 7 dagen af. Je kunt tulpen niet kopen, ze hebben geen geldwaarde en je kunt ze niet inwisselen voor geld. Dutchy verkoopt geen AI-credits of ander tegoed voor AI.
 
-Tulpen verdien je in de app door te oefenen. Je kunt ze niet kopen, ze hebben geen geldwaarde en je kunt ze niet inwisselen voor geld. Dutchy verkoopt geen AI-credits of ander tegoed voor AI.
-
-Daarnaast geldt per persoon een maandgrens: met Dutchy Volledig hoogstens 60 gesprekken met Owly en 20 AI-beoordelingen per periode van 30 dagen, gerekend vanaf je eerste AI-gebruik. Is die grens bereikt, dan werkt de AI weer vanaf de datum die de app laat zien. Een gesprek dat al loopt maak je af, en lessen, examens en woorden werken gewoon door. Extra's met tulpen verhogen de maandgrens niet.
+Daarnaast geldt per persoon een maandgrens: met Dutchy Volledig hoogstens 60 gesprekken met Owly en 20 AI-beoordelingen per periode van 30 dagen, gerekend vanaf je eerste AI-gebruik. Is die grens bereikt, dan werkt de AI weer vanaf de datum die de app laat zien. Een gesprek dat al loopt maak je af, en lessen, examens en woorden werken gewoon door.
 
 De aantallen en prijzen hierboven kunnen veranderen. Wat nu geldt, zie je altijd in de app, bij Jij → AI-gebruik.
 
@@ -108,7 +108,7 @@ Niets in deze voorwaarden beperkt rechten die je als consument hebt onder Nederl
 
 ## Wijzigingen en recht
 
-Veranderen deze voorwaarden wezenlijk, dan zie je dat in de app voordat je verdergaat.
+De datum bovenaan deze pagina laat de nieuwste versie zien. Veranderen deze voorwaarden wezenlijk, dan melden we dat in de app (bij ‘Nieuw in Dutchy’) of op onze website.
 
 Op deze voorwaarden is Nederlands recht van toepassing.
 
