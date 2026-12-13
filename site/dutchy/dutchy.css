@@ -201,6 +201,13 @@
   border-radius: var(--radius);
   background: var(--surface);
 }
+/* Owly above each feature: the app's own Owl, transparent, drawn at 2x. */
+.more-grid.cards .owly-tile {
+  display: block;
+  width: 121px;
+  height: auto;
+  margin: -4px 0 8px -6px;
+}
 @media (min-width: 1000px) {
   .more-grid.cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
