@@ -62,7 +62,7 @@
       "image": "{{SITE_URL}}/dutchy/img/og.jpg",
       "description": "Cursus Nederlands van A1 tot C2 met oefenexamens voor inburgering A2/B1 en Staatsexamen NT2 I/II, spreken met Owly en zo'n 7.000 woorden. A1 is gratis.",
       "inLanguage": "nl",
-      "operatingSystem": "Android",
+      "operatingSystem": ["Android", "iOS"],
       "applicationCategory": "EducationalApplication",
       "audience": {
         "@type": "Audience",
@@ -228,14 +228,18 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="pill"><span class="dot" aria-hidden="true"></span>Android-test begint</p>
+        <p class="pill"><span class="dot" aria-hidden="true"></span>Op iPhone en Android</p>
         <h1>Een cursus Nederlands, van <em>A1 tot C2.</em></h1>
         <p class="lede">Voor wie in Nederland woont, werkt of studeert. Elke dag één rustige taak: voor de brief van de gemeente, het telefoontje naar de huisarts en, als het moet, het examen. Owly de uil groeit met je mee.</p>
         <div class="actions">
           <a class="button primary" href="#plans">Neem Dutchy Volledig</a>
           <a class="button secondary" href="cadeau/">Geef cadeau</a>
         </div>
-        <p class="note">Vanaf € 14,99 per 3 maanden, zeg op wanneer je wilt. Heel A1 is gratis. Eerst proberen? <a href="#beta">Doe mee met de Android-test</a>.</p>
+        <div class="stores" id="stores">
+          <a href="https://apps.apple.com/app/id6843675459"><img src="img/badge-app-store.svg" alt="Download in de App Store" width="120" height="40"></a>
+          <a href="https://play.google.com/store/apps/details?id=app.dutchy"><img src="img/badge-google-play.png" alt="Ontdek het op Google Play" width="135" height="52"></a>
+        </div>
+        <p class="note">Vanaf € 14,99 per 3 maanden, zeg op wanneer je wilt. Heel A1 is gratis.</p>
       </div>
 
       <div class="duo">
@@ -417,7 +421,7 @@
             <li>Geen advertenties</li>
           </ul>
           <div class="plan-cta">
-            <a class="button secondary" href="#beta">Doe mee met de Android-test</a>
+            <a class="button secondary" href="#stores">Haal Dutchy gratis</a>
           </div>
         </div>
         <div class="plan paid">
@@ -509,20 +513,6 @@
           <summary>Voor wie is het?</summary>
           <p>Voor volwassenen, vanaf 18 jaar. Er is geen leeftijdsvraag en geen kinderversie.</p>
         </details>
-      </div>
-    </div>
-  </section>
-
-  <section id="beta" aria-labelledby="beta-title">
-    <div class="wrap">
-      <div class="beta">
-        <p class="kicker">Android-test</p>
-        <h2 id="beta-title">Test Dutchy mee</h2>
-        <p>Dutchy begint binnenkort aan een gesloten test op Google Play. Mail me het adres van je Google-account en ik stuur je een uitnodiging, zodat je hem kunt installeren voordat hij uit is.</p>
-        <div class="actions">
-          <a class="button secondary" href="mailto:hallo@nightowly.dev?subject=Dutchy%20Android-test&amp;body=Mijn%20Google-account%3A%20">Doe mee met de test</a>
-          <span class="email">hallo@nightowly.dev</span>
-        </div>
       </div>
     </div>
   </section>
