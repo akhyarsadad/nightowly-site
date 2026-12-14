@@ -411,6 +411,9 @@ def render(page: dict) -> str:
     )
 
 
+DARK_BY_SYSTEM = 'matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"'
+
+
 def main() -> None:
     args = sys.argv[1:]
     site_url = ""
@@ -446,6 +449,9 @@ def main() -> None:
         if "{{WEB_PURCHASE_FORM}}" in text:
             lang = "nl" if page.relative_to(out).as_posix().startswith("dutchy/nl/") else "en"
             text = text.replace("{{WEB_PURCHASE_FORM}}", web_purchase_form(lang, web_url))
+        # Dutchy pages open in the light theme unless the visitor chose the dark one (the switch still works).
+        if page.relative_to(out).as_posix().startswith("dutchy/"):
+            text = text.replace(DARK_BY_SYSTEM, '"light"').replace("<html ", '<html data-default="light" ', 1) if DARK_BY_SYSTEM in text else text
         if text != before:
             page.write_text(text, encoding="utf-8")
     if site_url:
