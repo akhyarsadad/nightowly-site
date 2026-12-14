@@ -400,3 +400,21 @@ main > section.cta-band {
     text-align: center;
   }
 }
+
+/* Store badges in the hero: App Store and Google Play, side by side, 48 px tall. */
+.stores {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 0;
+}
+.stores a {
+  display: inline-flex;
+  min-height: 48px;
+}
+.stores img {
+  height: 48px;
+  width: auto;
+  display: block;
+}
