@@ -16,7 +16,7 @@
     var m = d.querySelectorAll('meta[name="theme-color"]');
     for (var i = 0; i < m.length; i++) {
       var own = m[i].getAttribute('data-t');
-      m[i].media = !fixed ? '(prefers-color-scheme: ' + own + ')' : own === t ? 'all' : 'not all';
+      m[i].media = !fixed && !root.hasAttribute('data-default') ? '(prefers-color-scheme: ' + own + ')' : own === t ? 'all' : 'not all';
     }
   }
   btn.hidden = false;
@@ -27,7 +27,7 @@
     paint(t, true);
   });
   (mq.addEventListener ? mq.addEventListener.bind(mq, 'change') : mq.addListener.bind(mq))(function () {
-    if (!stored()) paint(mq.matches ? 'dark' : 'light', false);
+    if (!stored() && !root.hasAttribute('data-default')) paint(mq.matches ? 'dark' : 'light', false);
   });
 })();
 
