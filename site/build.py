@@ -240,7 +240,7 @@ TEMPLATE = """<!doctype html>
 
 # Search and share tags: the canonical address, the EN/NL language pair, Open Graph and Twitter card.
 # `path` is the page's folder from the site root ("dutchy/support"); `alt` the other language's folder.
-OG_IMAGE = "dutchy/img/og.jpg"
+OG_IMAGE = "dutchy/img/og-v2.jpg"
 OG_IMAGE_ALT = {
     "en": "Dutchy, a Dutch course app from A1 to C2, with exam practice for inburgering, NT2 and KNM.",
     "nl": "Dutchy, een cursus Nederlands van A1 tot C2, met oefenexamens voor inburgering, NT2 en KNM.",
