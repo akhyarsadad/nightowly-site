@@ -115,6 +115,17 @@
 .gift-card-how { font-size: var(--step--1); color: var(--muted); max-width: 30ch; }
 .gift-card-until { font-size: var(--step--1); }
 
+/* The premium card (15 Dec 2026): deep green with a rose ribbon, Owly, the code on a cream plate. Print keeps black on white. */
+.gift-card {
+  border: 0; color: #fff; max-width: 28rem; position: relative; overflow: hidden; padding: 36px 24px 26px;
+  background: linear-gradient(155deg, #0f3b2c 0%, #1a5c43 60%, #1f6b4f 100%); box-shadow: 0 24px 40px -28px rgb(15 59 44 / 0.7);
+}
+.gift-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 8px; background: linear-gradient(90deg, #e8475f, #ff8fa8, #e8475f); }
+.gift-card .gift-card-owly { width: 130px; height: auto; border-radius: 0; }
+.gift-card-for { color: #fff; background: #e8475f; padding: 6px 14px; border-radius: 999px; font-weight: 700; }
+.gift-card-title { color: #fff; font-weight: 400; }
+.gift-card .gift-code { background: #fbf7f0; color: #0f3b2c; border: 1px solid #f3c2cc; border-radius: 16px; padding: 16px 18px; width: 100%; font-weight: 600; }
+.gift-card-how, .gift-card-until { color: #bfe3d0; }
 @media print {
   html, body { background: #fff !important; color: #000 !important; }
   .site-header, .site-footer, .skip, .no-print { display: none !important; }
