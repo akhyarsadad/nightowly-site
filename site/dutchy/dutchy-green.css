@@ -94,3 +94,14 @@ body { background: var(--gz-bg); color: var(--gz-ink); }
   .gz-price { padding-block: 72px; }
   .gz-cards { grid-template-columns: 1fr 1.05fr 1.05fr; }
 }
+
+/* "Coming soon" pop-up on the Google Play badge, until the store link is live (swap the button back to the <a> link). */
+.gz-stores .gz-soon { display: inline-flex; min-height: 48px; padding: 0; border: 0; background: none; cursor: pointer; }
+.gz-stores .gz-soon img { height: 48px; width: auto; display: block; }
+.gz-dialog { border: 0; border-radius: 22px; padding: 28px 26px 24px; max-width: 360px; width: calc(100% - 40px); background: var(--gz-surf); color: var(--gz-ink); box-shadow: 0 30px 60px rgb(0 0 0 / .35); text-align: center; }
+.gz-dialog::backdrop { background: rgb(15 40 30 / .55); }
+.gz-dialog h2 { font-size: 24px; margin: 0 0 10px; }
+.gz-dialog p { color: var(--gz-mut); margin: 0 0 20px; }
+.gz-dialog form { margin: 0; }
+.gz-dialog .btn { cursor: pointer; font: inherit; font-weight: 700; }
+.gz-dialog .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border-radius: 14px; border: 2px solid transparent; background: var(--gz-g); color: var(--gz-gt); font-size: 17px; }
