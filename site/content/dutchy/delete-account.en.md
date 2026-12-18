@@ -1,10 +1,10 @@
 # Delete your Dutchy account and data
 
-Dutchy is made by **night owly**. You can use the whole app without an account. An account only exists if you chose to sign in with Google to keep a backup of your progress. This page explains how to delete that account and the data under it.
+Dutchy is made by **night owly**. You can use the whole app without an account. An account only exists if you chose to sign in with Google or Apple to keep a backup of your progress. This page explains how to delete that account and the data under it.
 
 ## How to delete your account
 
-**In the app:** open Dutchy, go to **Settings → Account → Delete account (Account verwijderen)** (Delete account) and confirm.
+**In the app:** open Dutchy, go to **Settings → Account → Delete account (Account verwijderen)** and confirm.
 
 **Without the app:** open the [account deletion page](https://dutchy-ai.akhyarsadad.workers.dev/v1/account/delete), sign in with the same Google account, and confirm.
 

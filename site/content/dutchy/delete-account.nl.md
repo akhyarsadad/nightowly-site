@@ -1,6 +1,6 @@
 # Verwijder je Dutchy-account en gegevens
 
-Dutchy is gemaakt door **night owly**. Je kunt de hele app zonder account gebruiken. Een account bestaat alleen als je hebt gekozen om in te loggen met Google om een back-up van je voortgang te bewaren. Op deze pagina lees je hoe je dat account en de gegevens eronder verwijdert.
+Dutchy is gemaakt door **night owly**. Je kunt de hele app zonder account gebruiken. Een account bestaat alleen als je hebt gekozen om in te loggen met Google om een back-up van je voortgang te bewaren. Op deze pagina lees je hoe je dat account en de gegevens die erbij horen verwijdert.
 
 ## Zo verwijder je je account
 
@@ -13,7 +13,7 @@ Lukt geen van beide, mail dan naar hallo@nightowly.dev, dan helpen we je.
 ## Wat er wordt verwijderd
 
 - Je back-ups op onze server: je voortgang, je eigen woorden en aantekeningen, je lijsten en je instellingen.
-- Je accountnummer en de tellingen die de server daaronder bewaart voor de AI-functies (hoeveel gesprekken en beoordelingen je de laatste 30 dagen deed).
+- Je accountnummer en de tellingen die de server daaronder bewaart voor de AI-functies (hoeveel gesprekken je voerde en hoeveel beoordelingen je kreeg in de afgelopen 30 dagen).
 
 Alles wordt meteen verwijderd als je bevestigt. Er is geen wachttijd.
 

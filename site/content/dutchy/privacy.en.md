@@ -28,7 +28,7 @@ Dutchy reads Dutch aloud with recordings of a natural voice. The recordings for 
 
 ## AI check and Owly
 
-Dutchy uses AI in these places: in Examen you have a writing or speaking answer checked; in Spreken you hold a conversation with Owly and answer an exam question; and in Praat met Owly you speak freely and Owly gives feedback. With Dutchy Pro the parts of Dutchy Zakelijk come on top: you have a work email checked, you explain figures and Owly asks about them, and you do a role-play with Owly (Owly met karakter). That happens only when you start it yourself, and the first time Dutchy asks for your consent first. The task and your text (for speaking: what your phone heard) then go through our server at Cloudflare to the AI service. In a conversation with Owly, each turn also sends the conversation so far (your lines and Owly's), with the topic and the words you are practising, so that Owly can answer. The app names that service and its country before you agree, and asks again if the service changes. At present it is Claude by Anthropic, in the United States: a country outside the EU where your data may be less protected than here, which is why we ask for your explicit consent. What Anthropic does with the text falls under their commercial terms. Your name and your progress are not sent. The app does send a user code with every AI request: your restore code, a random code like DUTCHY-ABCD-EFGH-JKLM-NPQR that the app makes when it first starts, or, if you are signed in, your account number (see Sign in with Google or Apple and backup). That code is not a name or an email address; it is the same random number RevenueCat knows your purchases by (see Payments). Our server uses the code to count your AI limits (see the Terms of Use) and to ask RevenueCat whether you have Dutchy Volledig or Dutchy Pro. The code also goes along when you open a screen with AI or Jij → AI-gebruik, and after a purchase, a restore or a change to your subscription, so that our server can check what you may use. Our server does not keep your text or your conversations. Per code it keeps only when you started an AI check or a conversation with Owly (only the last 30 days count), how many of those fall in your current 30-day period, and whether you have Dutchy Volledig or Dutchy Pro. It also counts how many requests there are per day, per network address as a code that lasts one day, and per conversation (under a random conversation number) how many replies Owly gave and how long the AI took. Without Dutchy Volledig, only the free Spreken topic of each level goes to the AI. For each check it sends PostHog (see Usage statistics) technical data only: which AI model, how long it took, how much text went in and came out, and whether it worked; never the task, your text or the feedback. Do not put real personal details in a text you have checked.
+Dutchy uses AI in these places: in Examen you have a writing or speaking answer checked; in Spreken you hold a conversation with Owly and answer an exam question; and in Praat met Owly you speak freely and Owly gives feedback. With Dutchy Pro, Dutchy Zakelijk adds more: you have a work email checked, you explain figures and Owly asks about them, and you do a role-play with Owly (Owly met karakter). That happens only when you start it yourself, and the first time Dutchy asks for your consent first. The task and your text (for speaking: what your phone heard) then go through our server at Cloudflare to the AI service. In a conversation with Owly, each turn also sends the conversation so far (your lines and Owly's), with the topic and the words you are practising, so that Owly can answer. The app names that service and its country before you agree, and asks again if the service changes. At present it is Claude by Anthropic, in the United States: a country outside the EU where your data may be less protected than here, which is why we ask for your explicit consent. What Anthropic does with the text falls under their commercial terms. Your name and your progress are not sent. The app does send a user code with every AI request: your restore code, a random code like DUTCHY-ABCD-EFGH-JKLM-NPQR that the app makes when it first starts, or, if you are signed in, your account number (see Sign in with Google or Apple and backup). That code is not a name or an email address; it is the same random number RevenueCat knows your purchases by (see Payments). Our server uses the code to count your AI limits (see the Terms of Use) and to ask RevenueCat whether you have Dutchy Volledig or Dutchy Pro. The code also goes along when you open a screen with AI or Jij → AI-gebruik, and after a purchase, a restore or a change to your subscription, so that our server can check what you may use. Our server does not keep your text or your conversations. Per code it keeps only when you started an AI check or a conversation with Owly (only the last 30 days count), how many of those fall in your current 30-day period, and whether you have Dutchy Volledig or Dutchy Pro. It also counts how many requests there are per day, per network address as a code that lasts one day, and per conversation (under a random conversation number) how many replies Owly gave and how long the AI took. Without Dutchy Volledig, only the free Spreken topic of each level goes to the AI. For each check it sends PostHog (see Usage statistics) technical data only: which AI model, how long it took, how much text went in and came out, and whether it worked; never the task, your text or the feedback. Do not put real personal details in a text you send for checking.
 
 Dutchy sells no AI credits now. If we ever turn them on, our server also keeps your balance under the same code (bought, used, and the monthly credits of Dutchy Volledig), never what you wrote or said. You keep the code yourself; anyone who has it can use your credits.
 
@@ -54,7 +54,7 @@ Under that account number we keep your backup on our server at Cloudflare: the s
 
 While you are signed in, your purchases belong to this account number at RevenueCat (see Payments), so they follow you to a new phone.
 
-Signing out erases nothing. Delete account (Settings → Account → Delete account) erases every backup under your account at once; you can also do that without the app, on the deletion page we name in the store, or by email. Progress on your phone stays.
+Signing out erases nothing. Delete account (Settings → Account → Account verwijderen) erases every backup under your account at once; you can also do that without the app, on the deletion page we name in the store, or by email. Progress on your phone stays.
 
 Legal basis: our agreement with you (GDPR Article 6(1)(b)): you ask us to keep your backup.
 
@@ -66,7 +66,7 @@ Each note carries the app version, the kind of device (iPhone, Android or web) w
 
 Like any server you connect to, PostHog sees your IP address. PostHog derives a rough location from it, the country and the city, and adds it to the notes. The app never asks for your precise location.
 
-Legal basis: your consent (GDPR Article 6(1)(a), and Article 11.7a of the Dutch Telecommunications Act). You withdraw it as easily as you gave it: Settings → Je gegevens → Help Dutchy beter maken. The app then sends no more statistics, and anything still waiting is dropped. What was already sent is not tied to your name or email address and we cannot find it per person (see Your rights); only the screen recordings go by themselves, after 30 days.
+Legal basis: your consent (GDPR Article 6(1)(a), and Article 11.7a of the Dutch Telecommunications Act). You withdraw it as easily as you gave it: Settings → Je gegevens → Help Dutchy beter maken. The app then sends no more statistics, and anything still waiting is dropped. What was already sent is not tied to your name or email address and we cannot find it per person (see Your rights); only the screen recordings are deleted automatically, after 30 days.
 
 PostHog handles this data only to provide its service to us, under its data processing terms, and keeps it for as long as we use its service. PostHog’s own policy: https://posthog.com/privacy
 
@@ -76,13 +76,13 @@ Separately, and without PostHog, Dutchy counts how far new users get in the intr
 
 The subscription runs through Apple or Google. They process the payment; we never see your payment details.
 
-To know whether you hold a valid subscription, the app uses RevenueCat (RevenueCat, Inc., United States), a subscription-management service. It receives: a random identifier made for this install of the app (never your name, email address or phone number); on iPhone plus Apple’s “identifier for vendor”, an ID iOS gives one developer’s apps on your phone; your purchase and subscription status and the purchase receipts from Apple or Google; a creator’s code, if you entered one; the technical data needed for this: app version, app ID, phone model, operating system version, language and country or storefront; and technical reports about the check itself: how long it took and which error codes the store returned. Like any server you connect to, RevenueCat sees your IP address whenever the app connects.
+To know whether you hold a valid subscription, the app uses RevenueCat (RevenueCat, Inc., United States), a subscription-management service. It receives: a random identifier made for this install of the app (never your name, email address or phone number); on iPhone, also Apple’s “identifier for vendor”, an ID iOS gives one developer’s apps on your phone; your purchase and subscription status and the purchase receipts from Apple or Google; a creator’s code, if you entered one; the technical data needed for this: app version, app ID, phone model, operating system version, language and country or storefront; and technical reports about the check itself: how long it took and which error codes the store returned. Like any server you connect to, RevenueCat sees your IP address whenever the app connects.
 
 This happens when the app starts or comes back on screen, when you open the subscription screen, and when you buy or restore. It is used to unlock, restore and keep track of your subscription, to catch fake receipts, and to show us purchase figures (purchases, renewals, cancellations). It is never used for adverts or tracking, and no decisions about you are made automatically. Your progress, notes, word lists, texts and pronunciation profile never go to RevenueCat.
 
 After a purchase, a restore or a change to your subscription, the app also sends your user code (see AI check and Owly) to our own server, which then asks RevenueCat whether you have Dutchy Volledig or Dutchy Pro, so that the AI limits are right.
 
-Legal basis (GDPR): performing the agreement with you, which is the subscription you take, and our legitimate interest in catching fake receipts and keeping purchase figures.
+Legal basis (GDPR): performing the agreement with you, which is the subscription you take out, and our legitimate interest in catching fake receipts and keeping purchase figures.
 
 RevenueCat handles this data only to provide its service to us, under its data processing terms. Apart from the speech recognition, the AI features, signing in with its backup and the usage statistics described above, no company other than RevenueCat and Apple or Google gets data from the app. RevenueCat processes the data in the United States; transfers from the EU, the UK and other places with rules on sending data abroad rely on the safeguards set out in its data processing terms. RevenueCat keeps the data for as long as we use its service, or until you ask for it to be deleted, under its own retention terms. RevenueCat’s own policy: https://www.revenuecat.com/privacy/
 
@@ -111,7 +111,7 @@ Why, and on what basis (GDPR): to carry out the purchase and deliver the code (p
 
 How long: we keep your email address with the code record until the code is redeemed or has expired, and remove it from our server a month after that. Stripe keeps payment records as long as the law requires, under its own terms.
 
-Ask us by email and we delete your email address from our records earlier; we cannot delete what Stripe must keep by law.
+Ask us by email and we will delete your email address from our records sooner; we cannot delete what Stripe must keep by law.
 
 ## Sending feedback
 
@@ -119,9 +119,9 @@ In Settings you can send a short report showing where you got to in the course: 
 
 You see the whole thing before sending, and the app does not send this report on its own: you send it yourself through your own mail or share sheet. If you do not, nothing happens.
 
-If something about a question seems wrong, you can report it at your answer with the little flag. That opens your own mail app with a message to us: the question, your answer, what you think is wrong and the app version. You send that yourself too.
+If something about a question seems wrong, you can report it with the little flag next to your answer. That opens your own mail app with a message to us: the question, your answer, what you think is wrong and the app version. You send that yourself too.
 
-In the app you can post an idea, a mistake or a question to a public feedback board on our website (nightowly.dev/dutchy/feedback), where others vote and comment. Your post and comments are public once we have read them, under a random name such as ‘Vrolijke Tulp’, never your own. No account and no email address are asked. To count a vote once, the app keeps a random code and sends it along whenever you open the board or post something; our server keeps only a scrambled form of it, plus a scrambled form of your network address for one day, against spam. Ask us by email and we remove a post or comment of yours.
+In the app you can post an idea, a mistake or a question to a public feedback board on our website (nightowly.dev/dutchy/feedback), where others vote and comment. Your post and comments are public once we have read them, under a random name such as ‘Vrolijke Tulp’, never your own. No account or email address is asked for. To count a vote once, the app keeps a random code and sends it along whenever you open the board or post something; our server keeps only a scrambled form of it, plus a scrambled form of your network address for one day, against spam. Ask us by email and we will remove a post or comment of yours.
 
 Now and then, after a lesson, the app asks how it went: thumbs up or down, and after a thumbs down what was wrong and an optional line. Your answer goes to our server, without your name or any account, also when the usage statistics are off, and only we read it.
 
@@ -139,7 +139,7 @@ Both handle this data only to provide their service to us, under their data proc
 
 The payment page belongs to RevenueCat and Stripe, and they may use the cookies a payment needs. Our own website sets no cookies for this and keeps nothing in your browser.
 
-Why, and on what basis (GDPR): to carry out the subscription you take (performing the agreement), to meet tax and bookkeeping duties (legal obligation), and to stop fraud and fake links (legitimate interest).
+Why, and on what basis (GDPR): to carry out the subscription you take out (performing the agreement), to meet tax and bookkeeping duties (legal obligation), and to stop fraud and fake links (legitimate interest).
 
 How long: while your subscription runs, and after that as long as the law requires us to keep payment records. Stripe keeps payment records as long as the law requires, under its own terms. Ask us by email and we have the other records about you deleted, as far as the law allows.
 
@@ -151,13 +151,13 @@ Instead of a cookie banner, the app asks after your first lesson whether you wan
 
 ## Children
 
-Dutchy is meant for adults (18 and over) and is listed that way in the app stores. The app asks nobody for a name, email address or other details. All that is sent is the purchase check under Payments, your backup if you sign in, and, after your yes, the usage statistics and what you send to the AI. If you type something yourself on the feedback board or at the thumbs question, that goes to our server too. If you know a child used the app and shared data, email us and we will delete it.
+Dutchy is meant for adults (18 and over) and is listed that way in the app stores. The app does not require a name, email address or other details. All that is sent is the purchase check under Payments, your backup if you sign in, and, after your yes, the usage statistics and what you send to the AI. If you type something yourself on the feedback board or at the thumbs question, that goes to our server too. If you know a child used the app and shared data, email us and we will delete it.
 
 ## Your rights
 
 Under the GDPR you have rights of access, correction, erasure, objection, restriction and portability. We do not hold your progress (only your backup if you sign in; Delete account erases it), so you exercise most of those rights yourself: export gives you access, and erase in Settings is deletion.
 
-The usage statistics hang on a random install number, not on your name, so we cannot look them up per person. You object with the Help Dutchy beter maken switch in Settings: after that nothing more is sent.
+The usage statistics are tied to a random install number, not on your name, so we cannot look them up per person. You object with the Help Dutchy beter maken switch in Settings: after that nothing more is sent.
 
 To have RevenueCat delete the purchase records about your install, email us which store you bought from and the order number from your purchase confirmation. If you have an active subscription, cancel it first and then uninstall Dutchy.
 
