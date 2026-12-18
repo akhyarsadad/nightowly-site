@@ -56,7 +56,7 @@ De AI-beoordeling van je antwoorden en de gesprekken met Owly komen van een AI. 
 
 Met Dutchy Volledig laat je in elke periode van 7 dagen 5 schrijf- of spreekantwoorden nakijken door AI; schrijven en spreken tellen samen. Zonder Dutchy Volledig is de AI-beoordeling in Examen niet beschikbaar. Met Owly kun je elke dag 10 gesprekken voeren. Zonder Dutchy Volledig kan dat alleen in het gratis Spreken-onderwerp van elk niveau; de andere onderwerpen en Praat met Owly horen bij Dutchy Volledig. Met Dutchy Pro heb je ruimere grenzen en daarbovenop 20 AI-controles voor e-mails en rapporten per 7 dagen en 45 per periode van 30 dagen; de actuele aantallen zie je bij Jij → AI-gebruik.
 
-Tulpen verdien je in de app door te oefenen en geef je alleen uit in Owly’s winkel, niet aan AI. Een extra die je eerder met tulpen nam, loopt binnen 7 dagen af. Je kunt tulpen niet kopen, ze hebben geen geldwaarde en je kunt ze niet inwisselen voor geld. Dutchy verkoopt geen AI-credits of ander tegoed voor AI.
+Tulpen verdien je in de app door te oefenen en geef je alleen uit in Owly’s winkel, niet aan AI. Een extra die je eerder met tulpen kocht, loopt binnen 7 dagen af. Je kunt tulpen niet kopen, ze hebben geen geldwaarde en je kunt ze niet inwisselen voor geld. Dutchy verkoopt geen AI-credits of ander tegoed voor AI.
 
 Daarnaast geldt per persoon een maandgrens: met Dutchy Volledig hoogstens 60 gesprekken met Owly en 20 AI-beoordelingen per periode van 30 dagen, gerekend vanaf je eerste AI-gebruik. Is die grens bereikt, dan werkt de AI weer vanaf de datum die de app laat zien. Een gesprek dat al loopt maak je af, en lessen, examens en woorden werken gewoon door.
 
@@ -92,7 +92,7 @@ De lessen, oefeningen, voorbeeldzinnen, uitleg en oefenexamens in Dutchy zijn ge
 
 De grammaticacontrole en de uitspraakfeedback zijn op regels gebaseerd. Ze missen dingen. Gebruik ze om te leren, niet als eindoordeel over een brief die ertoe doet.
 
-De app geeft geen juridisch, medisch of financieel advies. Situaties als de huisarts of de gemeente komen erin voor om taal te oefenen, niet om je te adviseren.
+De app geeft geen juridisch, medisch of financieel advies. Situaties bij de huisarts of de gemeente komen erin voor om taal te oefenen, niet om je te adviseren.
 
 ## Je voortgang
 
@@ -104,7 +104,7 @@ De app doet wat hij kan om hem te beschermen: hij vraagt je browser de opslag ni
 
 Dutchy wordt geleverd zoals hij is. Voor zover de wet dat toestaat, is de maker niet aansprakelijk voor schade die voortkomt uit het gebruik van de app, waaronder verloren voortgang.
 
-Niets in deze voorwaarden beperkt rechten die je als consument hebt onder Nederlands of Europees recht. Waar deze voorwaarden botsen met die rechten, gaan die rechten voor.
+Niets in deze voorwaarden beperkt rechten die je als consument hebt op grond van het Nederlandse of Europese recht. Waar deze voorwaarden botsen met die rechten, gaan die rechten voor.
 
 ## Wijzigingen en recht
 
