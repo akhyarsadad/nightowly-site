@@ -1,6 +1,6 @@
 # Privacy Statement
 
-*Last updated: 12 December 2026*
+*Last updated: 18 December 2026*
 
 ## The short version
 
@@ -79,6 +79,8 @@ The subscription runs through Apple or Google. They process the payment; we neve
 To know whether you hold a valid subscription, the app uses RevenueCat (RevenueCat, Inc., United States), a subscription-management service. It receives: a random identifier made for this install of the app (never your name, email address or phone number); on iPhone, also Apple’s “identifier for vendor”, an ID iOS gives one developer’s apps on your phone; your purchase and subscription status and the purchase receipts from Apple or Google; a creator’s code, if you entered one; the technical data needed for this: app version, app ID, phone model, operating system version, language and country or storefront; and technical reports about the check itself: how long it took and which error codes the store returned. Like any server you connect to, RevenueCat sees your IP address whenever the app connects.
 
 This happens when the app starts or comes back on screen, when you open the subscription screen, and when you buy or restore. It is used to unlock, restore and keep track of your subscription, to catch fake receipts, and to show us purchase figures (purchases, renewals, cancellations). It is never used for adverts or tracking, and no decisions about you are made automatically. Your progress, notes, word lists, texts and pronunciation profile never go to RevenueCat.
+
+For those figures, RevenueCat’s server also passes each purchase, renewal, cancellation and change of your subscription on to our usage statistics at PostHog (in the EU, see Usage statistics): the kind of event, the product, the price and currency, the store and the store’s country or region, with the same random identifier. This goes from server to server, also if you did not say yes to usage statistics: nothing goes from your phone to PostHog, there is no screen recording and it is never used for adverts. We do this because we need to see which subscriptions are running (legitimate interest). To have this data deleted, email us (see Your rights).
 
 After a purchase, a restore or a change to your subscription, the app also sends your user code (see AI check and Owly) to our own server, which then asks RevenueCat whether you have Dutchy Volledig or Dutchy Pro, so that the AI limits are right.
 

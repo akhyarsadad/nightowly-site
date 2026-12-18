@@ -1,6 +1,6 @@
 # Privacyverklaring
 
-*Laatst bijgewerkt: 12 december 2026*
+*Laatst bijgewerkt: 18 december 2026*
 
 ## De korte versie
 
@@ -79,6 +79,8 @@ Het abonnement loopt via Apple of Google. Zij verwerken de betaling; wij zien je
 Om te weten of je een geldig abonnement hebt, gebruikt de app RevenueCat, Inc. (Verenigde Staten), een dienst voor abonnementsbeheer. Die ontvangt: een willekeurig nummer dat voor deze installatie van de app is gemaakt (nooit je naam, e-mailadres of telefoonnummer); op iPhone daarnaast Apples “identifier for vendor”, een ID dat iOS aan de apps van één ontwikkelaar op je telefoon geeft; de status van je aankoop en abonnement en de aankoopbewijzen van Apple of Google; de code van een creator, als je die invulde; de technische gegevens die daarvoor nodig zijn: appversie, app-ID, telefoonmodel, versie van het besturingssysteem, taal en land of regio van de store; en technische meldingen over de controle zelf: hoe lang die duurde en welke foutcodes de store gaf. Zoals elke server waarmee je verbinding maakt, ziet RevenueCat daarbij je IP-adres.
 
 Dat gebeurt als de app start of weer op je scherm komt, als je het abonnementsscherm opent, en als je koopt of herstelt. Het dient om je abonnement te ontgrendelen, te herstellen en bij te houden, om valse aankoopbewijzen op te sporen en om ons cijfers over aankopen te laten zien (aankopen, verlengingen, opzeggingen). Het wordt nooit gebruikt voor advertenties of tracking, en er worden geen geautomatiseerde besluiten over je genomen. Je voortgang, aantekeningen, woordenlijsten, teksten en uitspraakprofiel gaan nooit naar RevenueCat.
+
+Voor die cijfers stuurt de server van RevenueCat elke aankoop, verlenging, opzegging en wijziging van je abonnement ook door naar onze gebruiksstatistieken bij PostHog (in de EU, zie Gebruiksstatistieken): het soort gebeurtenis, het product, de prijs en munteenheid, de store en het land of de regio van de store, met hetzelfde willekeurige nummer. Dat gebeurt van server naar server, ook als je geen ja zei op de gebruiksstatistieken: er gaat niets van je telefoon naar PostHog, er is geen schermopname en het wordt nooit gebruikt voor advertenties. Wij doen dit omdat we moeten kunnen zien welke abonnementen lopen (gerechtvaardigd belang). Wil je dat deze gegevens worden verwijderd, mail ons dan (zie Je rechten).
 
 Na een aankoop, een herstel of een wijziging van je abonnement stuurt de app je gebruikerscode (zie AI-beoordeling en Owly) ook naar onze eigen server, die RevenueCat dan vraagt of je Dutchy Volledig of Dutchy Pro hebt, zodat de AI-limieten kloppen.
 
