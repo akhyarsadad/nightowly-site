@@ -1,6 +1,6 @@
 # Gebruiksvoorwaarden
 
-*Laatst bijgewerkt: 12 december 2026*
+*Laatst bijgewerkt: 19 december 2026*
 
 ## Wie Dutchy aanbiedt
 
@@ -56,7 +56,7 @@ De AI-beoordeling van je antwoorden en de gesprekken met Owly komen van een AI. 
 
 Met Dutchy Volledig laat je in elke periode van 7 dagen 5 schrijf- of spreekantwoorden nakijken door AI; schrijven en spreken tellen samen. Zonder Dutchy Volledig is de AI-beoordeling in Examen niet beschikbaar. Met Owly kun je elke dag 10 gesprekken voeren. Zonder Dutchy Volledig kan dat alleen in het gratis Spreken-onderwerp van elk niveau; de andere onderwerpen en Praat met Owly horen bij Dutchy Volledig. Met Dutchy Pro heb je ruimere grenzen en daarbovenop 20 AI-controles voor e-mails en rapporten per 7 dagen en 45 per periode van 30 dagen; de actuele aantallen zie je bij Jij → AI-gebruik.
 
-Tulpen verdien je in de app door te oefenen en geef je alleen uit in Owly’s winkel, niet aan AI. Een extra die je eerder met tulpen kocht, loopt binnen 7 dagen af. Je kunt tulpen niet kopen, ze hebben geen geldwaarde en je kunt ze niet inwisselen voor geld. Dutchy verkoopt geen AI-credits of ander tegoed voor AI.
+Dutchy heeft geen munten of punten om uit te geven. De spullen in Owly’s winkel komen vrij door lessen af te maken; ze zijn niet te koop en hebben geen geldwaarde. Een AI-extra die je eerder kreeg, loopt binnen 7 dagen af. Dutchy verkoopt geen AI-credits of ander tegoed voor AI.
 
 Daarnaast geldt per persoon een maandgrens: met Dutchy Volledig hoogstens 60 gesprekken met Owly en 20 AI-beoordelingen per periode van 30 dagen, gerekend vanaf je eerste AI-gebruik. Is die grens bereikt, dan werkt de AI weer vanaf de datum die de app laat zien. Een gesprek dat al loopt maak je af, en lessen, examens en woorden werken gewoon door.
 

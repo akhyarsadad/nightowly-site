@@ -1,6 +1,6 @@
 # Terms of Use
 
-*Last updated: 12 December 2026*
+*Last updated: 19 December 2026*
 
 ## Who provides Dutchy
 
@@ -56,7 +56,7 @@ The AI check of your answers and the conversations with Owly come from an AI. It
 
 With Dutchy Volledig you can have 5 written or spoken answers checked by AI in any 7-day period; writing and speaking count together. Without Dutchy Volledig the AI check in Examen is not available. You can have 10 conversations with Owly every day. Without Dutchy Volledig that is only in the free Spreken topic of each level; the other topics and Praat met Owly come with Dutchy Volledig. Dutchy Pro has higher limits, plus 20 AI checks for emails and reports per 7 days and 45 per 30-day period; the current numbers are under Jij → AI-gebruik.
 
-You earn tulpen (tulips) in the app by practising, and you spend them only in Owly's shop, not on AI. An extra you took earlier with tulpen runs out within 7 days. You cannot buy tulpen, they have no cash value and they cannot be exchanged for money. Dutchy does not sell AI credits or any other balance for AI.
+Dutchy has no coins or points to spend. The things in Owly's shop unlock as you finish lessons; they are not for sale and have no cash value. An AI extra you got earlier runs out within 7 days. Dutchy does not sell AI credits or any other balance for AI.
 
 There is also a monthly limit per person: with Dutchy Volledig at most 60 conversations with Owly and 20 AI checks in each 30-day period, counted from your first AI use. When that limit is reached, the AI works again from the date the app shows. A conversation already in progress can be finished, and lessons, exams and words keep working.
 
