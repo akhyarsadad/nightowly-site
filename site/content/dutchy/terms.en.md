@@ -16,11 +16,11 @@ Dutchy is a Dutch course that runs on your own device. These terms are between y
 
 Dutchy is for adults (18 and over).
 
-You do not need an account: the whole app works without one. If you want us to keep a backup of your progress, you can sign in with Google (or, on an iPhone, with Apple); that is optional. We keep no name or email address of yours, except when you buy a gift code on our website (see Gift codes). You delete your account and its backups yourself in the app: Settings → Account → Delete account (Delete account). What we keep is in the Privacy Statement.
+You do not need an account: the whole app works without one. If you want us to keep a backup of your progress, you can sign in with Google (or, on an iPhone, with Apple); that is optional. We keep no name or email address of yours, except when you buy a gift code on our website (see Gift codes). You delete your account and its backups yourself in the app: Settings → Account → Account verwijderen (Delete account). What we keep is in the Privacy Statement.
 
 ## What is free
 
-All A1 lessons and conversations are free, and the first chapter of the story, along with the dictionary, the phrasebook, the grammar reference, the pronunciation guide, the writing help and the level test. Those stay free.
+All A1 lessons and conversations are free, as are the first chapter of the story, the dictionary, the phrasebook, the grammar reference, the pronunciation guide, the writing help and the level test. Those stay free.
 
 There are no adverts in the app and there is no advert-supported version.
 
@@ -47,7 +47,7 @@ You can buy Dutchy Volledig as a gift on nightowly.dev/dutchy/cadeau/. This part
 - **Redeeming.** In the app: Instellingen → Cadeaucode (Settings → Gift code). A code works once. Volledig starts when it is redeemed and runs for the months you bought.
 - **Someone who already has Volledig.** The gift months start when their current Volledig ends, so no day is lost. A gift does not pause, cancel or refund a subscription from Google Play or the App Store.
 - **Valid for 12 months.** A code that has not been redeemed 12 months after the purchase expires and cannot be used any more.
-- **Your right of withdrawal.** As a consumer you may withdraw from the purchase within 14 days, without giving a reason. At the purchase you ask us to deliver the code at once and you confirm that your right of withdrawal ends when the code is redeemed. Until it is redeemed, you can still withdraw within those 14 days: email hallo@nightowly.dev with the email address you used. We refund the payment and the code stops working. A code that has been redeemed cannot be refunded.
+- **Your right of withdrawal.** As a consumer you may withdraw from the purchase within 14 days, without giving a reason. When you buy, you ask us to deliver the code at once and you confirm that your right of withdrawal ends when the code is redeemed. Until it is redeemed, you can still withdraw within those 14 days: email hallo@nightowly.dev with the email address you used. We refund the payment and the code stops working. A code that has been redeemed cannot be refunded.
 - **Who sells it.** night owly, Dutch trade register (KvK) 42238203. A gift code is not a store purchase: Google and Apple are not involved, and a refund goes through us.
 
 ## AI check and Owly
@@ -73,7 +73,7 @@ You can also subscribe to Dutchy Volledig on nightowly.dev/dutchy/abonnement/. T
 - **Renewal.** The subscription renews automatically for another three months, at €14.99, until you cancel. If the price changes, you are told before it applies and you can cancel before then.
 - **Unlocking in the app.** After you pay you get an email with a link. Opened on a phone with the Dutchy app, the link turns Volledig on. Keep the link to yourself: it unlocks Volledig on the phone that opens it first. If the link has expired, the app says so and a new link is sent to the same email address.
 - **Cancelling.** You can cancel at any time, with the link in the email with your receipt, or by email to hallo@nightowly.dev. Cancelling stops the next renewal. You keep Volledig until the end of the period you have paid for. We do not refund the part of a period that has already started, unless the law requires it.
-- **Your right of withdrawal.** As a consumer you may withdraw from the purchase within 14 days, without giving a reason. At the purchase you ask us to make Volledig available at once and you confirm that your right of withdrawal ends once you have opened the link in the app and started using Volledig. Until then you can still withdraw within those 14 days: email hallo@nightowly.dev with the email address you used. We refund the payment and the link stops working.
+- **Your right of withdrawal.** As a consumer you may withdraw from the purchase within 14 days, without giving a reason. When you buy, you ask us to make Volledig available at once and you confirm that your right of withdrawal ends once you have opened the link in the app and started using Volledig. Until then you can still withdraw within those 14 days: email hallo@nightowly.dev with the email address you used. We refund the payment and the link stops working.
 - **Refunds.** A web subscription is not a store purchase: Google and Apple are not involved, and a refund goes through us, back to the payment method you used.
 - **Another subscription.** A subscription in Google Play or the App Store is separate. Cancelling one does not cancel the other.
 - **Who sells it.** night owly, Dutch trade register (KvK) 42238203.
@@ -102,13 +102,13 @@ The app does what it can to protect it: it asks your browser not to clear its st
 
 ## Liability
 
-Dutchy is provided as it is. To the extent the law allows, the maker is not liable for loss arising from use of the app, including lost progress.
+Dutchy is provided as is. To the extent the law allows, the maker is not liable for loss arising from use of the app, including lost progress.
 
 Nothing in these terms limits the rights you have as a consumer under Dutch or European law. Where these terms conflict with those rights, those rights prevail.
 
 ## Changes and governing law
 
-The date at the top of this page shows the latest version. If these terms change materially, we will say so in the app (under ‘New in Dutchy’) or on our website.
+The date at the top of this page shows the latest version. If these terms change materially, we will say so in the app (under ‘Nieuw in Dutchy’) or on our website.
 
 These terms are governed by Dutch law.
 
