@@ -1,6 +1,6 @@
 # KNM-examen
 
-KNM is het examen over leven in Nederland: werk, zorg, wonen, onderwijs, instanties en je rechten. Dutchy heeft 150 oefenvragen, elk met uitleg.
+KNM is het examen over leven in Nederland: werk, zorg, wonen, onderwijs, instanties en je rechten. Dutchy heeft ruim 100 oefenvragen, elk met uitleg.
 
 <p><a class="button primary" href="../#stores">Haal Dutchy gratis</a></p>
 
@@ -20,7 +20,7 @@ KNM hoort bij de taalexamens: [inburgering A2](../inburgering-a2/) of, voor de B
 
 ## Oefenen met Dutchy
 
-- 150 vragen over acht thema’s, en een oefenexamen met de klok.
+- Ruim 100 vragen over acht thema’s, en een oefenexamen met de klok.
 - Een cursus van A1 tot C2 die ernaartoe werkt: grammatica, woorden, luisteren en spreken.
 - A1 is gratis. De oefenexamens horen bij Dutchy Volledig.
 

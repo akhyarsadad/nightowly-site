@@ -1,6 +1,6 @@
 # KNM exam
 
-KNM is the exam about life in the Netherlands: work, health care, housing, education, public services and your rights. Dutchy has 150 practice questions, each with the reason.
+KNM is the exam about life in the Netherlands: work, health care, housing, education, public services and your rights. Dutchy has over 100 practice questions, each with the reason.
 
 <p><a class="button primary" href="../#stores">Get Dutchy free</a></p>
 
@@ -20,7 +20,7 @@ KNM comes with the language exams: [inburgering A2](../inburgering-a2/) or, for 
 
 ## Practise with Dutchy
 
-- 150 questions on eight themes, and a mock exam with the clock.
+- Over 100 questions on eight themes, and a mock exam with the clock.
 - A course from A1 to C2 that leads up to it: grammar, words, listening and speaking.
 - A1 is free. The practice exams are part of Dutchy Volledig.
 
