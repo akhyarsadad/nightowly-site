@@ -44,7 +44,7 @@ APPS = {
         "home": "dutchy",
         "icons": "dutchy/img",
         "nav": ("Features", "Pricing", "FAQ", "Support", "Privacy", "Terms"),
-        "footer": ("Privacy statement", "Terms of use", "Support"),
+        "footer": ("Privacy statement", "Terms of use", "Support", "Accessibility"),
         "by": "Dutchy by",
         "skip": "Skip to content",
         "alt": ("nl", "Nederlands"),
@@ -55,7 +55,7 @@ APPS = {
         "home": "dutchy/nl",
         "icons": "dutchy/img",
         "nav": ("Functies", "Prijzen", "Vragen", "Support", "Privacy", "Voorwaarden"),
-        "footer": ("Privacyverklaring", "Gebruiksvoorwaarden", "Support"),
+        "footer": ("Privacyverklaring", "Gebruiksvoorwaarden", "Support", "Toegankelijkheid"),
         "by": "Dutchy van",
         "skip": "Ga naar de inhoud",
         "alt": ("en", "English"),
@@ -87,7 +87,37 @@ PAGES = [
          description="Zo verwijder je je Dutchy-account en de back-up eronder, wat meteen wordt verwijderd en wat blijft bewaard."),
     dict(app="dutchy", lang="nl", source="site/content/dutchy/terms.nl.md", out="dutchy/nl/terms",
          title="Dutchy Gebruiksvoorwaarden", nav="terms",
-         description="De voorwaarden voor Dutchy en het abonnement: wat gratis is, hoe verlengen en opzeggen werken, en wat de app niet is."),
+         description="De voorwaarden voor Dutchy en het abonnement: wat gratis is, hoe verlengen en opzeggen werken, en wat de app niet is."),    # One page per exam (the audit of 23 December 2026): the parts and times as the app has them (src/content/exams.ts there).
+    dict(app="dutchy", lang="en", source="site/content/dutchy/inburgering-a2.en.md", out="dutchy/inburgering-a2",
+         title="Inburgering exam A2: the parts, the times and practice", nav="", fit_table=True,
+         description="The civic integration exam at A2 has four language parts and KNM. Dutchy has eight full practice exams in the same format."),
+    dict(app="dutchy", lang="nl", source="site/content/dutchy/inburgering-a2.nl.md", out="dutchy/nl/inburgering-a2",
+         title="Inburgeringsexamen A2: onderdelen, tijden en oefenen", nav="", fit_table=True,
+         description="Het inburgeringsexamen op A2 heeft vier taalonderdelen en KNM. Dutchy heeft acht volledige oefenexamens in dezelfde vorm."),
+    dict(app="dutchy", lang="en", source="site/content/dutchy/staatsexamen-nt2-b1.en.md", out="dutchy/staatsexamen-nt2-b1",
+         title="State exam NT2 Programme I (B1): the parts, the times and practice", nav="", fit_table=True,
+         description="The Staatsexamen NT2 Programma I is the Dutch state exam at B1. Dutchy has eight full practice exams in the same format."),
+    dict(app="dutchy", lang="nl", source="site/content/dutchy/staatsexamen-nt2-b1.nl.md", out="dutchy/nl/staatsexamen-nt2-b1",
+         title="Staatsexamen NT2 Programma I (B1): onderdelen, tijden en oefenen", nav="", fit_table=True,
+         description="Het Staatsexamen NT2 Programma I is het staatsexamen Nederlands op B1. Dutchy heeft acht volledige oefenexamens in dezelfde vorm."),
+    dict(app="dutchy", lang="en", source="site/content/dutchy/staatsexamen-nt2-b2.en.md", out="dutchy/staatsexamen-nt2-b2",
+         title="State exam NT2 Programme II (B2): the parts, the times and practice", nav="", fit_table=True,
+         description="The Staatsexamen NT2 Programma II is the Dutch state exam at B2. Dutchy has eight full practice exams in the same format."),
+    dict(app="dutchy", lang="nl", source="site/content/dutchy/staatsexamen-nt2-b2.nl.md", out="dutchy/nl/staatsexamen-nt2-b2",
+         title="Staatsexamen NT2 Programma II (B2): onderdelen, tijden en oefenen", nav="", fit_table=True,
+         description="Het Staatsexamen NT2 Programma II is het staatsexamen Nederlands op B2. Dutchy heeft acht volledige oefenexamens in dezelfde vorm."),
+    dict(app="dutchy", lang="en", source="site/content/dutchy/knm.en.md", out="dutchy/knm",
+         title="KNM exam: what it asks, the time and practice", nav="", fit_table=True,
+         description="KNM is the exam about life in the Netherlands: work, health care, housing, education, public services and your rights. Dutchy has 150 practice questions, each with the reason."),
+    dict(app="dutchy", lang="nl", source="site/content/dutchy/knm.nl.md", out="dutchy/nl/knm",
+         title="KNM-examen: wat vraagt het, hoe lang duurt het, en oefenen", nav="", fit_table=True,
+         description="KNM is het examen over leven in Nederland: werk, zorg, wonen, onderwijs, instanties en je rechten. Dutchy heeft 150 oefenvragen, elk met uitleg."),
+    dict(app="dutchy", lang="en", source="site/content/dutchy/accessibility.en.md", out="dutchy/accessibility",
+         title="Accessibility of Dutchy", nav="",
+         description="How Dutchy works with screen readers, large text and other needs, what can still be better, and where to tell us."),
+    dict(app="dutchy", lang="nl", source="site/content/dutchy/accessibility.nl.md", out="dutchy/nl/accessibility",
+         title="Toegankelijkheid van Dutchy", nav="",
+         description="Zo werkt Dutchy met een schermlezer, grote tekst en andere wensen, wat nog beter kan en waar je het meldt."),
 ]
 
 # The web subscription (site/dutchy/abonnement/ and nl/abonnement/): the hosted checkout, a RevenueCat Web
@@ -229,7 +259,7 @@ TEMPLATE = """<!doctype html>
     <nav aria-label="Footer">
       <a href="../privacy/">{footer_privacy}</a>
       <a href="../terms/">{footer_terms}</a>
-      <a href="../support/">{footer_support}</a>
+      <a href="../support/">{footer_support}</a>{footer_access}
     </nav>
   </div>
 </footer>
@@ -347,9 +377,12 @@ def render(page: dict) -> str:
     for name, href in LINKS.items():
         body = body.replace(f'href="{name}"', f'href="{href}"')
     # Wide tables scroll inside their own box on phones.
+    # The exam pages' table is short enough to fit, so it gets a plain box.
     body = body.replace(
         "<table>",
-        '<div class="table-scroll" tabindex="0" role="region" '
+        '<div class="table-fit"><table>'
+        if page.get("fit_table")
+        else '<div class="table-scroll" tabindex="0" role="region" '
         'aria-label="Table, scrolls sideways"><table>',
     )
     body = body.replace("</table>", "</table></div>")
@@ -408,6 +441,7 @@ def render(page: dict) -> str:
         footer_privacy=footer[0],
         footer_terms=footer[1],
         footer_support=footer[2],
+        footer_access=f'\n      <a href="../accessibility/">{footer[3]}</a>' if len(footer) > 3 else "",
     )
 
 

@@ -601,6 +601,18 @@ section {
   min-width: 560px;
   font-size: var(--step--1);
 }
+/* A short table (the exam pages) fits a phone as it is: no sideways scroll. */
+.doc .table-fit {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.doc .table-fit table {
+  min-width: 0;
+}
+.doc .table-fit td:nth-child(2) {
+  white-space: nowrap;
+}
 .doc th,
 .doc td {
   text-align: left;
