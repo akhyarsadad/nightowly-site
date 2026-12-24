@@ -36,6 +36,10 @@ body { background: var(--gz-bg); color: var(--gz-ink); }
 .gz-sec h2, .gz-pro h2, .gz-price h2 { font-size: 30px; margin-bottom: 12px; }
 .gz-ladder { display: grid; gap: 10px; margin-top: 22px; }
 .gz-rung { background: var(--gz-surf); border: 1px solid var(--gz-line); border-radius: 14px; padding: 16px 18px; display: grid; gap: 4px; }
+a.gz-rung { color: inherit; text-decoration: none; position: relative; padding-right: 40px; }
+a.gz-rung::after { content: '›'; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 24px; color: var(--gz-gl); }
+a.gz-rung:hover { border-color: var(--gz-gl); }
+a.gz-rung:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .gz-rung b { font: 700 18px var(--font-display, system-ui); }
 .gz-rung span { font-size: 15px; color: var(--gz-mut); }
 .gz-rung em { font: 700 12px system-ui; font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--gz-gl); }
@@ -56,10 +60,12 @@ body { background: var(--gz-bg); color: var(--gz-ink); }
 .gz-tile p { padding: 0 14px; color: var(--gz-mut); font-size: 14px; line-height: 1.4; }
 .gz-gift { padding-block: 48px; display: grid; gap: 26px; }
 .gz-gift h2 { font-size: 32px; margin: 6px 0 10px; }
-.gz-gplans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px 0 14px; }
+.gz-gplans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 20px 0 14px; }
 .gz-gplans div { background: var(--gz-surf); border: 1px solid var(--gz-line); border-radius: 14px; padding: 14px 10px; text-align: center; }
 .gz-gplans b { display: block; font: 800 17px var(--font-display, system-ui); color: var(--gz-gl); }
 .gz-gplans span { font-size: 14px; color: var(--gz-mut); }
+/* '12 maanden' was wider than its third of a 320 px phone, and the whole page scrolled sideways. */
+@media (max-width: 359px) { .gz-gplans { gap: 6px; } .gz-gplans div { padding-inline: 4px; } .gz-gplans b { font-size: 15px; } }
 .gz-gshot { background: var(--gz-soft); border-radius: 24px; padding: 24px; align-self: center; }
 .gz-gshot img { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto; }
 .gz-price { background: var(--gz-band); padding-block: 48px; }
@@ -86,6 +92,7 @@ body { background: var(--gz-bg); color: var(--gz-ink); }
   .gz-sec { padding-block: 72px; }
   .gz-sec h2, .gz-pro h2, .gz-price h2 { font-size: 40px; }
   .gz-lad3 { grid-template-columns: repeat(3, 1fr); }
+  .gz-lad4 { grid-template-columns: repeat(4, 1fr); }
   .gz-pro { padding-block: 72px; }
   .gz-pgrid { grid-template-columns: repeat(2, 1fr); gap: 36px; }
   .gz-tiles { grid-template-columns: repeat(4, 1fr); gap: 16px; }
