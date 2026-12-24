@@ -60,10 +60,12 @@ a.gz-rung:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; 
 .gz-tile p { padding: 0 14px; color: var(--gz-mut); font-size: 14px; line-height: 1.4; }
 .gz-gift { padding-block: 48px; display: grid; gap: 26px; }
 .gz-gift h2 { font-size: 32px; margin: 6px 0 10px; }
-.gz-gplans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px 0 14px; }
+.gz-gplans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 20px 0 14px; }
 .gz-gplans div { background: var(--gz-surf); border: 1px solid var(--gz-line); border-radius: 14px; padding: 14px 10px; text-align: center; }
 .gz-gplans b { display: block; font: 800 17px var(--font-display, system-ui); color: var(--gz-gl); }
 .gz-gplans span { font-size: 14px; color: var(--gz-mut); }
+/* '12 maanden' was wider than its third of a 320 px phone, and the whole page scrolled sideways. */
+@media (max-width: 359px) { .gz-gplans { gap: 6px; } .gz-gplans div { padding-inline: 4px; } .gz-gplans b { font-size: 15px; } }
 .gz-gshot { background: var(--gz-soft); border-radius: 24px; padding: 24px; align-self: center; }
 .gz-gshot img { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto; }
 .gz-price { background: var(--gz-band); padding-block: 48px; }

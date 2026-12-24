@@ -355,6 +355,14 @@ def link_bare_addresses(text: str) -> str:
     return "".join(out)
 
 
+def held(body: str) -> str:
+    """What belongs together stays on one line, as in the app: an amount with its '€', an arrow or '&' with the word
+    before it, 'Article 6(1)(a)'."""
+    body = re.sub(r"€ (?=\d)", "€&nbsp;", body)
+    body = re.sub(r" (?=(?:→|&amp;) )", "&nbsp;", body)
+    return body.replace("(1)(a)", "(1)&#8288;(a)")
+
+
 def rel(target: str, start: str) -> str:
     """A relative link from the folder `start` to the folder `target`."""
     path = os.path.relpath(target, start)
@@ -386,6 +394,7 @@ def render(page: dict) -> str:
         'aria-label="Table, scrolls sideways"><table>',
     )
     body = body.replace("</table>", "</table></div>")
+    body = held(body)
     plain = re.sub(r"<[^>]+>", " ", body)
     first = re.search(r"Short version:(.*?)(?:\.|$)", plain, re.S) or re.search(
         r"These terms (.*?)\.", plain, re.S
