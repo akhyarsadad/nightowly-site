@@ -20,6 +20,8 @@ body { background: var(--gz-bg); color: var(--gz-ink); }
 .gz h1 { font-size: 44px; letter-spacing: -.02em; margin-bottom: 14px; }
 .gz-lead { font-size: 18px; color: var(--gz-mut); margin-bottom: 22px !important; max-width: 46ch; }
 .gz-small { font-size: 14px; color: var(--gz-mut); margin-top: 12px !important; }
+.gz-free { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 14px; padding: 0 18px; border: 1px solid var(--gz-line, currentColor); border-radius: 999px; background: var(--gz-surf); color: var(--gz-ink); font-size: 15px; font-weight: 700; text-decoration: none; }
+.gz-free:hover { text-decoration: underline; }
 .gz-stores { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
 .gz-stores a { display: inline-flex; min-height: 48px; }
 .gz-stores img { height: 48px; width: auto; display: block; }
