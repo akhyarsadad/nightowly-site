@@ -23,6 +23,8 @@ Rules for every session in this repository.
   with `+en` for the English page, 585 px wide.
 - Both store badges, the App Store first, stand under the Start button on the landing page's first screen, at its end and on
   the KNM PDF page (the owner, 29 Dec 2026: "add platstore and appstore like before"): `badges()`, `{{STORES:medium}}`.
+- A picture shows what its heading says (the owner, 29 Dec 2026: "Dutch for your job but owly with character image?"): the Pro
+  part shows one thing from each of the eight trades with its word from the course (`JOBS` in `tools/print/art.cjs`), not Owly.
 - A blog post is one file in `site/content/dutchy/blog/`: front matter, then Markdown. Every fact about an exam, a price
   or a rule links to its source, with the day it was checked; no source, no claim. Never "real questions": practice questions.
 - The look: three inks (orange #e25c33, yellow #f8b829, Delft blue #2042a4) on cream #f8ecd4, printed with dots and grain;

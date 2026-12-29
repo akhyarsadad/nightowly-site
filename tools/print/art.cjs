@@ -197,6 +197,30 @@ const stampArt = {
 }
 for (const [k, v] of Object.entries(stampArt)) A[`word-${k}`] = { vb: [0, 0, 176, 140], svg: v }
 
+/* ---- Dutch for your job: a thing from each trade, with its word from the course ---- */
+const box = (x, y, w, h) => `<path d="M${x} ${y}h${w}v${h}h${-w}z" fill="${C.crust}" stroke="${C.ink}" stroke-width="4.500" stroke-linejoin="round"/><path d="M${x + w * 0.4} ${y}h${w * 0.2}v${h * 0.42}h${-w * 0.2}z" fill="${C.paper}"/>`
+const floor = (c = C.ink) => ln('M14 106H166', c, 5)
+const wheel = (x, y, r, w = 6) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${C.paper}" stroke="${C.ink}" stroke-width="${w}"/>`
+const JOBS = {
+  // de rolstoel
+  zorg: [C.yellow, `${floor()}${ln('M52 26H66L74 66H112L122 92H136', C.ink, 7)}<path d="M66 24L75 66H112V56H86L78 24Z" fill="${C.orange}" stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"/>${ln('M84 46H112V58', C.ink, 6)}${wheel(80, 76, 27, 7)}${ln('M80 50V102M54 76H106M62 58L98 94M98 58L62 94', C.ink, 2.5)}<circle cx="80" cy="76" r="6" fill="${C.ink}"/>${wheel(122, 96, 8, 5)}`],
+  // de helm
+  bouw: [C.delft, `<path d="M36 82a54 54 0 0 1 108 0z" fill="${C.yellow}" stroke="${C.ink}" stroke-width="6" stroke-linejoin="round"/><path d="M76 80V28q14 -10 28 0V80Z" fill="${C.orange}" stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"/>${ln('M58 76V50M122 76V50', C.ink, 5)}<path d="M20 82H160q4 14 -10 14H30q-14 0 -10 -14z" fill="${C.yellow}" stroke="${C.ink}" stroke-width="6" stroke-linejoin="round"/>`],
+  // de bug
+  it: [C.orange, `<path d="M38 18H142V84H38Z" fill="${C.ink}"/><path d="M46 26H134V76H46Z" fill="${C.paper}"/>${ln('M54 36H78M54 48H70M54 60H82', C.delft, 5)}<path d="M20 86H160L152 104H28Z" fill="${C.ink}"/>${ln('M74 95H106', C.paper, 4)}${ln('M94 40L86 34M94 51H84M94 62L86 69M122 40L130 34M122 51H132M122 62L130 69M103 32L98 26M113 32L118 26', C.ink, 4)}<ellipse cx="108" cy="52" rx="15" ry="19" fill="${C.olive}" stroke="${C.ink}" stroke-width="4"/><path d="M96 41Q108 30 120 41Z" fill="${C.ink}"/>${ln('M108 42V70', C.ink, 3.5)}`],
+  // de heftruck
+  logistiek: [C.paper, `${floor()}${ln('M112 14V100', C.ink, 8)}${ln('M112 98H164', C.ink, 6)}${box(120, 56, 38, 38)}${box(124, 28, 28, 28)}<path d="M34 92V58H66L74 72H104V92Z" fill="${C.orange}" stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"/>${ln('M44 58V22H92L100 72', C.ink, 6)}${ln('M58 56V44H70', C.delft, 7)}${ln('M84 70L78 54', C.ink, 5)}${wheel(48, 95, 11, 7)}${wheel(92, 95, 11, 7)}`],
+  // het gerecht
+  horeca: [C.delft, `<ellipse cx="90" cy="78" rx="52" ry="24" fill="${C.paper}" stroke="${C.ink}" stroke-width="5"/><ellipse cx="90" cy="76" rx="36" ry="14" fill="${C.butter}"/><path d="M62 76q4 -26 30 -24t28 24q-28 12 -58 0z" fill="${C.orange}" stroke="${C.ink}" stroke-width="4"/>${ln('M76 62l10 10M92 58l10 10', C.ink, 4)}<circle cx="70" cy="80" r="6" fill="${C.olive}"/><circle cx="82" cy="84" r="6" fill="${C.olive}"/><circle cx="112" cy="81" r="6" fill="${C.yellow}"/>${ln('M20 50V104M12 32V46Q12 52 20 52T28 46V32M20 32V50', C.paper, 5)}<path d="M156 32q12 10 8 38h-8z" fill="${C.paper}"/>${ln('M157 34V104', C.paper, 5)}${ln('M78 40q-6 -8 0 -15t0 -13M98 40q-6 -8 0 -15t0 -13', C.paper, 4.5)}`],
+  // het lokaal
+  onderwijs: [C.yellow, `<path d="M26 16H154V84H26Z" fill="${C.moss}" stroke="${C.ink}" stroke-width="7" stroke-linejoin="round"/>${T(68, 62, 38, 'aap', C.paper)}${ln('M106 40H140M106 54H134M106 68H138', C.paper, 4)}<path d="M18 86H162V95H18Z" fill="${C.ink}"/><path d="M122 86q-14 -4 -12 -17t18 -8q16 -6 18 8t-12 17q-6 2 -12 0z" fill="${C.orange}" stroke="${C.ink}" stroke-width="4"/>${ln('M128 61q1 -8 7 -11', C.ink, 4)}${ln('M40 82H62', C.paper, 6)}`],
+  // de factuur
+  financien: [C.paper, `<g transform="rotate(-5 80 60)"><path d="M44 12H116V104H44Z" fill="${C.paper}" stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"/><path d="M54 22H84V32H54Z" fill="${C.delft}"/>${ln('M54 46H88M54 58H82M54 70H88M100 46H106M98 58H106M100 70H106', C.ink, 4)}${ln('M54 82H106', C.orange, 5)}${T(82, 99, 16, '€ 480', C.ink)}</g><circle cx="138" cy="88" r="17" fill="${C.yellow}" stroke="${C.ink}" stroke-width="5"/>${T(138, 95.5, 21, '€', C.ink)}<circle cx="150" cy="56" r="13" fill="${C.yellow}" stroke="${C.ink}" stroke-width="5"/>${T(150, 62, 16, '€', C.ink)}`],
+  // de kassa
+  klant: [C.orange, `<path d="M92 18H142V44H92Z" fill="${C.ink}"/><path d="M98 24H136V38H98Z" fill="${C.yellow}"/>${ln('M117 44V56', C.ink, 7)}<path d="M50 34L56 12H82V56H50Z" fill="${C.paper}" stroke="${C.ink}" stroke-width="4.500" stroke-linejoin="round"/>${ln('M60 26H74M60 36H74', C.delft, 4)}<path d="M34 54H146L156 84H24Z" fill="${C.delft}" stroke="${C.ink}" stroke-width="6" stroke-linejoin="round"/>${ln('M56 64H60M74 64H78M92 64H96M52 75H56M72 75H76M92 75H96', C.paper, 7)}${ln('M118 64H132M120 75H136', C.yellow, 7)}<path d="M20 84H160V106H20Z" fill="${C.ink}"/>${ln('M78 95H102', C.paper, 5)}`],
+}
+for (const [k, [c, v]] of Object.entries(JOBS)) A[`job-${k}`] = { vb: [0, 0, 180, 120], k: 2.2, solid: 1, q: 62, svg: `<path d="M-20 -20H200V140H-20Z" fill="${c}"/>${v}` }
+
 /* ---- the mailbox ---- */
 A['mailbox'] = { vb: [-12, -330, 264, 336], svg: `<path d="M96 0V-92H144V0Z" fill="${C.ink}"/><path d="M70 0H170V-10H70Z" fill="${C.ink}"/><path d="M0 -92V-268Q0 -318 52 -318H188Q240 -318 240 -268V-92Z" fill="${C.orange}"/><path d="M0 -112H240V-92H0Z" fill="${C.ink}"/><path d="M24 -262H216V-238H24Z" fill="${C.ink}"/>${ln('M24 -234H216', C.paper, 5)}<path d="M56 -206H184V-140H56Z" fill="${C.paper}"/>${T(120, -178, 21, 'POST VAN', C.ink)}${T(120, -154, 21, 'OWLY', C.ink)}` }
 A['mailbox-back'] = undefined
