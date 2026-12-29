@@ -15,6 +15,7 @@ fills {{SITE_URL}} in pages that need absolute links: share previews, language
 alternates and the 404 page, which is served at whatever address was asked for.
 """
 
+import hashlib
 import html
 import os
 import re
@@ -387,6 +388,19 @@ def render(page: dict) -> str:
 DARK_BY_SYSTEM = 'matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"'
 
 
+def fresh(text: str, page: Path, out: Path) -> str:
+    """dutchy.css -> dutchy.css?v=1a2b3c4d, from the file's own bytes. Browsers keep a style sheet for ten minutes: without
+    this, somebody who comes back right after a change gets the new page in the old styles, with text over text."""
+
+    def stamp(m: re.Match) -> str:
+        file = (page.parent / m.group(2)).resolve() if not m.group(2).startswith("/") else out / m.group(2)[1:]
+        if "//" in m.group(2) or not file.is_file():
+            return m.group(0)
+        return f'{m.group(1)}="{m.group(2)}?v={hashlib.sha256(file.read_bytes()).hexdigest()[:8]}"'
+
+    return re.sub(r'\b(href|src)="([^"?#]+\.(?:css|js))"', stamp, text)
+
+
 def main() -> None:
     args = sys.argv[1:]
     site_url = ""
@@ -427,6 +441,7 @@ def main() -> None:
         # Dutchy pages open in the light theme unless the visitor chose the dark one (the switch still works).
         if page.relative_to(out).as_posix().startswith("dutchy/"):
             text = text.replace(DARK_BY_SYSTEM, '"light"').replace("<html ", '<html data-default="light" ', 1) if DARK_BY_SYSTEM in text else text
+        text = fresh(text, page, out)
         if text != before:
             page.write_text(text, encoding="utf-8")
     if site_url:

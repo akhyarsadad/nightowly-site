@@ -88,7 +88,7 @@
 .day-st[data-n="4"] .sun { display: none; }
 .day-st[data-n="4"] .moon, .day-st[data-n="4"] .stars { display: block; }
 .day-st[data-n="4"] .far { opacity: .35; }
-.day-st .owl { position: absolute; z-index: 2; left: calc(50% + var(--ox, -470) * var(--u)); bottom: calc(18 * var(--u)); width: calc(150 * var(--u)); height: auto; }
+.day-st .owl { position: absolute; z-index: 2; left: calc(50% + (var(--ox, -470) + 10) * var(--u)); bottom: calc(18 * var(--u)); width: calc(130 * var(--u)); height: auto; }
 .day-st .owl.zz { display: none; }
 .day-st[data-n="1"] { --ox: -290; }
 .day-st[data-n="2"] { --ox: -95; }
