@@ -73,6 +73,7 @@
   .tiles img { width: 100%; border-radius: 16px; }
   .tiles h3 { margin-top: 16px; }
   .tiles p { margin-top: 6px; }
+  .tiles.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .tiles.two-up { grid-template-columns: repeat(2, minmax(0, 270px)); }
 }
 
@@ -128,3 +129,6 @@
   .toc-l p { margin-bottom: 8px; font: 700 1.1875rem/1.2 var(--font-display); }
 }
 @media (max-width: 899px) { .toc-short { display: none; } }
+.trades { padding-top: 0; }
+.trades .jobs { margin-top: 26px; }
+.trades .jobs span { color: var(--muted); }
