@@ -1,0 +1,234 @@
+// The drawings, flat. press.cjs prints them, bake.cjs writes the pictures. One unit is one CSS pixel on a wide screen.
+const { C } = require('./press.cjs')
+const f = (v) => +(+v).toFixed(1)
+const ln = (d, c = C.ink, w = 3, x = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`
+const g = (x, y, s, inner, r = 0) => `<g transform="translate(${x} ${y})${r ? ` rotate(${r})` : ''} scale(${s})">${inner}</g>`
+const T = (x, y, s, t, c = C.paper, more = '') => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Gabarito" font-weight="700" font-size="${s}" fill="${c}" ${more}>${t}</text>`
+
+/* ---- houses: drawn up from the foot at (0,0) ---- */
+const GABLE = {
+  point: (w, q) => `L${w / 2} ${-q * 0.95}L${w} 0`,
+  step: (w, q) => `V${-q * 0.22}H${w * 0.12}V${-q * 0.45}H${w * 0.24}V${-q * 0.68}H${w * 0.36}V${-q * 0.95}H${w * 0.64}V${-q * 0.68}H${w * 0.76}V${-q * 0.45}H${w * 0.88}V${-q * 0.22}H${w}V0`,
+  neck: (w, q) => `C${w * 0.06} ${-q * 0.42} ${w * 0.27} ${-q * 0.16} ${w * 0.27} ${-q * 0.82}Q${w * 0.5} ${-q * 1.16} ${w * 0.73} ${-q * 0.82}C${w * 0.73} ${-q * 0.16} ${w * 0.94} ${-q * 0.42} ${w} 0`,
+  bell: (w, q) => `Q${w * 0.2} ${-q * 0.05} ${w * 0.24} ${-q * 0.62}Q${w * 0.5} ${-q * 1.25} ${w * 0.76} ${-q * 0.62}Q${w * 0.8} ${-q * 0.05} ${w} 0`,
+  flat: (w, q) => `V${-q * 0.24}H${w}V0`,
+}
+const DOOR = { brick: 'olive', orange: 'delft', yellow: 'orange', olive: 'yellow', pink: 'plum', delft: 'yellow', grey: 'olive', plum: 'yellow', brown: 'yellow' }
+function house(x, o) {
+  const { w = 100, floors = 2, gable = 'step', c = 'orange', lit = true, cols = 2, shop, awning, box, cat, fh = 58 } = o
+  const wall = C[c], glass = (n) => (lit === true || (Array.isArray(lit) && lit.includes(n)) ? C.yellow : C.ink)
+  const gh = shop ? 78 : 66, H = gh + floors * fh + 8, q = w * 0.5
+  const body = `M0 0V${-H}`
+  const top = GABLE[gable](w, q).replace(/([A-Z])([^A-Z]*)/g, (_, k, a) => {
+    // The gable is drawn from (0,0); lift it onto the wall.
+    const n = a.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+    if (k === 'V') return `V${f(n[0] - H)}`
+    if (k === 'H') return `H${f(n[0])}`
+    return k + n.map((v, i) => f(i % 2 ? v - H : v)).join(' ')
+  })
+  const outline = `${body}${top}V0Z`
+  let s = `<path d="${outline}" fill="${wall}"/><path d="${body}${top}" fill="none" stroke="${C.paper}" stroke-width="6" stroke-linejoin="round"/>`
+  const ww = (w * 0.76) / cols - 8, wh = fh * 0.66
+  let n = 0
+  const win = (X, Y, W, Hh, gl) => `<rect x="${f(X)}" y="${f(Y)}" width="${f(W)}" height="${f(Hh)}" fill="${gl}" stroke="${C.paper}" stroke-width="4.5"/>${ln(`M${f(X + W / 2)} ${f(Y)}V${f(Y + Hh)}M${f(X)} ${f(Y + Hh * 0.36)}H${f(X + W)}`, C.paper, 3)}`
+  for (let r = 0; r < floors; r++) {
+    const y = -H + 12 + r * fh
+    for (let i = 0; i < cols; i++) {
+      const X = w * 0.12 + 4 + i * (ww + 8)
+      s += win(X, y, ww, wh, glass(n++))
+      if (box && r === floors - 1) s += `<path d="M${f(X - 4)} ${f(y + wh)}h${f(ww + 8)}v8h${f(-ww - 8)}z" fill="${C.ink}"/>${[0.1, 0.5, 0.9].map((a, j) => `<circle cx="${f(X + ww * a)}" cy="${f(y + wh - 3)}" r="6" fill="${(j + i) % 2 ? C.yellow : C.orange}"/>`).join('')}`
+      if (cat && r === 0 && i === cols - 1) s += `<path d="M${f(X + ww * 0.14)} ${f(y + wh - 1)}v${f(-wh * 0.44)}l2 -9l7 5h7l7 -5l2 9v${f(wh * 0.44)}z" fill="${C.ink}"/>`
+    }
+  }
+  if (gable !== 'flat') s += `<circle cx="${w / 2}" cy="${f(-H - q * 0.3)}" r="8" fill="${glass(99)}" stroke="${C.paper}" stroke-width="4"/>`
+  const door = C[DOOR[c] ?? 'delft']
+  if (shop) {
+    // A shop front: sign, awning, one big window and a door with a pane.
+    s += `<path d="M0 ${-gh + 2}H${w}V${-gh + 20}H0Z" fill="${C.ink}"/>${T(w / 2, -gh + 16.5, Math.min(15, (w * 1.45) / shop.length), shop, C.paper, 'letter-spacing=".6"')}`
+    s += `<rect x="9" y="-42" width="${f(w * 0.52)}" height="33" fill="${glass(100)}" stroke="${C.paper}" stroke-width="4.5"/>${o.goods ?? ''}`
+    s += `<path d="M${f(w * 0.68)} 0V-46H${f(w - 9)}V0Z" fill="${door}" stroke="${C.paper}" stroke-width="4.5"/><rect x="${f(w * 0.68 + 6)}" y="-39" width="${f(w * 0.32 - 21)}" height="17" fill="${glass(100)}"/>`
+    const k = Math.round(w / 15), p = (w + 8) / k
+    if (awning) s += Array.from({ length: k }, (_, i) => `<path d="M${f(-4 + i * p)} ${-gh + 20}h${f(p)}v13q${f(-p / 2)} 9 ${f(-p)} 0z" fill="${i % 2 ? C.paper : C[awning]}"/>`).join('')
+  } else {
+    const dw = Math.min(30, w * 0.3)
+    s += `<path d="M${f(w * 0.88 - dw)} 0V-52h${f(dw)}V0z" fill="${door}" stroke="${C.paper}" stroke-width="4.5"/><rect x="${f(w * 0.88 - dw + 5)}" y="-46" width="${f(dw - 10)}" height="9" fill="${glass(100)}"/><circle cx="${f(w * 0.88 - dw + 7)}" cy="-23" r="2.4" fill="${C.paper}"/>${win(w * 0.12 + 4, -50, w * 0.34, 34, glass(101))}`
+    s += `<path d="M${f(w * 0.88 - dw - 4)} -4h${f(dw + 8)}v4h${f(-dw - 8)}z" fill="${C.paper}"/>`
+  }
+  return `<g transform="translate(${x} ${o.y ?? 0})">${s}</g>`
+}
+const row = (list, y) => { let x = list.at ?? 0; return list.houses.map((h) => { const s = house(x, { ...h, y }); x += h.w; return s }).join('') }
+
+/* ---- small things, standing on (0,0) ---- */
+const tree = (c = C.olive) => `<path d="M0 0V-50" stroke="${C.ink}" stroke-width="9" stroke-linecap="round"/>${ln('M0 -34L-14 -50M0 -40L13 -54', C.ink, 5)}<path d="M-40 -66a24 24 0 0 1 10 -30a30 30 0 0 1 54 -12a26 26 0 0 1 18 38a22 22 0 0 1 -26 22h-34a24 24 0 0 1 -22 -18z" fill="${c}"/>`
+const lamp = (on) => `${ln('M0 0V-92M-9 0H9M-12 -78H12', C.ink, 5.5)}<path d="M-10 -92L-14 -118H14L10 -92Z" fill="${on ? C.yellow : C.paper}" stroke="${C.ink}" stroke-width="4.5" stroke-linejoin="round"/><path d="M-17 -119L0 -134L17 -119Z" fill="${C.ink}"/>`
+const cloud = `<path d="M10 52a20 20 0 0 1 4 -38a34 34 0 0 1 62 -8a26 26 0 0 1 42 18a16 16 0 0 1 -2 28z" fill="${C.grey}"/>`
+const cloud2 = `<path d="M4 34a12 12 0 0 1 6 -23a22 22 0 0 1 40 1a15 15 0 0 1 26 10a8 8 0 0 1 0 12z" fill="${C.grey}"/>`
+const far = `<path d="M0 0V-34H30V-46H44V-58H62V-46H78V-26H98V-62L118 -82L138 -62V-30H166V-46Q182 -70 200 -46V-24H222V-60H234L242 -108L250 -60H262V-30H292V-54L310 -72L328 -54V-36H356V-62H392V-42H414V-56L434 -72L454 -56V-34H484V-66H518V-46H542V-28H566V-58L584 -76L602 -58V-34H630V-50H664V-28H690V-60Q706 -82 722 -60V-36H748V-48H776V-30H800V0Z" fill="C1"/>`
+const tulip = (x, h, c, lean = 0) => `<g transform="translate(${x} 0) rotate(${lean})">${ln(`M0 0V${-h}`, C.olive, 5)}<path d="M0 -3q-15 -6 -15 -24q14 5 15 24q1 -19 15 -24q1 18 -15 24" fill="${C.olive}"/><path transform="translate(0 ${-h})" d="M0 4C-14 4 -16 -10 -13 -25C-8 -21 -5 -18 -4 -15Q-3 -23 0 -28Q3 -23 4 -15C5 -18 8 -21 13 -25C16 -10 14 4 0 4Z" fill="${c}"/></g>`
+
+/* ---- the windmill ---- */
+const millBody = `
+<path d="M-66 0L-52 -118H52L66 0Z" fill="${C.orange}"/>${ln('M-58 -30h24M-44 -52h22M20 -24h26M8 -62h26M-34 -86h18M26 -96h16', C.paper, 3)}
+<path d="M-18 0V-46a18 18 0 0 1 36 0V0Z" fill="${C.ink}"/>${ln('M0 -4V-58M-14 -28H14', C.paper, 3)}
+<path d="M-46 -126L-32 -262H32L46 -126Z" fill="${C.delft}"/>
+<rect x="-10" y="-184" width="20" height="26" fill="${C.yellow}" stroke="${C.paper}" stroke-width="4.5"/><path d="M0 -184V-158M-10 -171H10" stroke="${C.paper}" stroke-width="3"/>
+<path d="M-90 -118H90V-128H-90Z" fill="${C.ink}"/>${ln('M-84 -128V-152M-56 -128V-152M-28 -128V-152M0 -128V-152M28 -128V-152M56 -128V-152M84 -128V-152M-88 -152H88', C.ink, 4)}${ln('M-80 -118L-54 -92M80 -118L54 -92', C.ink, 5)}
+<path d="M-38 -262Q-34 -304 4 -306Q36 -304 38 -262Z" fill="${C.ink}"/>`
+const sail = (r) => `<g transform="rotate(${r})">${ln('M0 -4V-158', C.ink, 7)}<path d="M4 -150H30V-26H4Z" fill="${C.paper}" stroke="${C.ink}" stroke-width="4.5" stroke-linejoin="round"/>${ln('M4 -130H30M4 -109H30M4 -88H30M4 -67H30M4 -46H30M17 -150V-26', C.ink, 2.8)}</g>`
+const sails = `${[0, 90, 180, 270].map(sail).join('')}<circle r="11" fill="${C.yellow}" stroke="${C.ink}" stroke-width="5"/>`
+
+/* ---- a cyclist, six frames of one turn of the pedals ---- */
+function cyclist(a) {
+  const wheel = (x) => `<circle cx="${x}" cy="-27" r="24" fill="none" stroke="${C.ink}" stroke-width="5"/>${[0, 60, 120].map((d) => { const t = ((d + a * 0.5) * Math.PI) / 180; return ln(`M${f(x - 21 * Math.cos(t))} ${f(-27 - 21 * Math.sin(t))}L${f(x + 21 * Math.cos(t))} ${f(-27 + 21 * Math.sin(t))}`, C.ink, 1.8) }).join('')}<circle cx="${x}" cy="-27" r="4" fill="${C.ink}"/>`
+  const crank = [70, -29], hip = [54, -88]
+  const leg = (deg, c) => {
+    const t = (deg * Math.PI) / 180, foot = [crank[0] + 10 * Math.cos(t), crank[1] + 10 * Math.sin(t) - 3]
+    const dx = foot[0] - hip[0], dy = foot[1] - hip[1], d = Math.hypot(dx, dy), l1 = 35, l2 = 35
+    const e = Math.acos(Math.min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d))), b = Math.atan2(dy, dx) - e
+    const knee = [hip[0] + l1 * Math.cos(b), hip[1] + l1 * Math.sin(b)]
+    return `${ln(`M${hip.join(' ')}L${f(knee[0])} ${f(knee[1])}L${f(foot[0])} ${f(foot[1])}`, c, 13)}${ln(`M${f(foot[0] - 3)} ${f(foot[1] + 4)}h12`, C.ink, 8)}`
+  }
+  const flap = Math.sin((a * Math.PI) / 180) * 5
+  return `${leg(a + 180, C.ink)}${wheel(28)}${wheel(120)}
+${ln('M28 -27L48 -66H70M48 -66L70 -29L100 -78M70 -29H28M46 -76L50 -60', C.olive, 6)}${ln('M120 -27L98 -84L88 -88M98 -84L104 -90', C.ink, 5)}${ln('M38 -78H58', C.ink, 8)}
+<path d="M104 -92H138L133 -66H109Z" fill="${C.crust}"/>${ln('M106 -83H136M108 -74H134', C.paper, 2.4)}<circle cx="112" cy="-96" r="7.500" fill="${C.orange}"/><circle cx="123" cy="-100" r="7.500" fill="${C.yellow}"/><circle cx="133" cy="-95" r="7" fill="${C.orange}"/>
+${leg(a, C.delft)}<path d="M42 -84Q40 -124 58 -134Q74 -136 78 -122Q76 -98 72 -80Q56 -76 42 -84Z" fill="${C.orange}"/>
+${ln('M68 -124Q78 -104 93 -90', C.orange, 12)}<circle cx="95" cy="-89" r="6" fill="${C.pink}"/>
+<path d="M58 -134Q66 -128 78 -130V-138H60Z" fill="${C.yellow}"/><path d="M60 -134Q40 ${f(-140 + flap)} 26 ${f(-128 + flap)}L28 ${f(-118 + flap)}Q44 -128 60 -126Z" fill="${C.yellow}"/>
+<circle cx="72" cy="-150" r="15" fill="${C.pink}"/><path d="M56 -146Q50 -170 72 -169Q88 -168 87 -156Q76 -160 70 -155Q66 -144 58 -142Z" fill="${C.ink}"/><circle cx="56" cy="-152" r="8" fill="${C.ink}"/>${ln('M80 -151v3', C.ink, 3.4)}`
+}
+const gull = (up) => (up ? `${ln('M4 14Q18 -2 32 20Q46 -4 62 10', C.ink, 7)}${ln('M4 14Q18 -2 32 20Q46 -4 62 10', C.paper, 3.4)}` : `${ln('M4 26Q18 14 32 20Q46 12 62 24', C.ink, 7)}${ln('M4 26Q18 14 32 20Q46 12 62 24', C.paper, 3.4)}`)
+
+/* ---- the boat: the hull is a loose piece in front of Owly ---- */
+const hull = `<path d="M6 18H214Q206 78 168 84H52Q16 78 6 18Z" fill="${C.orange}"/><path d="M24 58H198" stroke="${C.ink}" stroke-width="5"/>${ln('M0 18H220', C.paper, 12)}${ln('M0 18H220', C.ink, 4)}<path d="M150 30h34v16h-34z" fill="${C.paper}"/>${T(167, 43, 13, 'HOI', C.ink)}`
+const flag = `${ln('M8 96V6', C.ink, 5)}<path d="M10 8Q28 0 44 8T78 8V20Q62 28 44 20T10 20Z" fill="${C.orange}"/><path d="M10 20Q28 12 44 20T78 20V32Q62 40 44 32T10 32Z" fill="${C.paper}"/><path d="M10 32Q28 24 44 32T78 32V44Q62 52 44 44T10 44Z" fill="${C.delft}"/>`
+
+const quay = `<path d="M0 0H400V26H0Z" fill="${C.ink}"/>${ln('M0 3H400', C.paper, 5)}${ln('M30 6V26M96 6V26M170 6V26M236 6V26M310 6V26M376 6V26M0 16H30M96 16H170M236 16H310M376 16H400', C.paper, 2)}`
+const water = `<path d="M0 0H400V150H0Z" fill="${C.delft}"/>${[[10, 16, 60], [150, 22, 90], [300, 14, 70], [60, 44, 70], [220, 50, 60], [340, 46, 50], [0, 78, 50], [120, 84, 100], [290, 78, 80], [50, 112, 90], [210, 118, 60], [330, 112, 60]].map(([x, y, w]) => ln(`M${x} ${y}q${w / 8} -7 ${w / 4} 0t${w / 4} 0t${w / 4} 0t${w / 4} 0`, C.paper, 3.4)).join('')}`
+
+const LEFT = { houses: [
+  { w: 92, floors: 1, gable: 'step', c: 'delft' }, { w: 84, floors: 2, gable: 'point', c: 'yellow', box: 1 }, { w: 108, floors: 1, gable: 'neck', c: 'orange', shop: 'BAKKERIJ', awning: 'yellow' },
+  { w: 78, floors: 1, gable: 'bell', c: 'olive' }, { w: 90, floors: 2, gable: 'step', c: 'plum' }, { w: 86, floors: 1, gable: 'point', c: 'pink', cat: 1 }, { w: 112, floors: 1, gable: 'flat', c: 'delft', shop: 'BOEKEN', awning: 'orange' }, { w: 84, floors: 2, gable: 'neck', c: 'orange', box: 1 },
+] }
+const RIGHT = { houses: [
+  { w: 104, floors: 3, gable: 'neck', c: 'delft', box: 1 }, { w: 96, floors: 2, gable: 'step', c: 'yellow' }, { w: 120, floors: 3, gable: 'bell', c: 'orange', shop: 'CAFÉ', awning: 'delft', cols: 3 }, { w: 92, floors: 4, gable: 'point', c: 'olive', cat: 1 },
+] }
+const EDGE = { houses: [{ w: 100, floors: 3, gable: 'step', c: 'plum' }, { w: 112, floors: 2, gable: 'neck', c: 'delft', shop: 'FIETSEN', awning: 'yellow' }, { w: 96, floors: 4, gable: 'bell', c: 'orange', box: 1 }, { w: 90, floors: 3, gable: 'point', c: 'yellow' }] }
+const width = (l) => l.houses.reduce((a, h) => a + h.w, 0)
+
+const A = (module.exports = {})
+A['row-left'] = { vb: [-10, -262, width(LEFT) + 20, 266], k: 1.7, svg: row(LEFT, 0) }
+A['row-right'] = { vb: [-10, -400, width(RIGHT) + 20, 404], k: 1.7, svg: row(RIGHT, 0) }
+A['row-edge'] = { vb: [-10, -400, width(EDGE) + 20, 404], k: 1.7, svg: row(EDGE, 0) }
+A['mill'] = { vb: [-96, -314, 192, 318], svg: millBody }
+A['mill-sails'] = { vb: [-166, -166, 332, 332], k: 1.7, svg: sails }
+A['sun'] = { vb: [-104, -104, 208, 208], S: 4, k: 1.7, svg: `<circle r="98" fill="${C.yellow}"/>` }
+A['moon'] = { vb: [-64, -64, 128, 128], S: 4, svg: `<path d="M20 -56A58 58 0 1 0 56 26A48 48 0 0 1 20 -56Z" fill="${C.yellow}"/>` }
+A['cloud'] = { vb: [-4, -22, 136, 80], svg: cloud }
+A['cloud-2'] = { vb: [-6, -8, 92, 46], svg: cloud2 }
+A['far'] = { vb: [0, -112, 800, 112], k: 1.4, svg: far.replace('C1', C.pale) }
+A['tree'] = { vb: [-48, -122, 98, 126], svg: tree() }
+A['lamp'] = { vb: [-22, -138, 44, 142], frames: [lamp(false), lamp(true)] }
+A['tulips'] = { vb: [-20, -92, 200, 96], frames: [-3, 3].map((l) => tulip(6, 46, C.orange, l) + tulip(34, 58, C.yellow, l * 1.2) + tulip(62, 44, C.pink, l) + tulip(90, 60, C.orange, l * 1.2) + tulip(120, 48, C.yellow, l) + tulip(150, 56, C.orange, l * 1.2)) }
+A['cyclist'] = { vb: [-4, -180, 152, 184], k: 1.6, boil: 1, frames: [0, 90, 180, 270].map(cyclist) }
+A['gull'] = { vb: [-2, -4, 70, 40], boil: 1, frames: [gull(1), gull(0)] }
+A['hull'] = { vb: [-8, 6, 236, 84], svg: hull }
+A['flag'] = { vb: [0, -2, 86, 102], svg: flag }
+A['quay'] = { vb: [0, 0, 400, 26], svg: quay }
+A['water'] = { vb: [0, 0, 400, 150], solid: 1, k: 1.7, svg: water }
+
+/* ---- Your day is a street: four houses, dark and lit ---- */
+const DAY = [
+  { w: 176, floors: 2, gable: 'neck', c: 'orange', shop: 'BAKKERIJ', awning: 'yellow', fh: 66, box: 1 },
+  { w: 176, floors: 2, gable: 'step', c: 'delft', shop: 'STATION', fh: 66 },
+  { w: 176, floors: 1, gable: 'bell', c: 'yellow', shop: 'HUISARTS', awning: 'orange', fh: 72 },
+  { w: 176, floors: 2, gable: 'point', c: 'olive', shop: 'CAFÉ', awning: 'delft', fh: 70, cat: 1 },
+]
+const bigHouse = (o, lit) => {
+  // Drawn at 110 units and set 1.6 times as big, so the panes and the sign keep the street's proportions.
+  const k = o.w / 110
+  return g(0, 0, k, house(0, { ...o, w: 110, fh: o.fh / 1.25, lit }))
+}
+DAY.forEach((o, i) => { A[`day-${i + 1}`] = { vb: [-8, -424, 192, 428], k: 1.6, S: 3.4, frames: [bigHouse(o, false), bigHouse(o, true)] } })
+
+/* ---- the road from A1 to C2 ---- */
+const sheep = `${ln('M9 0V-10M25 0V-10', C.ink, 4)}<path d="M4 -10a8 8 0 0 1 0 -13a8 8 0 0 1 9 -8a10 10 0 0 1 15 1a8 8 0 0 1 6 11a7 7 0 0 1 -6 9z" fill="${C.paper}"/><path d="M30 -27a7 6 0 0 1 12 3q0 8 -8 8q-5 -3 -4 -11z" fill="${C.ink}"/>`
+const cow = `${ln('M10 0V-16M20 0V-16M52 0V-16M62 0V-16', C.ink, 5)}<path d="M4 -42H60Q70 -42 70 -32V-18Q70 -14 64 -14H10Q2 -14 2 -24Z" fill="${C.paper}"/><path d="M16 -42q4 16 16 12t6 -12zM50 -14q0 -12 10 -12t10 6v6z" fill="${C.ink}"/><path d="M64 -44L70 -52L86 -46V-34L74 -30Z" fill="${C.paper}"/><path d="M68 -48l-6 -5M76 -50l2 -7" stroke="${C.ink}" stroke-width="3.500"/><path d="M80 -46L87 -46V-33L79 -36Z" fill="${C.pink}"/>`
+const sailboat = (c) => `${ln('M0 -10V-92', C.ink, 4)}<path d="M5 -88Q42 -56 38 -18H5Z" fill="${C.paper}"/><path d="M-5 -80Q-28 -48 -28 -18H-5Z" fill="${c}"/><path d="M-36 -12H44L34 4H-26Z" fill="${C.ink}"/>`
+const light = `<path d="M-20 0L-13 -112H13L20 0Z" fill="${C.paper}"/><path d="M-18.500 -26L-16.500 -56H16.500L18.500 -26ZM-14.500 -84L-13 -112H13L14.500 -84Z" fill="${C.orange}"/><path d="M-18 -112H18V-118H-18Z" fill="${C.ink}"/><path d="M-10 -118V-138H10V-118Z" fill="${C.yellow}" stroke="${C.ink}" stroke-width="4"/><path d="M-14 -138L0 -152L14 -138Z" fill="${C.ink}"/><path d="M-6 0V-16h12V0z" fill="${C.ink}"/>`
+const beds = (x, y, w, n, cs) => cs.map((c, i) => `<path d="M${x + i * 6} ${y + i * 11}h${w}v7h${-w}z" fill="${c}"/>`).join('')
+// Six places to stand, one per level; the page puts Owly there (percentages of the picture).
+const WAY = [[120, 318], [360, 286], [600, 264], [840, 226], [1080, 190], [1320, 138]]
+const wayD = 'M-20 336C60 336 80 330 120 326S280 300 360 294S520 284 600 272S760 246 840 234S1000 210 1080 198S1230 168 1320 146S1410 118 1460 112'
+A['road'] = { vb: [0, 0, 1440, 400], k: 1.5, S: 4, q: 60, svg: `
+${g(1010, 70, 1.1, cloud)}${g(300, 60, 1, cloud)}${g(560, 60, 1.2, cloud2)}
+<path d="M0 296Q180 236 420 252T880 200T1240 158Q1340 128 1440 96V400H0Z" fill="${C.olive}"/>
+${g(212, 262, 0.42, millBody)}<g transform="translate(212 144) scale(.42) rotate(20)">${sails}</g>
+${g(24, 292, 0.62, row({ houses: [{ w: 92, floors: 1, gable: 'step', c: 'delft' }, { w: 100, floors: 2, gable: 'neck', c: 'orange', box: 1 }] }, 0))}
+${g(486, 254, 0.8, tree(C.moss))}${g(548, 252, 0.6, tree(C.moss))}${g(708, 232, 0.72, row({ houses: [{ w: 100, floors: 2, gable: 'bell', c: 'yellow' }, { w: 92, floors: 1, gable: 'point', c: 'orange' }] }, 0))}
+${g(962, 192, 0.7, tree(C.moss))}${g(1216, 166, 0.92, light)}${g(1396, 14, 0.95, flag)}
+<path d="M0 360Q300 330 620 314T1100 250T1440 180V400H0Z" fill="${C.yellow}"/>
+<path d="M0 378Q320 350 660 334T1120 272T1440 206V400H0Z" fill="${C.orange}"/>
+${ln(wayD, C.paper, 30)}${ln(wayD, C.delft, 4, 'stroke-dasharray="14 13"')}
+${g(430, 356, 0.8, cow)}${g(690, 326, 0.8, sheep)}${g(738, 334, 0.7, sheep)}${g(244, 372, 0.8, sheep)}${g(968, 308, 0.8, cow)}` }
+A['road'].solid = 0
+
+/* ---- the café, the letter, the exam, the words ---- */
+const cup = (c) => `<path d="M34 -30q18 -4 16 9t-18 11" fill="none" stroke="${c}" stroke-width="6"/><path d="M-18 -36H36V-20Q36 0 9 0T-18 -20Z" fill="${c}"/><path d="M-18 -31H36" stroke="${C.paper}" stroke-width="4"/><path d="M-26 0H44V6H-26Z" fill="${C.ink}"/>`
+const steam = ln('M0 0q-7 -9 0 -18t0 -18M18 0q-7 -9 0 -18t0 -18', C.paper, 4)
+A['table'] = { vb: [-150, -150, 300, 154], k: 1.7, svg: `${ln('M0 -78V-6M-46 -2H46', C.ink, 9)}<path d="M-140 -92H140V-78H-140Z" fill="${C.yellow}"/>${g(-70, -98, 1, cup(C.orange))}${g(-66, -140, 0.6, steam)}${g(56, -98, 1, cup(C.delft))}${g(60, -140, 0.6, steam)}` }
+const pen = `<path d="M0 0L10 -34L92 -146L124 -122L42 -12Z" fill="${C.orange}" stroke="${C.ink}" stroke-width="7" stroke-linejoin="round"/><path d="M0 0L10 -34L42 -12Z" fill="${C.paper}" stroke="${C.ink}" stroke-width="7" stroke-linejoin="round"/><path d="M78 -127L92 -146L124 -122L110 -103Z" fill="${C.delft}" stroke="${C.ink}" stroke-width="7" stroke-linejoin="round"/><path d="M0 0L5 -16L15 -8Z" fill="${C.ink}"/>`
+A['pen'] = { vb: [-8, -154, 140, 162], svg: pen }
+A['envelope'] = { vb: [-6, -6, 212, 142], frames: [`<path d="M0 0H200V130H0Z" fill="${C.paper}" stroke="${C.ink}" stroke-width="6" stroke-linejoin="round"/>${ln('M4 4L100 76L196 4', C.ink, 6)}<path d="M150 82h34v34h-34z" fill="${C.orange}"/><path d="M160 99a7 7 0 0 1 14 0v8h-14z" fill="${C.yellow}"/>${ln('M18 98h56M18 112h40', C.delft, 5)}`] }
+const clockFace = `<circle r="84" fill="${C.ink}"/><circle r="70" fill="${C.paper}"/>${Array.from({ length: 12 }, (_, i) => `<path transform="rotate(${i * 30})" d="M0 -64V-${i % 3 ? 56 : 48}" stroke="${C.ink}" stroke-width="${i % 3 ? 4 : 8}"/>`).join('')}`
+A['clock'] = { vb: [-90, -90, 180, 180], svg: clockFace }
+A['clock-hand'] = { vb: [-10, -60, 20, 72], svg: `${ln('M0 6V-50', C.orange, 9)}<circle r="8" fill="${C.ink}"/>` }
+const paper = (body, w = 220, h = 270) => `<path d="M0 0H${w - 34}L${w} 34V${h}H0Z" fill="${C.paper}" stroke="${C.ink}" stroke-width="7" stroke-linejoin="round"/><path d="M${w - 34} 0V34H${w}Z" fill="${C.yellow}" stroke="${C.ink}" stroke-width="7" stroke-linejoin="round"/>${body}`
+const opt = (x, y, on, w) => `<circle cx="${x}" cy="${y}" r="9" fill="${on ? C.orange : C.paper}" stroke="${C.ink}" stroke-width="5"/>${ln(`M${x + 22} ${y}H${x + 22 + w}`, C.ink, 6)}`
+A['exam'] = { vb: [-8, -8, 236, 286], svg: paper(`<path d="M22 24H132V52H22Z" fill="${C.delft}"/>${ln('M22 76H190M22 92H150', C.ink, 6)}${opt(32, 128, 0, 84)}${opt(32, 156, 1, 110)}${opt(32, 184, 0, 66)}${ln('M22 216H190M22 232H120', C.ink, 6)}`) }
+/* the word stamps */
+const bikeBig = `<g transform="scale(1.02)">${ln('M0 0', C.ink, 1)}<circle cx="32" cy="-30" r="26" fill="none" stroke="${C.ink}" stroke-width="7"/><circle cx="118" cy="-30" r="26" fill="none" stroke="${C.ink}" stroke-width="7"/>${ln('M32 -30L52 -72H94L72 -30ZM52 -72L72 -30M94 -72L118 -30M94 -72L90 -90H106', C.orange, 8)}${ln('M40 -82H62', C.ink, 10)}</g>`
+const cheese = `<path d="M0 -50Q0 -92 70 -92T140 -50V-24Q140 0 70 0T0 -24Z" fill="${C.yellow}"/><path d="M0 -50Q0 -22 70 -22T140 -50" fill="none" stroke="${C.ink}" stroke-width="5"/><path d="M70 -52L128 -76Q140 -66 140 -50Q138 -38 112 -29Z" fill="${C.orange}"/><circle cx="34" cy="-62" r="7" fill="${C.paper}"/><circle cx="66" cy="-72" r="5" fill="${C.paper}"/>`
+const stampArt = {
+  fiets: g(18, 128, 0.94, bikeBig),
+  huis: `<g transform="translate(40 128)">${house(0, { w: 96, floors: 0, gable: 'point', c: 'orange', box: 0 })}</g>`,
+  molen: `<g transform="translate(88 130) scale(.34)">${millBody}<g transform="translate(0 -280) rotate(24)">${sails}</g></g>`,
+  kaas: g(18, 122, 1, cheese),
+}
+for (const [k, v] of Object.entries(stampArt)) A[`word-${k}`] = { vb: [0, 0, 176, 140], svg: v }
+
+/* ---- the mailbox ---- */
+A['mailbox'] = { vb: [-12, -330, 264, 336], svg: `<path d="M96 0V-92H144V0Z" fill="${C.ink}"/><path d="M70 0H170V-10H70Z" fill="${C.ink}"/><path d="M0 -92V-268Q0 -318 52 -318H188Q240 -318 240 -268V-92Z" fill="${C.orange}"/><path d="M0 -112H240V-92H0Z" fill="${C.ink}"/><path d="M24 -262H216V-238H24Z" fill="${C.ink}"/>${ln('M24 -234H216', C.paper, 5)}<path d="M56 -206H184V-140H56Z" fill="${C.paper}"/>${T(120, -178, 21, 'POST VAN', C.ink)}${T(120, -154, 21, 'OWLY', C.ink)}` }
+A['mailbox-back'] = undefined
+delete A['mailbox-back']
+/* the stall's awning over the prices: one tile, 120 wide */
+A['awning'] = { vb: [0, 0, 480, 74], svg: `<path d="M0 0H480V12H0Z" fill="${C.ink}"/>${Array.from({ length: 8 }, (_, i) => `<path d="M${i * 60} 12h60v34q-30 26 -60 0z" fill="${i % 2 ? C.paper : C.orange}"/>`).join('')}` }
+/* the key opens Volledig, the crown is Pro */
+A['key'] = { vb: [0, 0, 76, 76], svg: `<circle cx="24" cy="24" r="16" fill="none" stroke="${C.ink}" stroke-width="13"/>${ln('M34 34L66 66M54 54L64 44M44 44L52 36', C.ink, 13)}<circle cx="24" cy="24" r="16" fill="none" stroke="${C.yellow}" stroke-width="6"/>${ln('M34 34L66 66M54 54L64 44M44 44L52 36', C.yellow, 6)}` }
+A['crown'] = { vb: [0, 0, 76, 76], svg: `<path d="M8 62V20L25 36L38 10L51 36L68 20V62Z" fill="${C.orange}" stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"/>${ln('M8 52H68', C.ink, 4)}<circle cx="38" cy="42" r="4.500" fill="${C.yellow}"/>` }
+/* the marker under a word */
+A['marker'] = { vb: [0, 0, 240, 30], svg: `<path d="M6 12Q60 4 120 9T234 7L236 21Q170 18 120 23T8 25Z" fill="${C.yellow}"/>` }
+/* solid ink, for whole panels */
+for (const [k, c] of [['blue', C.delft], ['yellow', C.yellow], ['orange', C.orange]]) A[`ink-${k}`] = { vb: [0, 0, 300, 300], k: 1.5, solid: 1, dry: 7.4, q: 60, svg: `<path d="M-20 -20H340V340H-20Z" fill="${c}"/>` }
+
+/* ---- the blog's covers, 1200 x 630, solid posters ---- */
+const bg = (c) => `<path d="M-20 -20H1230V660H-20Z" fill="${c}"/>`
+const bubble = (x, y, w, h, c, tail, inner, stroke = '') => `<g transform="translate(${x} ${y})"><path d="M24 0H${w - 24}Q${w} 0 ${w} 24V${h - 24}Q${w} ${h} ${w - 24} ${h}${tail === 'r' ? `H${w - 50}L${w - 40} ${h + 54}L${w - 110} ${h}H24` : `H110L40 ${h + 54}L50 ${h}H24`}Q0 ${h} 0 ${h - 24}V24Q0 0 24 0Z" fill="${c}" ${stroke}/>${inner}</g>`
+const canal = (y) => `<path d="M-20 ${y}H1230V660H-20Z" fill="${C.delft}"/>${Array.from({ length: 16 }, (_, i) => ln(`M${(i * 173) % 1200} ${y + 28 + (i % 3) * 34}q12 -9 24 0t24 0t24 0`, C.paper, 4)).join('')}<path d="M-20 ${y - 12}H1230V${y + 2}H-20Z" fill="${C.ink}"/>`
+const wagon = (x, w, c, word, tc = C.paper) => `<g transform="translate(${x} 0)"><path d="M0 -150H${w}V-34H0Z" fill="${c}" stroke="${C.ink}" stroke-width="7" stroke-linejoin="round"/>${T(w / 2, -76, 52, word, tc)}<path d="M-14 -34H${w + 14}V-20H-14Z" fill="${C.ink}"/>${[34, w - 34].map((X) => `<circle cx="${X}" cy="-14" r="20" fill="${C.paper}" stroke="${C.ink}" stroke-width="9"/>`).join('')}</g>`
+const signpost = (arms) => `<path d="M-9 0V-420H9V0Z" fill="${C.ink}"/><path d="M-40 0H40V-14H-40Z" fill="${C.ink}"/>${arms.map(([y, d, c, t, w, tc]) => (d > 0 ? `<path d="M-24 ${y}H${w - 40}L${w} ${y + 38}L${w - 40} ${y + 76}H-24Z" fill="${c}" stroke="${C.ink}" stroke-width="7" stroke-linejoin="round"/>${T((w - 50) / 2, y + 50, 34, t, tc)}` : `<path d="M24 ${y}H${40 - w}L${-w} ${y + 38}L${40 - w} ${y + 76}H24Z" fill="${c}" stroke="${C.ink}" stroke-width="7" stroke-linejoin="round"/>${T(-(w - 50) / 2, y + 50, 34, t, tc)}`)).join('')}`
+const townhall = `<path d="M-250 0V-210H250V0Z" fill="${C.paper}"/><path d="M-250 0V-210H250V0" fill="none" stroke="${C.ink}" stroke-width="7"/><path d="M-280 -210L0 -330L280 -210Z" fill="${C.orange}" stroke="${C.ink}" stroke-width="7" stroke-linejoin="round"/><path d="M-34 -316V-430H34V-316Z" fill="${C.paper}" stroke="${C.ink}" stroke-width="7"/><path d="M-46 -430L0 -492L46 -430Z" fill="${C.delft}" stroke="${C.ink}" stroke-width="7" stroke-linejoin="round"/><circle cy="-376" r="22" fill="${C.yellow}" stroke="${C.ink}" stroke-width="6"/>${ln('M0 -390V-376L10 -370', C.ink, 5)}${[-210, -130, 90, 170].map((x) => `<rect x="${x}" y="-176" width="42" height="64" fill="${C.yellow}" stroke="${C.ink}" stroke-width="6"/><rect x="${x}" y="-86" width="42" height="64" fill="${C.yellow}" stroke="${C.ink}" stroke-width="6"/>`).join('')}<path d="M-50 0V-130a50 50 0 0 1 100 0V0Z" fill="${C.delft}" stroke="${C.ink}" stroke-width="7"/><path d="M0 0V-178" stroke="${C.ink}" stroke-width="5"/>${T(0, -232, 38, 'STADHUIS', C.paper)}`
+const phones = `<path d="M-130 30V-20a130 130 0 0 1 260 0V30" fill="none" stroke="${C.ink}" stroke-width="26"/><rect x="-166" y="10" width="66" height="116" rx="30" fill="${C.orange}" stroke="${C.ink}" stroke-width="8"/><rect x="100" y="10" width="66" height="116" rx="30" fill="${C.orange}" stroke="${C.ink}" stroke-width="8"/>`
+const COVERS = {
+  'inburgering-exam-a2': `${bg(C.yellow)}${g(300, 96, 1.5, paper(`<path d="M22 24H132V52H22Z" fill="${C.delft}"/>${T(77, 46, 22, 'A2')}${ln('M22 76H190M22 92H150', C.ink, 6)}${opt(32, 128, 0, 84)}${opt(32, 156, 1, 110)}${opt(32, 184, 0, 66)}${ln('M22 216H190M22 232H120', C.ink, 6)}`), -6)}${g(860, 250, 1.75, clockFace)}<g transform="translate(860 250) scale(1.75)">${ln('M0 0V-48', C.orange, 9)}${ln('M0 0L30 18', C.ink, 9)}<circle r="8" fill="${C.ink}"/></g>${g(560, 560, 1.5, pen)}`,
+  'knm-exam': `${bg(C.paper)}${g(980, 150, 1.05, `<circle r="90" fill="${C.yellow}"/>`)}${g(130, 80, 1.3, cloud)}${g(600, 540, 1.02, townhall)}${g(200, 540, 1.5, tree(C.olive))}${g(1010, 540, 1.7, tree(C.olive))}${g(300, 540, 2.2, flag.replace(/M8 96V6/, 'M8 0V6').replace(/^/, ''))}<path d="M-20 540H1230V660H-20Z" fill="${C.orange}"/><path d="M-20 536H1230V550H-20Z" fill="${C.ink}"/>${g(110, 636, 1.05, tulip(0, 50, C.yellow) + tulip(40, 60, C.paper) + tulip(80, 48, C.yellow))}${g(900, 636, 1.05, tulip(0, 50, C.paper) + tulip(40, 60, C.yellow) + tulip(80, 48, C.paper) + tulip(120, 58, C.yellow))}`,
+  'de-or-het': `${bg(C.paper)}<path d="M-20 -20H600V660H-20Z" fill="${C.delft}"/><path d="M600 -20H1230V660H600Z" fill="${C.orange}"/>${T(300, 210, 200, 'de')}${T(900, 210, 200, 'het', C.ink)}<path d="M120 300H480V560H120Z" fill="${C.paper}"/>${g(146, 532, 2, bikeBig)}<path d="M720 300H1080V560H720Z" fill="${C.paper}"/>${g(830, 540, 1.45, house(0, { w: 96, floors: 1, gable: 'point', c: 'yellow' }))}`,
+  'how-long-to-learn-dutch': `${bg(C.paper)}${g(850, 230, 1, `<circle r="170" fill="${C.yellow}"/>${Array.from({ length: 12 }, (_, i) => `<path transform="rotate(${i * 30})" d="M0 -154V-${i % 3 ? 138 : 122}" stroke="${C.ink}" stroke-width="${i % 3 ? 7 : 12}" stroke-linecap="round"/>`).join('')}${ln('M0 0V-104', C.ink, 14)}${ln('M0 0L66 40', C.ink, 14)}<circle r="13" fill="${C.orange}"/>`)}${g(120, 70, 1.4, cloud)}${g(470, 120, 1.2, cloud2)}<g transform="translate(-30 500) scale(1.12)">${row(LEFT, 0)}</g>${canal(512)}${g(760, 470, 1.35, hull)}`,
+  'dutch-word-order': `${bg(C.yellow)}${g(160, 70, 1.4, cloud.replaceAll(C.grey, C.paper))}${g(820, 100, 1.6, cloud.replaceAll(C.grey, C.paper))}<path d="M-20 480H1230V660H-20Z" fill="${C.olive}"/>${ln('M-20 470H1230', C.ink, 14)}${Array.from({ length: 21 }, (_, i) => `<path d="M${i * 60} 478h26v18h-26z" fill="${C.ink}"/>`).join('')}<g transform="translate(-24 466)">${wagon(20, 262, C.delft, 'Morgen')}${ln('M290 -28H316', C.ink, 9)}${wagon(322, 150, C.orange, 'ga', C.ink)}${ln('M480 -28H506', C.ink, 9)}${wagon(512, 140, C.delft, 'ik')}${ln('M660 -28H686', C.ink, 9)}${wagon(692, 318, C.delft, 'naar Delft')}${ln('M1018 -28H1044', C.ink, 9)}<g transform="translate(1050 0)"><path d="M0 -34V-190H120L170 -120V-34Z" fill="${C.orange}" stroke="${C.ink}" stroke-width="7" stroke-linejoin="round"/><path d="M50 -170H108L140 -124H50Z" fill="${C.paper}" stroke="${C.ink}" stroke-width="7"/><path d="M-14 -34H190V-20H-14Z" fill="${C.ink}"/><circle cx="40" cy="-14" r="20" fill="${C.paper}" stroke="${C.ink}" stroke-width="9"/><circle cx="130" cy="-14" r="20" fill="${C.paper}" stroke="${C.ink}" stroke-width="9"/></g></g>${g(170, 604, 1.15, cow)}${g(840, 590, 1.2, sheep)}${g(930, 612, 1.2, sheep)}`,
+  'dutch-b1-exam': `${bg(C.paper)}${g(180, 130, 1, `<circle r="84" fill="${C.yellow}"/>`)}${g(900, 60, 1.5, cloud)}<path d="M-20 470Q300 400 640 440T1230 420V660H-20Z" fill="${C.olive}"/>${ln('M600 680C600 560 560 520 420 480S200 440 130 430', C.paper, 56)}${ln('M600 680C600 560 640 520 780 476S1000 430 1080 424', C.paper, 56)}${ln('M600 680C600 560 560 520 420 480S200 440 130 430', C.delft, 6, 'stroke-dasharray="22 20"')}${ln('M600 680C600 560 640 520 780 476S1000 430 1080 424', C.delft, 6, 'stroke-dasharray="22 20"')}${g(130, 430, 0.95, millBody)}<g transform="translate(130 164) scale(.95) rotate(18)">${sails}</g>${g(1040, 424, 1.1, house(0, { w: 110, floors: 2, gable: 'step', c: 'orange', cols: 2 }))}${g(600, 540, 1.02, signpost([[-400, -1, C.delft, 'INBURGERING', 300, C.paper], [-300, 1, C.orange, 'STAATSEXAMEN', 320, C.ink]]))}`,
+  'dutch-people-switch-to-english': `${bg(C.orange)}${bubble(110, 80, 420, 190, C.paper, 'l', T(210, 128, 84, 'Hoi!', C.ink))}${bubble(640, 160, 440, 190, C.delft, 'r', `${T(220, 126, 76, 'Hi there!')}${ln('M60 98H380', C.yellow, 12)}`)}<path d="M-20 540H1230V660H-20Z" fill="${C.ink}"/>${g(420, 536, 2.1, cup(C.delft))}${g(760, 536, 2.1, cup(C.yellow))}${g(436, 450, 1.2, steam)}${g(776, 450, 1.2, steam)}`,
+  'inburgering-speaking-exam': `${bg(C.delft)}<path d="M270 110H930V470H270Z" fill="${C.paper}" stroke="${C.ink}" stroke-width="12" stroke-linejoin="round"/><path d="M200 486H1000L1040 540H160Z" fill="${C.yellow}" stroke="${C.ink}" stroke-width="10" stroke-linejoin="round"/>${g(600, 250, 1.12, phones)}${bubble(520, 210, 160, 100, C.yellow, 'l', T(80, 72, 60, '...', C.ink))}<path d="M-20 556H1230V660H-20Z" fill="${C.orange}"/><path d="M-20 548H1230V560H-20Z" fill="${C.ink}"/>`,
+}
+for (const [k, svg] of Object.entries(COVERS)) A[`cover-${k}`] = { vb: [0, 0, 1200, 630], k: 1, S: 5, solid: 1, q: 70, both: 1, svg }
+
+Object.defineProperty(module.exports, 'draw', { enumerable: false, value: { house, row, tree, lamp, cloud, cloud2, far, tulip, millBody, sails, cyclist, gull, hull, flag, quay, water, ln, g, T, f, C, sheep, cow, sailboat, light, cup, steam, pen, clockFace, paper, opt, bikeBig, cheese, width } })
