@@ -199,13 +199,13 @@
 .pro .crown { width: 64px; height: auto; margin-bottom: 14px; }
 .pro-list { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 10px; font-size: 1.125rem; }
 .pro-list b { font-family: var(--font-display); font-weight: 700; }
-.cast { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
-.cast li { text-align: center; }
-.cast img { width: 100%; max-width: 210px; height: auto; margin-inline: auto; }
-.cast b { display: block; margin-top: 4px; font: 700 1.1875rem/1.2 var(--font-display); }
-.cast span { color: #e6e1f3; }
-@media (min-width: 900px) { .pro .wrap { display: grid; grid-template-columns: 1fr 1.05fr; gap: 64px; align-items: center; } }
-@media (max-width: 899px) { .cast { margin-top: 36px; } }
+.jobs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
+.jobs img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.jobs b { display: block; margin-top: 9px; font: 700 1.0625rem/1.25 var(--font-display); }
+.jobs span { color: #e6e1f3; }
+@media (min-width: 600px) { .jobs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .pro .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 56px; align-items: center; } }
+@media (max-width: 1099px) { .jobs { margin-top: 36px; } }
 
 /* ---- prices: a market stall ---- */
 .stall { --edge: var(--print-ink); margin-top: 36px; }
