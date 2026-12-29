@@ -37,6 +37,7 @@ Rules for every session in this repository.
   | Get Volledig | `abonnement/`: paid on the web, opened in the app |
   | Choose 6 or 12 months (`.ways`, blue) | `abonnement/#lengths`, the lengths marked |
   | Get Pro, Get Dutchy Pro (Pro part, Owly's characters) | `pro/` (`site/content/dutchy/pro.html`): what Pro is and how to buy it in the app; the web does not sell Pro yet |
+  | Got a creator's name or coupon? (one line under the prices, `APP_12`) | `abonnement/#coupon`: the field (`coupon.js`) opens the creator's page `c/?name`; it never names the lower price itself |
   | Give a gift (`.ways`, yellow; "make this prominent") | `cadeau/` |
   A line under each price button says where people pay. When the web sells Pro, `pro/` gets the pay button. Name only prices people
   can buy: Pro is sold per 3 months only. The prices stand on the landing page, `abonnement/`, `cadeau/` and `pro/`: change them together.

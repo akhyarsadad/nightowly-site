@@ -13,3 +13,18 @@
 .lengths:target li { background: var(--print-yellow); color: var(--print-ink); border-color: var(--print-ink); }
 .lengths:target small { color: inherit; }
 .deal-get .other { margin-top: 26px; }
+/* A creator's name or coupon: one quiet line until it is tapped (coupon.js). */
+.deal-pay:has(.coupon) { grid-template-columns: minmax(0, 1fr); }
+.coupon summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; font-weight: 600; cursor: pointer; list-style: none; }
+.coupon summary::-webkit-details-marker { display: none; }
+.coupon summary::after { content: ""; flex: none; width: 10px; height: 10px; margin: -5px 5px 0 0; border: solid var(--violet); border-width: 0 3px 3px 0; rotate: 45deg; }
+.coupon[open] summary::after { rotate: 225deg; translate: 0 5px; }
+.coupon label { display: block; margin: 6px 0 8px; font-size: 1rem; }
+.coupon-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.coupon input { flex: 1 1 130px; width: 0; min-width: 0; min-height: 56px; padding: 0 16px; border: 3px solid var(--ink); border-radius: 14px; background: var(--surface); color: var(--ink); font: 600 1.125rem/1 var(--font-body); text-transform: uppercase; }
+.coupon input[aria-invalid="true"] { border-color: var(--coupon-bad); }
+.coupon .go { flex: 0 0 auto; width: auto; }
+.coupon { --coupon-bad: #a11f17; }
+:root[data-theme="dark"] .coupon { --coupon-bad: #ffa59b; }
+.coupon-say { color: var(--coupon-bad); font-weight: 600; }
+.coupon-say:not(:empty) { margin-top: 10px; }
