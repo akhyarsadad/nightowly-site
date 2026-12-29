@@ -124,7 +124,8 @@ button.lk { padding: 0; border: 0; background: none; font: inherit; font-weight:
 .soon::backdrop { background: rgb(36 30 27 / .6); }
 .soon h2 { font-size: 1.75rem; }
 .soon p { margin-top: 10px; }
-.soon .x { margin-top: 14px; }
+.soon form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: 22px; }
+.soon .x { min-height: 44px; }
 
 /* ---- the forms and small boxes on the other pages ---- */
 .button { justify-content: center; border-radius: 14px; font-family: var(--font-display); font-weight: 700; font-size: 1.1875rem; }

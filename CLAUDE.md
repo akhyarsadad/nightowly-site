@@ -31,7 +31,9 @@ Rules for every session in this repository.
   form and `NEWS_WORDS` there together: it records what people said yes to.
 - Prices and what is free: the app's `CLAUDE.md`. Say "Start free", never "A1 is free"; no EUR 9.99 without a coupon.
 - Before pushing: `pip install markdown==3.7 && python site/build.py _site && python tools/check.py _site` (dead links,
-  titles, descriptions, headings, structured data, sitemap), then look at the page at 360 and 1280 px.
+  titles, descriptions, headings, structured data, sitemap) and `node tools/check-pages.cjs _site` (every page in a browser,
+  at 360 and 1280 px and as an iPhone: script errors, missing files, overflow, dead store badges and Start buttons, the
+  newsletter's letter over the text), then look at the page yourself.
 
 ## Headers and themes
 
