@@ -14,7 +14,8 @@
 <link rel="apple-touch-icon" href="../../../img/icon-180.png">
 <link rel="stylesheet" href="../../../../assets/site.css">
 <link rel="stylesheet" href="../../../dutchy.css">
-<link rel="stylesheet" href="../../../cadeau/cadeau.css?v=20261213">
+<link rel="stylesheet" href="../../../pages.css">
+<link rel="stylesheet" href="../../../cadeau/cadeau.css">
 </head>
 <body class="gift-page">
 <a class="skip" href="#main">Ga naar de inhoud</a>
@@ -22,11 +23,16 @@
 {{HEADER}}
 <script src="../../../../assets/site.js"></script>
 
-<main id="main" class="doc gift gift-klaar">
-  <div class="wrap">
-    <article id="gift-done">
-      <h1 class="no-print">Je cadeaucode</h1>
-
+<main id="main" class="pg gift gift-klaar">
+  <section class="top yellow no-print">
+    <div class="wrap">
+      <div class="top-in">
+        <h1>Je cadeaucode</h1>
+      </div>
+      <img class="top-art owl" src="../../../img/owly-gift.webp" alt="" width="744" height="678" fetchpriority="high">
+    </div>
+  </section>
+  <div class="wrap block" id="gift-done">
       <div id="gift-loading" class="gift-state gift-section" role="status">
         <p>We controleren je betaling…</p>
         <p class="gift-muted">Dit duurt een paar seconden. Houd deze pagina open.</p>
@@ -36,7 +42,7 @@
         <div class="gift-codebox no-print">
           <h2 id="gift-paid-h">Bedankt! Hier is je cadeaucode</h2>
           <p id="gift-code" class="gift-code gift-fill-code"></p>
-          <button id="gift-copy" class="button primary" type="button">Kopieer code</button>
+          <button id="gift-copy" class="go" type="button">Kopieer code</button>
           <p id="gift-copied" class="gift-copied" role="status"></p>
           <dl class="gift-facts">
             <dt>Cadeau</dt><dd>Dutchy Volledig, <span class="gift-fill-months"></span></dd>
@@ -44,16 +50,19 @@
           </dl>
         </div>
 
+        <div class="two">
+          <div class="no-print">
         <h2 class="no-print">Zo geef je hem</h2>
-        <ol class="gift-steps no-print">
-          <li><span><strong>Geef de code</strong>Stuur hem in een bericht, of print de kaart hieronder en geef hem door.</span></li>
-          <li><span><strong>De ander voert hem in de app in</strong>In Dutchy: <em>Instellingen</em> → <em>Cadeaucode</em>. Volledig begint meteen.</span></li>
-        </ol>
+      <ol class="tiles two-up no-print">
+        <li><img src="../../../img/print/step-give.webp" alt="" width="468" height="312" loading="lazy"><h3>Geef de code</h3><p>Stuur hem in een bericht, of print de kaart hieronder en geef hem door.</p></li>
+        <li><img src="../../../img/print/step-enter.webp" alt="" width="468" height="312" loading="lazy"><h3>De ander voert hem in de app in</h3><p>In Dutchy: <em>Instellingen</em> → <em>Cadeaucode</em>. Volledig begint meteen.</p></li>
+      </ol>
         <p class="gift-muted no-print">Bewaar de code goed: wie hem als eerste invoert, krijgt de maanden. Heeft de ander al Volledig, dan beginnen de cadeaumaanden als dat afloopt.</p>
-
+          </div>
+          <div>
         <h2 class="no-print">Cadeaukaart</h2>
         <div class="gift-card">
-          <img src="../../../img/icon-256.webp" alt="" width="72" height="72">
+          <img class="gift-card-owly" src="../../../img/mail/owly-gift.png" alt="Owly met een cadeau" width="150" height="226">
           <p class="gift-card-for">Een cadeau voor jou</p>
           <p class="gift-card-title">Dutchy Volledig, <span class="gift-fill-months"></span></p>
           <p class="gift-code gift-fill-code"></p>
@@ -61,39 +70,40 @@
           <p class="gift-card-until">Geldig tot <span class="gift-fill-until"></span></p>
           <p class="gift-card-how">nightowly.dev/dutchy</p>
         </div>
-        <p class="actions no-print"><button id="gift-print" class="button secondary" type="button">Print de kaart</button></p>
+        <p class="actions no-print"><button id="gift-print" class="go quiet" type="button">Print de kaart</button></p>
+          </div>
+        </div>
       </section>
 
       <section id="gift-pending" class="gift-state gift-section" hidden aria-labelledby="gift-pending-h">
         <h2 id="gift-pending-h">Je betaling is nog niet bevestigd</h2>
         <p>Dat kan even duren. Kijk het zo nog eens na.</p>
-        <p class="actions"><button class="button primary gift-retry" type="button">Controleer opnieuw</button></p>
+        <p class="actions"><button class="go gift-retry" type="button">Controleer opnieuw</button></p>
         <p class="gift-muted">Betaald, en na een paar minuten nog niets? Mail <a href="mailto:hallo@nightowly.dev">hallo@nightowly.dev</a> met het e-mailadres dat je gebruikte, dan zoeken we het uit.</p>
       </section>
 
       <section id="gift-offline" class="gift-state gift-section" hidden aria-labelledby="gift-offline-h">
         <h2 id="gift-offline-h">We konden de server niet bereiken</h2>
         <p>Je betaling is veilig. Controleer je verbinding en probeer het opnieuw.</p>
-        <p class="actions"><button class="button primary gift-retry" type="button">Probeer opnieuw</button></p>
+        <p class="actions"><button class="go gift-retry" type="button">Probeer opnieuw</button></p>
       </section>
 
       <section id="gift-missing" class="gift-state gift-section" hidden aria-labelledby="gift-missing-h">
         <h2 id="gift-missing-h">Deze link is niet compleet</h2>
         <p>Open de link precies zoals je hem na het betalen kreeg. Wil je een cadeau kopen?</p>
-        <p class="actions"><a class="button primary" href="../">Geef Dutchy cadeau</a></p>
+        <p class="actions"><a class="go" href="../">Geef Dutchy cadeau</a></p>
         <p class="gift-muted">Betaald, en de link kwijt? Mail <a href="mailto:hallo@nightowly.dev">hallo@nightowly.dev</a> met het e-mailadres dat je gebruikte.</p>
       </section>
 
       <section id="gift-unknown" class="gift-state gift-section" hidden aria-labelledby="gift-unknown-h">
         <h2 id="gift-unknown-h">We kunnen deze betaling niet vinden</h2>
         <p>De link klopt misschien niet, of de betaling is niet gelukt. Er is niets afgeschreven als je de betaling niet hebt afgerond.</p>
-        <p class="actions"><a class="button primary" href="../">Geef Dutchy cadeau</a></p>
+        <p class="actions"><a class="go" href="../">Geef Dutchy cadeau</a></p>
         <p class="gift-muted">Vragen? <a href="mailto:hallo@nightowly.dev">hallo@nightowly.dev</a></p>
       </section>
 
       <script type="application/json" id="gift-text">{"locale": "nl-NL", "monthOne": "maand", "monthMany": "maanden", "copied": "Gekopieerd", "copyFailed": "Kopiëren lukte niet. Selecteer de code en kopieer hem zelf."}</script>
       <script src="../../../cadeau/cadeau.js" defer></script>
-    </article>
   </div>
 </main>
 

@@ -12,7 +12,8 @@
 <link rel="apple-touch-icon" href="../../img/icon-180.png">
 <link rel="stylesheet" href="../../../assets/site.css">
 <link rel="stylesheet" href="../../dutchy.css">
-<link rel="stylesheet" href="../../cadeau/cadeau.css?v=20261213">
+<link rel="stylesheet" href="../../pages.css">
+<link rel="stylesheet" href="../../cadeau/cadeau.css">
 <link rel="canonical" href="{{SITE_URL}}/dutchy/nl/cadeau/">
 <link rel="alternate" hreflang="en" href="{{SITE_URL}}/dutchy/cadeau/">
 <link rel="alternate" hreflang="nl" href="{{SITE_URL}}/dutchy/nl/cadeau/">
@@ -39,18 +40,20 @@
 {{HEADER}}
 <script src="../../../assets/site.js"></script>
 
-<main id="main" class="doc gift">
-  <div class="wrap">
-    <article>
-      <div class="gift-hero">
-        <div class="gift-hero-text">
-          <h1>Geef Dutchy cadeau</h1>
-          <p class="gift-lede">Drie, zes of twaalf maanden Dutchy Volledig: A2 tot C2, de oefenexamens en de gesprekken met Owly. Jij betaalt één keer. Wie je het geeft, voert een code in de app in. Er wordt niets verlengd.</p>
-        </div>
-        <figure class="gift-hero-img"><img src="../../img/owly-gift.webp" alt="Owly de uil met een feestmuts, een cadeau in haar armen" width="744" height="678" fetchpriority="high"></figure>
+<main id="main" class="pg gift">
+  <section class="top yellow">
+    <div class="wrap">
+      <div class="top-in">
+        <h1>Geef Dutchy cadeau</h1>
+        <p class="lead">Drie, zes of twaalf maanden Dutchy Volledig: alle lessen van A1 tot C2, de oefenexamens en de gesprekken met Owly. Jij betaalt één keer. Wie je het geeft, voert een code in de app in. Er wordt niets verlengd.</p>
       </div>
-
-      <form id="gift-form" class="gift-form" novalidate>
+      <img class="top-art owl" src="../../img/owly-gift.webp" alt="" width="744" height="678" fetchpriority="high">
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="stall">
+      <div class="awning" aria-hidden="true"></div>
+      <form id="gift-form" class="deal gift-form" novalidate>
         <fieldset class="gift-plans">
           <legend>Hoe lang?</legend>
           <label class="gift-plan">
@@ -80,13 +83,14 @@
           </label>
         </fieldset>
 
+        <div class="deal-pay">
         <label class="gift-field" for="gift-email">
           Jouw e-mailadres
           <input id="gift-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="gift-email-hint">
           <small id="gift-email-hint">De code staat op de volgende pagina. We kunnen hem ook naar dit adres mailen.</small>
         </label>
 
-        <label class="gift-consent" for="gift-consent">
+        <label class="agree" for="gift-consent">
           <input id="gift-consent" name="consent" type="checkbox" required>
           <span>Ik wil de cadeaucode meteen krijgen. Ik weet dat mijn herroepingsrecht van 14 dagen eindigt zodra de code in de app is ingewisseld. Tot dan kan ik nog herroepen (zie de <a href="../terms/#cadeaucodes">voorwaarden</a>).</span>
         </label>
@@ -96,31 +100,35 @@
         <div class="gift-buy">
           <p id="gift-error" class="gift-error" role="alert" hidden></p>
           <p class="gift-total">Totaal: <span id="gift-total-amount">€&nbsp;27,99</span> incl. btw</p>
-          <button id="gift-pay" class="button primary" type="submit">Betalen</button>
-          <p class="gift-muted">Je betaalt op de beveiligde betaalpagina van Stripe. Heb je een couponcode? Vul die daar in, op de betaalpagina.</p>
+          <button id="gift-pay" class="go" type="submit">Betalen</button>
+          <p class="small">Je betaalt op de beveiligde betaalpagina van Stripe. Heb je een couponcode? Vul die daar in, op de betaalpagina.</p>
+        </div>
         </div>
       </form>
-
+    </div>
+    <section class="block">
       <h2>Zo werkt het</h2>
-      <ol class="gift-steps">
-        <li><span><strong>Betaal</strong>Kies de maanden en betaal één keer. Een account is niet nodig.</span></li>
-        <li><span><strong>Je krijgt de code</strong>Je ziet hem meteen na het betalen (zoals <code>CADEAU-XXXX-XXXX</code>), met een kaart die je kunt printen.</span></li>
-        <li><span><strong>Geef hem door</strong>Stuur hem in een bericht, of geef de geprinte kaart.</span></li>
-        <li><span><strong>De ander voert hem in de app in</strong>In Dutchy: <em>Instellingen</em> → <em>Cadeaucode</em>. Volledig begint meteen.</span></li>
+      <ol class="tiles">
+        <li><img src="../../img/print/step-pay.webp" alt="" width="468" height="312" loading="lazy"><h3>Betaal</h3><p>Kies de maanden en betaal één keer. Een account is niet nodig.</p></li>
+        <li><img src="../../img/print/step-code.webp" alt="" width="468" height="312" loading="lazy"><h3>Je krijgt de code</h3><p>Je ziet hem meteen na het betalen (zoals <code>CADEAU-XXXX-XXXX</code>), met een kaart die je kunt printen.</p></li>
+        <li><img src="../../img/print/step-give.webp" alt="" width="468" height="312" loading="lazy"><h3>Geef hem door</h3><p>Stuur hem in een bericht, of geef de geprinte kaart.</p></li>
+        <li><img src="../../img/print/step-enter.webp" alt="" width="468" height="312" loading="lazy"><h3>De ander voert hem in de app in</h3><p>In Dutchy: <em>Instellingen</em> → <em>Cadeaucode</em>. Volledig begint meteen.</p></li>
       </ol>
-
+    </section>
+  </div>
+  <div class="panel"><div class="wrap">
+    <section>
       <h2>Goed om te weten</h2>
-      <ul class="gift-good">
+      <ul class="cols">
         <li>Heeft de ander al Volledig? De cadeaumaanden beginnen als hun huidige Volledig afloopt, zo gaat er geen dag verloren.</li>
         <li>Een code werkt één keer en is 12 maanden geldig na je aankoop.</li>
         <li>De prijzen zijn inclusief btw. Verkocht door night owly (KvK 42238203).</li>
         <li>Vragen? <a href="mailto:hallo@nightowly.dev">hallo@nightowly.dev</a>. Lees de <a href="../terms/#cadeaucodes">voorwaarden</a> en de <a href="../privacy/#cadeaucodes-website">privacyverklaring</a>.</li>
       </ul>
-
+    </section>
+  </div></div>
       <script type="application/json" id="gift-text">{"pay": "Betalen", "paying": "Een moment…", "errors": {"bad_months": "Kies hoe lang het cadeau duurt.", "bad_email": "Vul een geldig e-mailadres in.", "no_consent": "Vink het vakje aan om verder te gaan.", "busy": "Te veel pogingen vanaf deze verbinding. Probeer het over een poosje opnieuw.", "not_configured": "Cadeaucodes zijn nog niet te koop. Probeer het later opnieuw.", "offline": "De betaalpagina was niet bereikbaar. Controleer je verbinding en probeer het opnieuw.", "failed": "Er ging iets mis. Er is niets afgeschreven. Probeer het opnieuw."}}</script>
       <script src="../../cadeau/cadeau.js" defer></script>
-    </article>
-  </div>
 </main>
 
 {{FOOTER}}

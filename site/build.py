@@ -15,6 +15,7 @@ fills {{SITE_URL}} in pages that need absolute links: share previews, language
 alternates and the 404 page, which is served at whatever address was asked for.
 """
 
+import hashlib
 import html
 import os
 import re
@@ -128,10 +129,10 @@ def web_purchase_form(lang: str, url: str) -> str:
     if not url:
         return (
             '<div class="sub-buy">\n'
-            f'          <button class="button primary" type="button" disabled aria-disabled="true">{t["soon"]}</button>\n'
+            f'          <button class="go" type="button" disabled aria-disabled="true">{t["soon"]}</button>\n'
             f'          <p class="sub-soon-note">{t["soon_note"]}</p>\n'
             f'          <p class="sub-alt">{t["alt_note"]}</p>\n'
-            f'          <a class="button primary" href="../cadeau/">{t["alt_button"]}</a>\n'
+            f'          <a class="go" href="../cadeau/">{t["alt_button"]}</a>\n'
             "        </div>"
         )
     parts = urlsplit(url)
@@ -142,11 +143,11 @@ def web_purchase_form(lang: str, url: str) -> str:
     )
     return (
         f'<form class="sub-buy" action="{html.escape(action, quote=True)}" method="get">{hidden}\n'
-        '          <label class="sub-consent">\n'
+        '          <label class="agree">\n'
         f'            <input type="checkbox" required><span>{t["consent"]} <a href="{t["terms_href"]}">{t["terms"]}</a>).</span>\n'
         "          </label>\n"
-        f'          <button class="button primary" type="submit">{t["button"]}</button>\n'
-        f'          <p class="sub-muted">{t["fine"]}</p>\n'
+        f'          <button class="go" type="submit">{t["button"]}</button>\n'
+        f'          <p class="small">{t["fine"]}</p>\n'
         "        </form>"
     )
 
@@ -210,13 +211,7 @@ TEMPLATE = """<!doctype html>
 {header}
 <script src="{root}assets/site.js"></script>
 
-<main id="main" class="doc">
-  <div class="wrap">
-    <article>
-{body}
-    </article>
-  </div>
-</main>
+{main}
 
 {footer}
 </body>
@@ -353,11 +348,13 @@ def render(page: dict) -> str:
 
     dutchy = page["app"] == "dutchy"
     extra_head = ""
+    main_part = f'<main id="main" class="doc">\n  <div class="wrap">\n    <article>\n{body}\n    </article>\n  </div>\n</main>'
     if dutchy:
-        extra_head += f'\n<link rel="stylesheet" href="{rel("dutchy", out)}dutchy.css">'
+        extra_head += f'\n<link rel="stylesheet" href="{rel("dutchy", out)}dutchy.css">\n<link rel="stylesheet" href="{rel("dutchy", out)}pages.css">'
         alt_out = out.replace("dutchy/nl/", "dutchy/") if page["lang"] == "nl" else out.replace("dutchy/", "dutchy/nl/", 1)
         extra_head += "\n" + seo_tags(out, page["lang"], page["title"], description, alt_out)
         header, footer = dutchy_pages.header(out), dutchy_pages.footer(out)
+        main_part = dutchy_pages.long_text(body, "delete" if "delete-account" in out else page["nav"], page["lang"], rel("dutchy", out))
     else:
         extra_head += f'\n<link rel="canonical" href="{{{{SITE_URL}}}}/{out}/">'
         labels, home = app["nav"], rel(app["home"], out)
@@ -369,6 +366,7 @@ def render(page: dict) -> str:
         )
         footer = FOOTER.format(by=app["by"], root=root, footer_privacy=app["footer"][0], footer_terms=app["footer"][1], footer_support=app["footer"][2])
     return TEMPLATE.format(
+        main=main_part,
         lang=page["lang"],
         title=html.escape(page["title"]),
         description=html.escape(description, quote=True),
@@ -379,12 +377,24 @@ def render(page: dict) -> str:
         light="#f8ecd4" if dutchy else "#f5f4fb",
         dark="#2b2947" if dutchy else "#0e1126",
         header=header,
-        body=body,
         footer=footer,
     )
 
 
 DARK_BY_SYSTEM = 'matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"'
+
+
+def fresh(text: str, page: Path, out: Path) -> str:
+    """dutchy.css -> dutchy.css?v=1a2b3c4d, from the file's own bytes. Browsers keep a style sheet for ten minutes: without
+    this, somebody who comes back right after a change gets the new page in the old styles, with text over text."""
+
+    def stamp(m: re.Match) -> str:
+        file = (page.parent / m.group(2)).resolve() if not m.group(2).startswith("/") else out / m.group(2)[1:]
+        if "//" in m.group(2) or not file.is_file():
+            return m.group(0)
+        return f'{m.group(1)}="{m.group(2)}?v={hashlib.sha256(file.read_bytes()).hexdigest()[:8]}"'
+
+    return re.sub(r'\b(href|src)="([^"?#]+\.(?:css|js))"', stamp, text)
 
 
 def main() -> None:
@@ -427,6 +437,7 @@ def main() -> None:
         # Dutchy pages open in the light theme unless the visitor chose the dark one (the switch still works).
         if page.relative_to(out).as_posix().startswith("dutchy/"):
             text = text.replace(DARK_BY_SYSTEM, '"light"').replace("<html ", '<html data-default="light" ', 1) if DARK_BY_SYSTEM in text else text
+        text = fresh(text, page, out)
         if text != before:
             page.write_text(text, encoding="utf-8")
     if site_url:

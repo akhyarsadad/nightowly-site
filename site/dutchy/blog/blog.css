@@ -71,6 +71,14 @@
 .prose thead th { border-bottom: 4px solid var(--ink); font: 700 1.0625rem/1.25 var(--font-display); }
 .prose tbody td:first-child { font-weight: 600; }
 .prose table a { white-space: normal; }
+/* A phone shows the whole table: no column half off the edge. */
+@media (max-width: 479px) {
+  .prose table { font-size: .9375rem; }
+  .prose :is(th, td) { padding-right: 9px; }
+  .prose :is(th, td):last-child { padding-right: 0; }
+  .prose thead th { font-size: .9375rem; }
+}
+@media (max-width: 349px) { .prose :is(th, td) { padding-right: 6px; overflow-wrap: anywhere; } }
 /* a question with its answer behind a tap */
 .prose details { border-bottom: 2px solid var(--line); }
 .prose details + details { margin-top: 0; }

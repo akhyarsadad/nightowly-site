@@ -73,13 +73,14 @@
 
 <main id="main" class="lp">
 
-  <!-- The street: what it is, and the one button. The pictures come from tools/print/. -->
+  <!-- The street: what it is, and the Start button and both store badges. The pictures come from tools/print/. -->
   <div class="stage hero-st" data-scene>
     <div class="wrap hero-copy">
       <h1>[[Learn Dutch, from your first||Leer Nederlands, van je eerste]] <em class="mk">hoi</em> [[to the exam.||tot het examen.]]</h1>
       <p class="say">[[Short tasks every day. You listen, write and talk with Owly, and practise for inburgering, KNM and NT2.||Elke dag een paar korte taken. Je luistert, schrijft en praat met Owly, en je oefent voor inburgering, KNM en NT2.]]</p>
       <div class="hero-act">
         <a class="go" href="{{PLAY:hero}}" data-get>[[Start free||Begin gratis]]</a>
+        {{STORES:hero_badge}}
         <span>[[No account. No ads.||Geen account. Geen reclame.]]</span>
       </div>
     </div>
@@ -247,17 +248,76 @@
         <p class="say">[[Dutchy Pro is everything in Volledig, plus a course for work.||Dutchy Pro is alles van Volledig, plus een cursus voor je werk.]]</p>
         <ul class="pro-list">
           <li><b>[[Ten work units.||Tien werkunits.]]</b> [[Meetings, phone calls, reports, a difficult client.||Vergaderen, bellen, rapporteren, een lastige klant.]]</li>
-          <li><b>[[Eight trades.||Acht vakken.]]</b> [[From care and construction to IT.||Van zorg en bouw tot IT.]]</li>
+          <li><b>[[Eight trades.||Acht vakken.]]</b> [[50 words for each, and a practice talk with Owly.||Per vak 50 woorden, en een oefengesprek met Owly.]]</li>
           <li><b>[[Your e-mail, checked.||Je mail, nagekeken.]]</b> [[The way a colleague would read it.||Zoals een collega hem leest.]]</li>
-          <li><b>[[Owly with attitude.||Owly met karakter.]]</b> [[Four characters who laugh at your sentence, never at you.||Vier types die lachen om je zin, nooit om jou.]]</li>
         </ul>
       </div>
-      <ul class="cast">
-        <li><img src="{{D}}img/owly/sarcastic.svg" alt="" width="288" height="250" loading="lazy"><b>[[Sarcastic||Sarcastisch]]</b><span>[[Never impressed||Nooit onder de indruk]]</span></li>
-        <li><img src="{{D}}img/owly/roast.svg" alt="" width="288" height="250" loading="lazy"><b>Roast</b><span>[[Jokes about every word||Maakt overal een grap van]]</span></li>
-        <li><img src="{{D}}img/owly/grumpy.svg" alt="" width="288" height="250" loading="lazy"><b>[[Grumpy||Chagrijnig]]</b><span>[[Sighs, then helps||Zucht, en helpt dan toch]]</span></li>
-        <li><img src="{{D}}img/owly/mean.svg" alt="" width="288" height="250" loading="lazy"><b>[[Mean||Gemeen]]</b><span>[[A strict cartoon villain||Een strenge tekenfilmschurk]]</span></li>
+      <!-- One thing from each trade in the course, with its word (tools/print/art.cjs, JOBS). -->
+      <ul class="jobs">
+        <li><img src="{{D}}img/print/job-zorg.webp" alt="" width="396" height="264" loading="lazy"><b>[[Healthcare||Zorg]]</b><span lang="nl">de rolstoel</span></li>
+        <li><img src="{{D}}img/print/job-bouw.webp" alt="" width="396" height="264" loading="lazy"><b>[[Construction||Bouw]]</b><span lang="nl">de helm</span></li>
+        <li><img src="{{D}}img/print/job-it.webp" alt="" width="396" height="264" loading="lazy"><b>IT</b><span lang="nl">de bug</span></li>
+        <li><img src="{{D}}img/print/job-logistiek.webp" alt="" width="396" height="264" loading="lazy"><b>[[Logistics||Logistiek]]</b><span lang="nl">de heftruck</span></li>
+        <li><img src="{{D}}img/print/job-horeca.webp" alt="" width="396" height="264" loading="lazy"><b>[[Hospitality||Horeca]]</b><span lang="nl">het gerecht</span></li>
+        <li><img src="{{D}}img/print/job-onderwijs.webp" alt="" width="396" height="264" loading="lazy"><b>[[Education||Onderwijs]]</b><span lang="nl">het lokaal</span></li>
+        <li><img src="{{D}}img/print/job-financien.webp" alt="" width="396" height="264" loading="lazy"><b>[[Finance||Financiën]]</b><span lang="nl">de factuur</span></li>
+        <li><img src="{{D}}img/print/job-klant.webp" alt="" width="396" height="264" loading="lazy"><b>[[Customer service||Klantenservice]]</b><span lang="nl">de kassa</span></li>
       </ul>
+    </div>
+  </section>
+
+  <!-- Owly's four characters, one solid colour each (the app's OwlySwap). They take turns until somebody picks one. The
+       drawings are the app's own, put in the page so that the Pause button reaches them. -->
+  <section class="cast" id="characters" data-k="0" aria-labelledby="cast-h" data-scene>
+    <div class="tint yellow on" aria-hidden="true"></div>
+    <div class="tint orange" aria-hidden="true"></div>
+    <div class="tint blue" aria-hidden="true"></div>
+    <div class="tint paper" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="cast-top">
+        <h2 id="cast-h">[[Owly, with attitude||Owly met karakter]]</h2>
+        <p class="say">[[Pick a character for your talks. The jokes are about your sentence, never about you.||Kies een karakter voor je gesprekken. De grappen gaan over je zin, nooit over jou.]]</p>
+      </div>
+      <div class="big" aria-hidden="true">
+        <i class="burst"></i>
+        <div class="fig sarcastic on">{{OWLY:sarcastic}}</div>
+        <div class="fig roast">{{OWLY:roast}}</div>
+        <div class="fig grumpy">{{OWLY:grumpy}}</div>
+        <div class="fig mean">{{OWLY:mean}}</div>
+      </div>
+      <div class="cast-pick" role="group" aria-label="[[Pick a character||Kies een karakter]]">
+        <button type="button" aria-pressed="true"><span><img src="{{D}}img/owly/sarcastic.svg" alt="" width="288" height="250" loading="lazy"></span>[[Sarcastic||Sarcastisch]]</button>
+        <button type="button" aria-pressed="false"><span><img src="{{D}}img/owly/roast.svg" alt="" width="288" height="250" loading="lazy"></span>[[Roast||Roast]]</button>
+        <button type="button" aria-pressed="false"><span><img src="{{D}}img/owly/grumpy.svg" alt="" width="288" height="250" loading="lazy"></span>[[Grumpy||Chagrijnig]]</button>
+        <button type="button" aria-pressed="false"><span><img src="{{D}}img/owly/mean.svg" alt="" width="288" height="250" loading="lazy"></span>[[Mean||Gemeen]]</button>
+      </div>
+      <div class="acts" aria-live="off">
+        <div class="act on">
+          <h3>[[Sarcastic Owly||Sarcastische Owly]]</h3>
+          <p>[[Dry, ironic and never impressed.||Droog, ironisch en nooit onder de indruk.]]</p>
+          <p class="bub y" lang="nl">Ik <del>heb</del> <ins>ben</ins> gisteren naar de film gegaan.</p>
+          <div class="bub o"><p lang="nl">O, wat spannend. Echt.</p>[[<p class="tr">Oh, how exciting. Really.</p>||]]</div>
+        </div>
+        <div class="act">
+          <h3>[[Roast Owly||Roast-Owly]]</h3>
+          <p>[[Jokes about everything you say.||Maakt grappen over alles wat je zegt.]]</p>
+          <p class="bub y" lang="nl">Ik <del>heb</del> <ins>ben</ins> gisteren naar de film gegaan.</p>
+          <div class="bub o"><p lang="nl">Jij noemt dat een zin? Mijn uilskuiken praat beter, en dat is een ei.</p>[[<p class="tr">You call that a sentence? My owlet speaks better, and it's an egg.</p>||]]</div>
+        </div>
+        <div class="act">
+          <h3>[[Grumpy Owly||Chagrijnige Owly]]</h3>
+          <p>[[Grumbles, sighs and cannot be bothered.||Moppert, zucht en heeft geen zin.]]</p>
+          <p class="bub y" lang="nl">Ik <del>heb</del> <ins>ben</ins> gisteren naar de film gegaan.</p>
+          <div class="bub o"><p lang="nl">Pff. Wat nu weer? Moet dat nou? Goed dan.</p>[[<p class="tr">Pff. What now? Do I have to? Fine.</p>||]]</div>
+        </div>
+        <div class="act">
+          <h3>[[Mean Owly||Gemene Owly]]</h3>
+          <p>[[A strict villain from a cartoon.||Een strenge schurk uit een tekenfilm.]]</p>
+          <p class="bub y" lang="nl">Ik <del>heb</del> <ins>ben</ins> gisteren naar de film gegaan.</p>
+          <div class="bub o"><p lang="nl">Is dat alles? Wat een teleurstelling. Probeer het nog eens, maar dan goed.</p>[[<p class="tr">Is that all? How disappointing. Try again, and do it right this time.</p>||]]</div>
+        </div>
+      </div>
+      <p class="cast-pro"><img src="{{D}}img/print/crown.webp" alt="" width="76" height="76" loading="lazy">[[All four are in Dutchy Pro.||Alle vier zitten in Dutchy Pro.]] <a class="lk" href="#plans">[[See the plans||Bekijk de abonnementen]]</a></p>
     </div>
   </section>
 
@@ -292,7 +352,27 @@
           </div>
         </div>
       </div>
-      <p class="fine"><!--if app12-->[[Got a coupon? Enter it in the app.||Heb je een coupon? Vul hem in de app in.]] <!--end-->[[You can also <a href="abonnement/">subscribe on the web</a> or <a href="cadeau/">give Volledig as a gift</a>.||Je kunt ook <a href="abonnement/">op het web abonneren</a> of <a href="cadeau/">Volledig cadeau geven</a>.]]</p>
+      <!--if app12--><p class="fine">[[Got a coupon? Enter it in the app.||Heb je een coupon? Vul hem in de app in.]]</p>
+      <!--end--><div class="ways">
+        <article class="poster blue">
+          <div>
+            <h3>[[Subscribe on the web||Abonneer je op het web]]</h3>
+            <p>[[Pay here, open it on your phone. The longer you choose, the less you pay per month.||Betaal hier, open het op je telefoon. Hoe langer je kiest, hoe minder je per maand betaalt.]]</p>
+          </div>
+          <img src="{{D}}img/print/buy-web.webp" alt="" width="600" height="432" loading="lazy">
+          <ul class="terms"><li>[[3 months||3 maanden]] <b>[[€14.99||€ 14,99]]</b></li><li>[[6 months||6 maanden]] <b>[[€27.99||€ 27,99]]</b></li><li>[[12 months||12 maanden]] <b>[[€49.99||€ 49,99]]</b></li></ul>
+          <a class="go" href="abonnement/">[[Choose your plan||Kies je abonnement]]</a>
+        </article>
+        <article class="poster yellow">
+          <div>
+            <h3>[[Give Volledig as a gift||Geef Volledig cadeau]]</h3>
+            <p>[[You pay once, they get a code for the app. Nothing renews.||Jij betaalt één keer, de ander krijgt een code voor de app. Niets wordt verlengd.]]</p>
+          </div>
+          <img src="{{D}}img/print/buy-gift.webp" alt="" width="520" height="480" loading="lazy">
+          <ul class="terms"><li>[[3 months||3 maanden]] <b>[[€14.99||€ 14,99]]</b></li><li>[[6 months||6 maanden]] <b>[[€27.99||€ 27,99]]</b></li><li>[[12 months||12 maanden]] <b>[[€49.99||€ 49,99]]</b></li></ul>
+          <a class="go" href="cadeau/">[[Give a gift||Geef cadeau]]</a>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -355,10 +435,7 @@
     <div class="stage end-st" data-scene>
       <div class="wrap end-copy">
         <h2 id="end-h">[[Light your first house tonight.||Doe vanavond het eerste licht aan.]]</h2>
-        <div class="stores">
-          <a href="{{PLAY:end}}"><img src="{{D}}img/badge-google-play.png" alt="[[Get it on Google Play||Ontdek het op Google Play]]" width="161" height="48" loading="lazy"></a>
-          <!--if iphone--><a href="{{APP_STORE}}"><img src="{{D}}img/badge-app-store.svg" alt="[[Download on the App Store||Download in de App Store]]" width="120" height="40" loading="lazy"></a><!--else--><button type="button" data-soon aria-haspopup="dialog"><img src="{{D}}img/badge-app-store.svg" alt="[[App Store: coming soon||App Store: binnenkort]]" width="120" height="40" loading="lazy"></button><!--end-->
-        </div>
+        {{STORES:end}}
         <p class="qr">{{QR}}<span>[[Scan it with your phone||Scan met je telefoon]]</span></p>
       </div>
       <div class="set" aria-hidden="true">

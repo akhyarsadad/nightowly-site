@@ -1,12 +1,6 @@
-/* A creator's page (site/dutchy/c/): the offer first, one button, on top of abonnement.css. */
-.cr article { max-width: 34rem; }
-.cr article > div > * { margin: 0; }
-.cr article > div > * + * { margin-top: 16px; }
-.cr .cr-owly { display: block; width: 104px; height: auto; }
-.cr-from { color: var(--muted); font-weight: 700; }
-.cr-from strong { color: var(--violet); overflow-wrap: anywhere; }
-.doc.cr h1:focus { outline: none; }
-.cr-then { font-weight: 700; }
-.cr .sub-buy { gap: 10px; }
-.doc.cr h2 { margin-top: 40px; }
-.cr-retry .button { cursor: pointer; font: inherit; font-weight: 700; min-height: 48px; }
+/* A creator's page (site/dutchy/c/), on top of pages.css and abonnement.css. */
+.cr h1:focus { outline: none; }
+.cr [data-code] { overflow-wrap: anywhere; }
+.cr .block > * + * { margin-top: 22px; }
+.cr .block a:not([class]) { display: inline-block; padding-block: 10px; }
+@media (min-width: 760px) { .cr .tiles.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

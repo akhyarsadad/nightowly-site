@@ -1,5 +1,6 @@
-/* Opens every page of a build in a browser, at 360 and 1280 px: node tools/check-pages.cjs _site
-   Fails on a script error, a file that does not load, a page that runs off the edge, a store badge or a Start button that
+/* Opens every page of a build in a browser, from 320 to 1280 px: node tools/check-pages.cjs _site
+   Fails on a script error, a file that does not load, a page that runs off the edge, text that is cut, spills out of its box
+   or lies over other text (questions and the menu open, and with text at 125 %), a store badge or a Start button that
    does nothing (also as an iPhone), and a newsletter block whose picture covers its text. Needs Playwright. */
 const { chromium } = require('playwright')
 const fs = require('fs'), http = require('http'), path = require('path')
@@ -24,17 +25,72 @@ const server = http.createServer((q, r) => {
   fs.createReadStream(f).pipe(r)
 })
 
+// Every line of text on the page: is it whole, inside its box and clear of the other text?
+function texts(big) {
+  const out = new Set(), vw = document.documentElement.clientWidth, lines = []
+  const name = (e) => e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/).join('.') : '')
+  const shown = (e) => {
+    for (let x = e; x; x = x.parentElement) {
+      const c = getComputedStyle(x)
+      if (c.display === 'none' || c.visibility === 'hidden' || c.opacity === '0' || (x.tagName === 'DETAILS' && !x.open && !e.closest('summary'))) return false
+    }
+    return true
+  }
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+  for (let n; (n = walk.nextNode());) {
+    const t = n.textContent.trim().slice(0, 40), e = n.parentElement
+    // Not for the eye: the skip link, the name beside the logo on a phone, the field for bots. APrompter's prompter scrolls.
+    if (!t || /SCRIPT|STYLE|NOSCRIPT|TEMPLATE/.test(e.tagName) || e.closest('.skip, .sr-only, .brand-name, .news-trap, .prompter, svg') || !shown(e)) continue
+    // With big text a table may scroll sideways; at the normal size it has to fit.
+    if (big && e.closest('.table-scroll')) continue
+    const g = document.createRange()
+    g.selectNodeContents(n)
+    for (const r of g.getClientRects()) {
+      if (r.width < 2 || r.height < 2) continue
+      if (r.right > vw + 1 || r.left < -1) out.add(`"${t}" runs off the screen`)
+      for (let x = e; x && x !== document.body; x = x.parentElement) {
+        const c = getComputedStyle(x), b = x.getBoundingClientRect()
+        if (c.display === 'inline' || c.display === 'contents') continue
+        const clips = c.overflowX !== 'visible', box = clips || c.backgroundColor !== 'rgba(0, 0, 0, 0)' || c.backgroundImage !== 'none' || parseFloat(c.borderLeftWidth) > 0
+        if (box && (r.right > b.right + 1 || r.left < b.left - 1 || r.bottom > b.bottom + 4 || r.top < b.top - 4)) out.add(`"${t}" ${clips ? 'is cut by' : 'spills out of'} ${name(x)}`)
+        if (box && /fixed|absolute/.test(c.position)) break
+      }
+      lines.push({ e, t, r })
+    }
+  }
+  lines.forEach((a, i) => lines.slice(i + 1, i + 60).forEach((b) => {
+    if (a.e === b.e || a.e.contains(b.e) || b.e.contains(a.e)) return
+    const x = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left), y = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top)
+    if (x > 2 && y > Math.min(a.r.height, b.r.height) * 0.35) out.add(`"${a.t}" lies over "${b.t}"`)
+  }))
+  return [...out]
+}
+
+// What the feedback board gets from its server: a post with words that don't break.
+const LONG = 'Rijksstudentenschuldverklaringsformulierenaanvraag https://www.example.org/a/very/long/address/that/never/breaks?x=1234567890'
+const SERVER = JSON.stringify({ ok: true, posts: [{ id: 'a', kind: 'idee', status: 'planned', title: LONG, body: LONG, name: 'Vrolijke Stroopwafel', at: 1.8e12, votes: 1234, comments: [{ body: LONG, name: '', at: 1.8e12 }] }] })
+
+const WIDTH = { desktop: 1280, phone: 360, iphone: 360, 'big text': 360, small: 320, tablet: 768, laptop: 1024 }
+
 async function look(browser, base, url, kind) {
   const bad = []
-  const c = await browser.newContext({ viewport: kind === 'desktop' ? { width: 1280, height: 800 } : { width: 360, height: 760 }, userAgent: kind === 'iphone' ? IPHONE : undefined, reducedMotion: kind === 'phone' ? 'no-preference' : 'reduce' })
+  const c = await browser.newContext({ viewport: { width: WIDTH[kind], height: WIDTH[kind] < 700 ? 760 : 800 }, userAgent: kind === 'iphone' ? IPHONE : undefined, reducedMotion: kind === 'phone' ? 'no-preference' : 'reduce' })
   const p = await c.newPage()
   // Another server (the feedback board, the mailing list) is not part of the build.
-  await p.route((u) => u.origin !== base, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true,"items":[]}' }))
+  await p.route((u) => u.origin !== base, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: SERVER }))
   p.on('pageerror', (e) => bad.push('script error: ' + e.message))
   p.on('response', (r) => { if (r.status() >= 400) bad.push(`${r.status()} ${r.url().replace(base, '')}`) })
   await p.goto(base + url, { waitUntil: 'load' })
+  if (kind === 'big text') await p.addStyleTag({ content: 'html { font-size: 125% !important }' })
   const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)
   if (over > 0) bad.push(`runs ${over}px off the edge`)
+  if (kind !== 'iphone') {
+    await p.evaluate(() => document.querySelectorAll('main details').forEach((d) => (d.open = true)))
+    bad.push(...await p.evaluate(texts, kind === 'big text'))
+    if (await p.evaluate(() => { const m = document.querySelector('header details'); return !!m && getComputedStyle(m).display !== 'none' && (m.open = true) })) bad.push(...(await p.evaluate(texts, kind === 'big text')).filter((t) => !/lies over/.test(t)).map((t) => t + ' (menu open)'))
+    await p.evaluate(() => document.querySelectorAll('details[open]').forEach((d) => (d.open = false)))
+  }
+  if (/big text|small|tablet|laptop/.test(kind)) { await c.close(); return bad.map((b) => `${url} (${kind}): ${b}`) }
   // The letter flies: look at every moment of its flight, on the phone where it is under the form.
   const covered = await p.evaluate(() => {
     const env = document.querySelector('.post-box .env'), out = new Set()
@@ -54,6 +110,11 @@ async function look(browser, base, url, kind) {
     return [...out]
   })
   if (covered.length) bad.push('the letter covers ' + covered.join(', '))
+  // Both store badges stand on the first screen of the landing page (the owner, 29 Dec 2026: "like before").
+  if (/^\/dutchy\/(nl\/)?$/.test(url)) {
+    const seen = await p.evaluate(() => [...document.querySelectorAll('.hero-act .stores img')].filter((e) => { const r = e.getBoundingClientRect(); return r.height >= 40 && r.top >= 0 && r.bottom <= innerHeight && r.right <= innerWidth }).length)
+    if (seen !== 2) bad.push(`${seen} of the 2 store badges on the first screen`)
+  }
   const open = () => p.evaluate(() => !!document.querySelector('#soon[open]'))
   const press = async (sel) => {
     for (let i = 0, n = await p.locator(sel).count(); i < n; i++) {
@@ -84,8 +145,8 @@ async function look(browser, base, url, kind) {
 
 server.listen(0, async () => {
   const base = `http://localhost:${server.address().port}`, browser = await chromium.launch(), found = []
-  const jobs = pages.flatMap((u) => ['desktop', 'phone', 'iphone'].map((k) => [u, k]))
-  await Promise.all([0, 1, 2, 3].map(async () => { for (let j; (j = jobs.shift());) found.push(...await look(browser, base, j[0], j[1]).catch((e) => [`${j[0]} (${j[1]}): ${e.message.split('\n')[0]}`])) }))
+  const jobs = pages.flatMap((u) => Object.keys(WIDTH).map((k) => [u, k]))
+  await Promise.all([0, 1, 2, 3, 4, 5].map(async () => { for (let j; (j = jobs.shift());) found.push(...await look(browser, base, j[0], j[1]).catch((e) => [`${j[0]} (${j[1]}): ${e.message.split('\n')[0]}`])) }))
   await browser.close()
   server.close()
   console.log(found.sort().join('\n') || `${pages.length} pages in a browser, nothing wrong`)

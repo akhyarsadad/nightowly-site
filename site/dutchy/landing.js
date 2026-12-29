@@ -66,4 +66,30 @@
       }, 1500)
     }
   }
+
+  // Owly's four characters take turns, until somebody picks one.
+  var cast = d.querySelector('.cast')
+  if (cast) {
+    var all = function (q) { return [].slice.call(cast.querySelectorAll(q)) }
+    var tints = all('.tint'), figs = all('.fig'), acts = all('.act'), picks = all('.cast-pick button'), big = cast.querySelector('.big'), who = 0, chosen = false
+    var act = function (k) {
+      if (k === who) return
+      var a = cast.getBoundingClientRect(), b = big.getBoundingClientRect()
+      cast.style.setProperty('--ox', b.left - a.left + b.width / 2 + 'px')
+      cast.style.setProperty('--oy', b.top - a.top + b.height / 2 + 'px')
+      tints.forEach(function (t, i) { t.classList.toggle('was', i === who); t.classList.toggle('on', i === k) })
+      ;[figs, acts].forEach(function (l) { l.forEach(function (e, i) { e.classList.toggle('on', i === k) }) })
+      picks.forEach(function (p, i) { p.setAttribute('aria-pressed', i === k ? 'true' : 'false') })
+      cast.setAttribute('data-k', k)
+      who = k
+    }
+    var stay = function () { chosen = true; cast.querySelector('.acts').setAttribute('aria-live', 'polite') }
+    picks.forEach(function (p, i) {
+      p.addEventListener('focus', stay)
+      p.addEventListener('click', function () { stay(); act(i) })
+    })
+    if (!calm) setInterval(function () {
+      if (!chosen && !still && !d.hidden && !cast.classList.contains('away')) act((who + 1) % 4)
+    }, 5000)
+  }
 })()

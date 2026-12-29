@@ -186,14 +186,15 @@ def soon(lang: str) -> str:
     return "" if IPHONE_LIVE else pick(SOON, lang)
 
 
-def badges(folder: str, medium: str) -> str:
-    """Both store badges, for a page of its own."""
+def badges(folder: str, medium: str, lazy: bool = True) -> str:
+    """Both store badges: the App Store, then Google Play, everywhere in that order (the owner, 29 Dec 2026: "like before")."""
     d, nl = up(folder, "dutchy"), lang_of(folder) == "nl"
-    apple = f'<img src="{d}img/badge-app-store.svg" alt="{{}}" width="120" height="40" loading="lazy">'
+    wait = ' loading="lazy"' if lazy else ""
+    apple = f'<img src="{d}img/badge-app-store.svg" alt="{{}}" width="120" height="40"{wait}>'
     ios = (f'<a href="{APP_STORE}">' + apple.format("Download in de App Store" if nl else "Download on the App Store") + "</a>" if IPHONE_LIVE else
            '<button type="button" data-soon aria-haspopup="dialog">' + apple.format("App Store: binnenkort" if nl else "App Store: coming soon") + "</button>")
-    return (f'<div class="stores"><a href="{play(medium)}"><img src="{d}img/badge-google-play.png" alt="{"Ontdek het op Google Play" if nl else "Get it on Google Play"}" '
-            f'width="161" height="48" loading="lazy"></a>{ios}</div>')
+    return (f'<div class="stores">{ios}<a href="{play(medium, "nl" if nl else "")}"><img src="{d}img/badge-google-play.png" '
+            f'alt="{"Ontdek het op Google Play" if nl else "Get it on Google Play"}" width="161" height="48"{wait}></a></div>')
 
 
 # ---------------------------------------------------------------- the landing page
@@ -240,8 +241,10 @@ def landing(lang: str, seo_tags) -> str:
     d = "" if lang == "en" else "../"
     text = switch(pick((CONTENT / "landing.html").read_text(encoding="utf-8"), lang))
     text = re.sub(r"\{\{PLAY:([\w-]+)\}\}", lambda m: play(m.group(1), "" if lang == "en" else "nl"), text)
+    text = re.sub(r"\{\{STORES:([\w-]+)\}\}", lambda m: badges(folder, m.group(1), m.group(1) != "hero_badge"), text)
     for i, (src, en, nl) in enumerate(SHOTS, 1):
         text = text.replace("{{SHOT_%d}}" % i, f'src="{d}{src.format(lang=lang)}" alt="{en if lang == "en" else nl}"')
+    text = re.sub(r"\{\{OWLY:(\w+)\}\}", lambda m: (HERE / "dutchy/img/owly" / f"{m.group(1)}.svg").read_text(encoding="utf-8").strip(), text)
     title = re.search(r"<title>(.*?)</title>", text).group(1)
     description = re.search(r'<meta name="description" content="(.*?)">', text).group(1)
     fill = {
@@ -255,6 +258,44 @@ def landing(lang: str, seo_tags) -> str:
     for k, v in fill.items():
         text = text.replace(k, v)
     return text
+
+
+# ---------------------------------------------------------------- privacy, terms, delete account
+
+# The band on top: its colour, its printed picture (tools/print/art.cjs, TOPS) and that picture's size.
+TOPS = {"privacy": ("blue", "lock", 576, 696), "terms": ("yellow", "terms", 720, 696), "delete": ("orange", "bin", 600, 720)}
+
+
+def long_text(body: str, nav: str, lang: str, d: str) -> str:
+    """A long text page: the title and its first line in a band with a picture, then the text beside a list of its parts."""
+    colour, art, w, h = TOPS[nav if nav in TOPS else "delete"]
+    title, lead, rest = re.match(r"\s*<h1[^>]*>(.*?)</h1>\s*<p>(.*?)</p>(.*)", body, re.S).groups()
+    # The longest Dutch words may break on a phone, where the picture stands beside them.
+    title = title.replace("Gebruiksvoorwaarden", "Gebruiks&shy;voorwaarden").replace("Privacyverklaring", "Privacy&shy;verklaring")
+    heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', rest, re.S)
+    parts = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in heads)
+    word = "Op deze pagina" if lang == "nl" else "On this page"
+    # On a phone the list is folded; a short page needs none.
+    fold = f'      <details class="toc-s"><summary>{word}</summary><ul>{parts}</ul></details>\n' if len(heads) > 4 else ""
+    return f"""<main id="main" class="pg">
+  <section class="top {colour}">
+    <div class="wrap">
+      <div class="top-in">
+        <h1{" class=long" if "&shy;" in title else ""}>{title}</h1>
+        <p class="lead">{re.sub(r"^<em>(.*)</em>$", r"\1", lead, flags=re.S)}</p>
+      </div>
+      <img class="top-art" src="{d}img/print/top-{art}.webp" alt="" width="{w}" height="{h}" fetchpriority="high">
+    </div>
+  </section>
+  <div class="wrap split block doc">
+    <nav class="toc{"" if fold else " toc-short"}" aria-label="{word}">
+{fold}      <div class="toc-l"><p>{word}</p><ul>{parts}</ul></div>
+    </nav>
+    <article>
+{rest.strip()}
+    </article>
+  </div>
+</main>"""
 
 
 # ---------------------------------------------------------------- the blog

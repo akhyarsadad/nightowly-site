@@ -21,6 +21,20 @@ Rules for every session in this repository.
   taken from the app's PR 446. Take them again from the released app: `AUDIT_DPR=2 npm run audit -- --state <id> --viewport
   390x844 --theme light --shots DIR` in the app's repo, seeds `a1Mid` (/leren/pad), `planPath` (/) and `exHalf` (/practice),
   with `+en` for the English page, 585 px wide.
+- Both store badges, the App Store first, stand under the Start button on the landing page's first screen, at its end and on
+  the KNM PDF page (the owner, 29 Dec 2026: "add platstore and appstore like before"): `badges()`, `{{STORES:medium}}`.
+- A picture shows what its heading says (the owner, 29 Dec 2026: "Dutch for your job but owly with character image?"): the Pro
+  part shows one thing from each of the eight trades with its word from the course (`JOBS` in `tools/print/art.cjs`), not Owly.
+- Owly's four characters have their own section right after it (the owner, 29 Dec 2026: "but i want owly with character get
+  highlight too"): `.cast`, the app's `OwlySwap` on one solid ink each. The drawings are the app's own (`dutchy/img/owly/`),
+  put in the page by `{{OWLY:name}}` so that the Pause button reaches them; the lines are from the app's `worker/src/persona.ts`.
+- Subscribing on the web and giving Volledig as a gift are two big cards under the prices (the owner, 29 Dec 2026: "make this
+  prominent"), `.ways`; never small print again. Their prices are also on `abonnement/` and `cadeau/`: change them together.
+- The other Dutchy pages wear the same look (the owner, 29 Dec 2026: "other sub pages arent designed yet"): `site/dutchy/pages.css`,
+  a band of one ink with a printed picture of what the page is about (`top-*.webp`, or Owly with the gift), what is for sale
+  under the market stall (`.stall` > `.deal`), the steps as printed tiles (`step-*.webp`), questions as `.qa`. Privacy, terms and
+  delete account stay Markdown: `long_text()` in `site/dutchy_pages.py` puts them in the band with a list of their parts. A new
+  page of Dutchy starts from these; test the gift's thank-you page with `?s=cs_test_...` and a mocked `/v1/gift/session`.
 - A blog post is one file in `site/content/dutchy/blog/`: front matter, then Markdown. Every fact about an exam, a price
   or a rule links to its source, with the day it was checked; no source, no claim. Never "real questions": practice questions.
 - The look: three inks (orange #e25c33, yellow #f8b829, Delft blue #2042a4) on cream #f8ecd4, printed with dots and grain;
@@ -32,8 +46,10 @@ Rules for every session in this repository.
 - Prices and what is free: the app's `CLAUDE.md`. Say "Start free", never "A1 is free"; no EUR 9.99 without a coupon.
 - Before pushing: `pip install markdown==3.7 && python site/build.py _site && python tools/check.py _site` (dead links,
   titles, descriptions, headings, structured data, sitemap) and `node tools/check-pages.cjs _site` (every page in a browser,
-  at 360 and 1280 px and as an iPhone: script errors, missing files, overflow, dead store badges and Start buttons, the
-  newsletter's letter over the text), then look at the page yourself.
+  from 320 to 1280 px, as an iPhone and with text at 125 %: script errors, missing files, text that is cut, spills out or lies
+  over other text, dead store badges and Start buttons, the newsletter's letter over the text), then look at the page yourself.
+- The build puts `?v=<hash>` behind every style sheet and script (`fresh()` in `site/build.py`), so a visitor never gets a new
+  page with the old styles.
 
 ## Headers and themes
 
