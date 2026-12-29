@@ -16,7 +16,7 @@ Dutchy is a Dutch course that runs on your own device. These terms are between y
 
 Dutchy is for adults (18 and over).
 
-You do not need an account: the whole app works without one. If you want us to keep a backup of your progress, you can sign in with Google (or, on an iPhone, with Apple); that is optional. We keep no name or email address of yours, except when you buy a gift code on our website (see Gift codes). You delete your account and its backups yourself in the app: Settings → Account → Account verwijderen (Delete account). What we keep is in the Privacy Statement.
+You do not need an account: the whole app works without one. If you want us to keep a backup of your progress, you can sign in with Google (or, on an iPhone, with Apple); that is optional. We keep no name or email address of yours, except when you buy a gift code on our website (see Gift codes) or join our mailing list yourself. You delete your account and its backups yourself in the app: Settings → Account → Account verwijderen (Delete account). What we keep is in the Privacy Statement.
 
 ## What is free
 
@@ -32,7 +32,7 @@ Dutchy Volledig costs €14.99 per three months and unlocks every lesson from A1
 
 Dutchy Pro costs €24.99 per three months, where it is on sale. You get everything in Dutchy Volledig plus Dutchy Zakelijk: Dutch for your work. If you already have Dutchy Volledig, you move over: Pro replaces Volledig and the part of Volledig you have not used yet is credited. You never pay for both. The discount on your first three months applies to Dutchy Volledig only.
 
-If you have a valid code from a creator and subscribe for the first time, your first three months cost €9.99. This applies once per App Store or Google Play account, while the code is valid. After that you pay €14.99 every three months. Without a code you pay €14.99 from the start. You always see what you pay before you confirm. You pay the first time right when you subscribe. There is no free trial. A promotional code can give you a free period; the store shows what a code gives before you redeem it.
+If you have a valid coupon, from a creator or from an email of ours, and subscribe for the first time, your first three months cost €9.99. This applies once per App Store or Google Play account, while the coupon is valid. After that you pay €14.99 every three months. Without a coupon you pay €14.99 from the start. You always see what you pay before you confirm. You pay the first time right when you subscribe. There is no free trial. A promotional code can give you a free period; the store shows what a code gives before you redeem it.
 
 The subscription renews automatically for another three months unless you cancel at least 24 hours before the current period ends. Payment is taken from your account within 24 hours before renewal.
 

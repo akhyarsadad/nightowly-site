@@ -23,7 +23,7 @@ Build before pushing: `pip install markdown==3.7 && python site/build.py _site`.
 
 Dutchy is the owner's Dutch course app (A1 to C2, built on the inburgering A2/B1 and Staatsexamen NT2 I/II exams),
 with Owly the owl as mascot. The first unit is free ("Start free", never "A1 is free"; 29 Dec 2026); Dutchy Volledig EUR 14.99 per 3 months
-(EUR 9.99 for the first 3 months only for a new subscriber with a creator's code). The app lives in `akhyarsadad/dutchy` (develop on a `claude/...` branch, merge to `main` by PR), whose `CLAUDE.md` holds the full
+(EUR 9.99 for the first 3 months only for a new subscriber with a coupon; the pages name no amount for it). The app lives in `akhyarsadad/dutchy` (develop on a `claude/...` branch, merge to `main` by PR), whose `CLAUDE.md` holds the full
 product context. This site's Dutchy pages copy the app's `src/content/legal.ts`: change both together.
 
 ## The owner's address (standing rule, 28 Nov 2026)

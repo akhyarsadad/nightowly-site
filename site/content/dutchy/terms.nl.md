@@ -16,7 +16,7 @@ Dutchy is een cursus Nederlands die op je eigen apparaat draait. Deze voorwaarde
 
 Dutchy is voor volwassenen (18 jaar en ouder).
 
-Een account is niet nodig: de hele app werkt zonder. Wil je dat wij een back-up van je voortgang bewaren, dan kun je inloggen met Google (of, op een iPhone, met Apple); dat is vrijwillig. Wij bewaren daarbij geen naam of e-mailadres van je, behalve als je op onze website een cadeaucode koopt (zie Cadeaucodes). Je account en de back-ups erbij verwijder je zelf in de app: Instellingen → Account → Account verwijderen. Wat we bewaren, staat in de privacyverklaring.
+Een account is niet nodig: de hele app werkt zonder. Wil je dat wij een back-up van je voortgang bewaren, dan kun je inloggen met Google (of, op een iPhone, met Apple); dat is vrijwillig. Wij bewaren daarbij geen naam of e-mailadres van je, behalve als je op onze website een cadeaucode koopt (zie Cadeaucodes) of je zelf aanmeldt voor onze mailinglijst. Je account en de back-ups erbij verwijder je zelf in de app: Instellingen → Account → Account verwijderen. Wat we bewaren, staat in de privacyverklaring.
 
 ## Wat gratis is
 
@@ -32,7 +32,7 @@ Dutchy Volledig kost € 14,99 per drie maanden en geeft toegang tot alle lessen
 
 Dutchy Pro kost € 24,99 per drie maanden, waar het te koop is. Je krijgt alles van Dutchy Volledig en daarbij Dutchy Zakelijk: Nederlands voor je werk. Heb je al Dutchy Volledig, dan stap je over: Pro vervangt Volledig en het deel van Volledig dat je nog niet gebruikt hebt, wordt verrekend. Je betaalt nooit voor allebei. De korting voor je eerste drie maanden geldt alleen voor Dutchy Volledig.
 
-Heb je een geldige code van een creator en neem je voor het eerst een abonnement, dan betaal je voor je eerste drie maanden € 9,99. Dat kan één keer per App Store- of Google Play-account, zolang de code geldig is. Daarna betaal je € 14,99 per drie maanden. Zonder code betaal je vanaf het begin € 14,99. Wat je betaalt, zie je altijd voordat je bevestigt. Je betaalt de eerste keer meteen bij het afsluiten. Er is geen gratis proefperiode. Een promotiecode kan wel een gratis periode geven; wat een code geeft, zie je in de store voordat je hem inwisselt.
+Heb je een geldige coupon, van een creator of uit een e-mail van ons, en neem je voor het eerst een abonnement, dan betaal je voor je eerste drie maanden € 9,99. Dat kan één keer per App Store- of Google Play-account, zolang de coupon geldig is. Daarna betaal je € 14,99 per drie maanden. Zonder coupon betaal je vanaf het begin € 14,99. Wat je betaalt, zie je altijd voordat je bevestigt. Je betaalt de eerste keer meteen bij het afsluiten. Er is geen gratis proefperiode. Een promotiecode kan wel een gratis periode geven; wat een code geeft, zie je in de store voordat je hem inwisselt.
 
 Het abonnement verlengt automatisch met drie maanden, tenzij je minstens 24 uur voor het einde van de lopende periode opzegt. De betaling wordt binnen 24 uur voor de verlenging van je account afgeschreven.
 
