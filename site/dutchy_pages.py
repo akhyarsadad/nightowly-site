@@ -260,6 +260,44 @@ def landing(lang: str, seo_tags) -> str:
     return text
 
 
+# ---------------------------------------------------------------- privacy, terms, delete account
+
+# The band on top: its colour, its printed picture (tools/print/art.cjs, TOPS) and that picture's size.
+TOPS = {"privacy": ("blue", "lock", 576, 696), "terms": ("yellow", "terms", 720, 696), "delete": ("orange", "bin", 600, 720)}
+
+
+def long_text(body: str, nav: str, lang: str, d: str) -> str:
+    """A long text page: the title and its first line in a band with a picture, then the text beside a list of its parts."""
+    colour, art, w, h = TOPS[nav if nav in TOPS else "delete"]
+    title, lead, rest = re.match(r"\s*<h1[^>]*>(.*?)</h1>\s*<p>(.*?)</p>(.*)", body, re.S).groups()
+    # The longest Dutch words may break on a phone, where the picture stands beside them.
+    title = title.replace("Gebruiksvoorwaarden", "Gebruiks&shy;voorwaarden").replace("Privacyverklaring", "Privacy&shy;verklaring")
+    heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', rest, re.S)
+    parts = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in heads)
+    word = "Op deze pagina" if lang == "nl" else "On this page"
+    # On a phone the list is folded; a short page needs none.
+    fold = f'      <details class="toc-s"><summary>{word}</summary><ul>{parts}</ul></details>\n' if len(heads) > 4 else ""
+    return f"""<main id="main" class="pg">
+  <section class="top {colour}">
+    <div class="wrap">
+      <div class="top-in">
+        <h1{" class=long" if "&shy;" in title else ""}>{title}</h1>
+        <p class="lead">{re.sub(r"^<em>(.*)</em>$", r"\1", lead, flags=re.S)}</p>
+      </div>
+      <img class="top-art" src="{d}img/print/top-{art}.webp" alt="" width="{w}" height="{h}" fetchpriority="high">
+    </div>
+  </section>
+  <div class="wrap split block doc">
+    <nav class="toc{"" if fold else " toc-short"}" aria-label="{word}">
+{fold}      <div class="toc-l"><p>{word}</p><ul>{parts}</ul></div>
+    </nav>
+    <article>
+{rest.strip()}
+    </article>
+  </div>
+</main>"""
+
+
 # ---------------------------------------------------------------- the blog
 
 def posts() -> list[dict]:

@@ -14,7 +14,8 @@
 <link rel="apple-touch-icon" href="../../img/icon-180.png">
 <link rel="stylesheet" href="../../../assets/site.css">
 <link rel="stylesheet" href="../../dutchy.css">
-<link rel="stylesheet" href="../cadeau.css?v=20261213">
+<link rel="stylesheet" href="../../pages.css">
+<link rel="stylesheet" href="../cadeau.css">
 </head>
 <body class="gift-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -22,11 +23,16 @@
 {{HEADER}}
 <script src="../../../assets/site.js"></script>
 
-<main id="main" class="doc gift gift-klaar">
-  <div class="wrap">
-    <article id="gift-done">
-      <h1 class="no-print">Your gift code</h1>
-
+<main id="main" class="pg gift gift-klaar">
+  <section class="top yellow no-print">
+    <div class="wrap">
+      <div class="top-in">
+        <h1>Your gift code</h1>
+      </div>
+      <img class="top-art owl" src="../../img/owly-gift.webp" alt="" width="744" height="678" fetchpriority="high">
+    </div>
+  </section>
+  <div class="wrap block" id="gift-done">
       <div id="gift-loading" class="gift-state gift-section" role="status">
         <p>Checking your payment…</p>
         <p class="gift-muted">This takes a few seconds. Please keep this page open.</p>
@@ -36,7 +42,7 @@
         <div class="gift-codebox no-print">
           <h2 id="gift-paid-h">Thank you! Here is your gift code</h2>
           <p id="gift-code" class="gift-code gift-fill-code"></p>
-          <button id="gift-copy" class="button primary" type="button">Copy code</button>
+          <button id="gift-copy" class="go" type="button">Copy code</button>
           <p id="gift-copied" class="gift-copied" role="status"></p>
           <dl class="gift-facts">
             <dt>Gift</dt><dd>Dutchy Volledig, <span class="gift-fill-months"></span></dd>
@@ -44,13 +50,16 @@
           </dl>
         </div>
 
+        <div class="two">
+          <div class="no-print">
         <h2 class="no-print">How to give it</h2>
-        <ol class="gift-steps no-print">
-          <li><span><strong>Give the code</strong>Send it in a message, or print the card below and hand it over.</span></li>
-          <li><span><strong>They enter it in the app</strong>In Dutchy: <em>Instellingen</em> → <em>Cadeaucode</em> (Settings → Gift code). Volledig starts at once.</span></li>
-        </ol>
+      <ol class="tiles two-up no-print">
+        <li><img src="../../img/print/step-give.webp" alt="" width="468" height="312" loading="lazy"><h3>Give the code</h3><p>Send it in a message, or print the card below and hand it over.</p></li>
+        <li><img src="../../img/print/step-enter.webp" alt="" width="468" height="312" loading="lazy"><h3>They enter it in the app</h3><p>In Dutchy: <em>Instellingen</em> → <em>Cadeaucode</em> (Settings → Gift code). Volledig starts at once.</p></li>
+      </ol>
         <p class="gift-muted no-print">Keep the code safe: whoever enters it first gets the months. If they already have Volledig, the gift months start when it ends.</p>
-
+          </div>
+          <div>
         <h2 class="no-print">Gift card</h2>
         <div class="gift-card">
           <img class="gift-card-owly" src="../../img/mail/owly-gift.png" alt="Owly with a gift" width="150" height="226">
@@ -61,39 +70,40 @@
           <p class="gift-card-until">Valid until <span class="gift-fill-until"></span></p>
           <p class="gift-card-how">nightowly.dev/dutchy</p>
         </div>
-        <p class="actions no-print"><button id="gift-print" class="button secondary" type="button">Print the card</button></p>
+        <p class="actions no-print"><button id="gift-print" class="go quiet" type="button">Print the card</button></p>
+          </div>
+        </div>
       </section>
 
       <section id="gift-pending" class="gift-state gift-section" hidden aria-labelledby="gift-pending-h">
         <h2 id="gift-pending-h">Your payment is not confirmed yet</h2>
         <p>That can take a minute. Check again in a moment.</p>
-        <p class="actions"><button class="button primary gift-retry" type="button">Check again</button></p>
+        <p class="actions"><button class="go gift-retry" type="button">Check again</button></p>
         <p class="gift-muted">Paid, and still nothing after a few minutes? E-mail <a href="mailto:hallo@nightowly.dev">hallo@nightowly.dev</a> with the e-mail address you used and we will sort it out.</p>
       </section>
 
       <section id="gift-offline" class="gift-state gift-section" hidden aria-labelledby="gift-offline-h">
         <h2 id="gift-offline-h">We could not reach the server</h2>
         <p>Your payment is safe. Check your connection and try again.</p>
-        <p class="actions"><button class="button primary gift-retry" type="button">Try again</button></p>
+        <p class="actions"><button class="go gift-retry" type="button">Try again</button></p>
       </section>
 
       <section id="gift-missing" class="gift-state gift-section" hidden aria-labelledby="gift-missing-h">
         <h2 id="gift-missing-h">This link is not complete</h2>
         <p>Open the link exactly as you got it after paying. Want to buy a gift?</p>
-        <p class="actions"><a class="button primary" href="../">Give Dutchy as a gift</a></p>
+        <p class="actions"><a class="go" href="../">Give Dutchy as a gift</a></p>
         <p class="gift-muted">Paid, and lost the link? E-mail <a href="mailto:hallo@nightowly.dev">hallo@nightowly.dev</a> with the e-mail address you used.</p>
       </section>
 
       <section id="gift-unknown" class="gift-state gift-section" hidden aria-labelledby="gift-unknown-h">
         <h2 id="gift-unknown-h">We can't find this payment</h2>
         <p>The link may be wrong or the payment did not go through. Nothing was charged if you did not finish paying.</p>
-        <p class="actions"><a class="button primary" href="../">Give Dutchy as a gift</a></p>
+        <p class="actions"><a class="go" href="../">Give Dutchy as a gift</a></p>
         <p class="gift-muted">Questions? <a href="mailto:hallo@nightowly.dev">hallo@nightowly.dev</a></p>
       </section>
 
       <script type="application/json" id="gift-text">{"locale": "en-GB", "monthOne": "month", "monthMany": "months", "copied": "Copied", "copyFailed": "Could not copy. Select the code and copy it by hand."}</script>
       <script src="../cadeau.js" defer></script>
-    </article>
   </div>
 </main>
 

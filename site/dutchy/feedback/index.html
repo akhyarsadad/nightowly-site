@@ -12,6 +12,7 @@
 <link rel="apple-touch-icon" href="../img/icon-180.png">
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="stylesheet" href="../dutchy.css">
+<link rel="stylesheet" href="../pages.css">
 <link rel="stylesheet" href="board.css">
 <link rel="canonical" href="{{SITE_URL}}/dutchy/feedback/">
 <link rel="alternate" hreflang="en" href="{{SITE_URL}}/dutchy/feedback/">
@@ -39,26 +40,33 @@
 {{HEADER}}
 <script src="../../assets/site.js"></script>
 
-<main id="main" class="doc">
-  <div class="wrap">
-    <article>
-      <h1>Feedback</h1>
-      <p>What learners want from Dutchy, and what they found wrong. Vote for the ideas you want most. I read everything, and I post it here once I have.</p>
+<main id="main" class="pg">
+  <section class="top blue">
+    <div class="wrap">
+      <div class="top-in">
+        <h1>Feedback</h1>
+        <p class="lead">What learners want from Dutchy, and what they found wrong. Vote for the ideas you want most. I read everything, and I post it here once I have.</p>
+      </div>
+      <img class="top-art" src="../img/print/top-board.webp" alt="" width="816" height="648" fetchpriority="high">
+    </div>
+  </section>
+  <div class="wrap block">
       <section id="board" class="board" aria-labelledby="board-h">
-        <h2 id="board-h" class="sr-only">Ideas, mistakes and questions</h2>
-        <div class="board-head">
-          <p class="board-app">To post an idea, a mistake or a question, use the app: <em>Instellingen</em> → <em>Feedback geven</em> → <em>Deel een idee</em>. Here you vote and comment.</p>
+        <div class="board-side">
+          <h2 id="board-h">Have an idea?</h2>
+          <p>To post an idea, a mistake or a question, use the app: <em>Instellingen</em> → <em>Feedback geven</em> → <em>Deel een idee</em>. Here you vote and comment.</p>
+          <div class="board-sort" role="group" aria-label="Most votes / Newest">
+            <button type="button" data-sort="top" aria-pressed="true">Most votes</button>
+            <button type="button" data-sort="new" aria-pressed="false">Newest</button>
+          </div>
         </div>
-        <div class="board-sort" role="group" aria-label="Most votes / Newest">
-          <button type="button" data-sort="top" aria-pressed="true">Most votes</button>
-          <button type="button" data-sort="new" aria-pressed="false">Newest</button>
+        <div>
+          <p class="board-status" role="status"></p>
+          <ul class="board-list"></ul>
         </div>
-        <p class="board-status" role="status"></p>
-        <ul class="board-list"></ul>
       </section>
       <script type="application/json" id="board-text">{"locale": "en-GB", "loading": "Loading…", "empty": "Nothing here yet. Be the first.", "vote": "Vote", "voteOne": "vote", "voteMany": "votes", "reply": "Reply", "commentOne": "comment", "commentMany": "comments", "commentLabel": "Your reply", "sendComment": "Reply", "anonymous": "Anonymous Owl", "thanksPost": "Thank you! It appears here once I have read it.", "thanksComment": "Thank you! Your reply appears once I have read it.", "kinds": {"idee": "Idea", "fout": "Mistake", "vraag": "Question"}, "statuses": {"open": "Open", "planned": "Planned", "done": "Done"}, "errors": {"offline": "The board could not be reached. Check your connection and try again.", "daily_limit": "That is enough for today from this connection. Try again tomorrow.", "too_short": "Write a little more, please.", "not_found": "This post is no longer here.", "failed": "Something went wrong. Try again."}, "meLabel": "You post as"}</script>
       <script src="board.js" defer></script>
-    </article>
   </div>
 </main>
 
