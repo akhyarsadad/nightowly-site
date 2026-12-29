@@ -1,6 +1,6 @@
 # Gebruiksvoorwaarden
 
-*Laatst bijgewerkt: 19 december 2026*
+*Laatst bijgewerkt: 29 december 2026*
 
 ## Wie Dutchy aanbiedt
 
@@ -20,17 +20,19 @@ Een account is niet nodig: de hele app werkt zonder. Wil je dat wij een back-up 
 
 ## Wat gratis is
 
-Alle lessen en gesprekken van A1 zijn gratis, en het eerste hoofdstuk van het verhaal, samen met het woordenboek, de zinnengids, de grammaticanaslag, de uitspraakgids, de schrijfhulp en de niveautest. Die blijven gratis.
+De eerste unit van A1 is gratis, met alle lessen erin. Ook gratis zijn het eerste hoofdstuk van het verhaal, het woordenboek, de zinnengids, de grammaticanaslag, de uitspraakgids, de schrijfhulp en de niveautest. Die blijven gratis.
+
+Ben je met Dutchy begonnen toen heel A1 nog gratis was? Dan blijven alle lessen en gesprekken van A1 voor jou gratis. De app herkent dat aan je voortgang, ook als je die op een nieuwe telefoon terugzet uit een back-up.
 
 Er zitten geen advertenties in de app en er is geen versie met advertenties.
 
 ## Het abonnement
 
-Dutchy Volledig kost € 14,99 per drie maanden en geeft toegang tot A2 tot en met C2, de gespreksoefeningen boven A1, alle Spreken-onderwerpen met Owly (één per niveau is gratis), de oefenexamens en het hele verhaal. In andere landen geldt de prijs die de store daar toont.
+Dutchy Volledig kost € 14,99 per drie maanden en geeft toegang tot alle lessen van A1 tot en met C2, alle gespreksoefeningen, alle Spreken-onderwerpen met Owly (één per niveau is gratis), de oefenexamens en het hele verhaal. In andere landen geldt de prijs die de store daar toont.
 
 Dutchy Pro kost € 24,99 per drie maanden, waar het te koop is. Je krijgt alles van Dutchy Volledig en daarbij Dutchy Zakelijk: Nederlands voor je werk. Heb je al Dutchy Volledig, dan stap je over: Pro vervangt Volledig en het deel van Volledig dat je nog niet gebruikt hebt, wordt verrekend. Je betaalt nooit voor allebei. De korting voor je eerste drie maanden geldt alleen voor Dutchy Volledig.
 
-Neem je voor het eerst een abonnement, dan betaal je voor je eerste drie maanden € 9,99. Dat kan één keer per App Store- of Google Play-account. Daarna betaal je € 14,99 per drie maanden. Je betaalt de eerste keer meteen bij het afsluiten. Er is geen gratis proefperiode. Een promotiecode kan wel een gratis periode geven; wat een code geeft, zie je in de store voordat je hem inwisselt.
+Heb je een geldige code van een creator en neem je voor het eerst een abonnement, dan betaal je voor je eerste drie maanden € 9,99. Dat kan één keer per App Store- of Google Play-account, zolang de code geldig is. Daarna betaal je € 14,99 per drie maanden. Zonder code betaal je vanaf het begin € 14,99. Wat je betaalt, zie je altijd voordat je bevestigt. Je betaalt de eerste keer meteen bij het afsluiten. Er is geen gratis proefperiode. Een promotiecode kan wel een gratis periode geven; wat een code geeft, zie je in de store voordat je hem inwisselt.
 
 Het abonnement verlengt automatisch met drie maanden, tenzij je minstens 24 uur voor het einde van de lopende periode opzegt. De betaling wordt binnen 24 uur voor de verlenging van je account afgeschreven.
 
@@ -68,7 +70,7 @@ Om de AI voor iedereen werkend en betaalbaar te houden, heeft onze server ook ee
 
 Je kunt Dutchy Volledig ook afsluiten op nightowly.dev/dutchy/nl/abonnement/. Dit deel geldt voor dat abonnement; de rest van deze voorwaarden geldt ook.
 
-- **Wat je koopt.** Dutchy Volledig, hetzelfde als in de app, als abonnement: € 14,99 per drie maanden, inclusief btw. Ben je een nieuwe abonnee, dan kosten je eerste drie maanden € 9,99. De betaalpagina toont de prijs die je betaalt voordat je betaalt.
+- **Wat je koopt.** Dutchy Volledig, hetzelfde als in de app, als abonnement: € 14,99 per drie maanden, inclusief btw. De betaalpagina toont de prijs die je betaalt voordat je betaalt.
 - **Betaling.** Je betaalt op een beveiligde betaalpagina van RevenueCat, via Stripe. Je hebt een e-mailadres nodig, geen account.
 - **Verlengen.** Het abonnement verlengt automatisch met drie maanden, voor € 14,99, tot je opzegt. Verandert de prijs, dan hoor je dat voordat die ingaat en kun je daarvoor opzeggen.
 - **Aanzetten in de app.** Na je betaling krijg je een e-mail met een link. Geopend op een telefoon met de Dutchy-app zet de link Volledig aan. Houd de link voor jezelf: hij zet Volledig aan op de telefoon die hem als eerste opent. Is de link verlopen, dan zegt de app dat en wordt er een nieuwe link naar hetzelfde e-mailadres gestuurd.

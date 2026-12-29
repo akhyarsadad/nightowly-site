@@ -1,6 +1,6 @@
 # Terms of Use
 
-*Last updated: 19 December 2026*
+*Last updated: 29 December 2026*
 
 ## Who provides Dutchy
 
@@ -20,17 +20,19 @@ You do not need an account: the whole app works without one. If you want us to k
 
 ## What is free
 
-All A1 lessons and conversations are free, as are the first chapter of the story, the dictionary, the phrasebook, the grammar reference, the pronunciation guide, the writing help and the level test. Those stay free.
+The first unit of A1 is free, with every lesson in it. Also free are the first chapter of the story, the dictionary, the phrasebook, the grammar reference, the pronunciation guide, the writing help and the level test. Those stay free.
+
+Did you start with Dutchy when all of A1 was still free? Then every A1 lesson and conversation stays free for you. The app knows this from your progress, also when you restore it from a backup on a new phone.
 
 There are no adverts in the app and there is no advert-supported version.
 
 ## The subscription
 
-Dutchy Volledig costs €14.99 per three months and unlocks A2 through C2, the conversation practice above A1, every Spreken topic with Owly (one per level is free), the practice exams and the rest of the story. In other countries the price is whatever the store shows there.
+Dutchy Volledig costs €14.99 per three months and unlocks every lesson from A1 through C2, all conversation practice, every Spreken topic with Owly (one per level is free), the practice exams and the rest of the story. In other countries the price is whatever the store shows there.
 
 Dutchy Pro costs €24.99 per three months, where it is on sale. You get everything in Dutchy Volledig plus Dutchy Zakelijk: Dutch for your work. If you already have Dutchy Volledig, you move over: Pro replaces Volledig and the part of Volledig you have not used yet is credited. You never pay for both. The discount on your first three months applies to Dutchy Volledig only.
 
-If you subscribe for the first time, your first three months cost €9.99. This applies once per App Store or Google Play account. After that you pay €14.99 every three months. You pay the first time right when you subscribe. There is no free trial. A promotional code can give you a free period; the store shows what a code gives before you redeem it.
+If you have a valid code from a creator and subscribe for the first time, your first three months cost €9.99. This applies once per App Store or Google Play account, while the code is valid. After that you pay €14.99 every three months. Without a code you pay €14.99 from the start. You always see what you pay before you confirm. You pay the first time right when you subscribe. There is no free trial. A promotional code can give you a free period; the store shows what a code gives before you redeem it.
 
 The subscription renews automatically for another three months unless you cancel at least 24 hours before the current period ends. Payment is taken from your account within 24 hours before renewal.
 
@@ -68,7 +70,7 @@ To keep the AI working and affordable for everyone, our server also has a daily 
 
 You can also subscribe to Dutchy Volledig on nightowly.dev/dutchy/abonnement/. This part applies to that subscription; the rest of these terms applies too.
 
-- **What you buy.** Dutchy Volledig, the same as in the app, as a subscription: €14.99 per three months, including VAT. If you are a new subscriber, your first three months cost €9.99. The payment page shows the price you pay before you pay.
+- **What you buy.** Dutchy Volledig, the same as in the app, as a subscription: €14.99 per three months, including VAT. The payment page shows the price you pay before you pay.
 - **Payment.** You pay on a secure payment page of RevenueCat, through Stripe. You need an email address, not an account.
 - **Renewal.** The subscription renews automatically for another three months, at €14.99, until you cancel. If the price changes, you are told before it applies and you can cancel before then.
 - **Unlocking in the app.** After you pay you get an email with a link. Opened on a phone with the Dutchy app, the link turns Volledig on. Keep the link to yourself: it unlocks Volledig on the phone that opens it first. If the link has expired, the app says so and a new link is sent to the same email address.
