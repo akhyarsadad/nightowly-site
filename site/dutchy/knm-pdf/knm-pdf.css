@@ -1,20 +1,23 @@
-/* The free KNM PDF (dutchy/knm-pdf/). Loaded after dutchy-green.css. */
-.kp h1 { font-size: 35px; text-wrap: wrap; }
-.kp .btn { width: 100%; }
-.kp-app { margin-top: 14px !important; padding: 12px 16px; border-radius: 12px; background: var(--gz-soft); font-size: 15px; }
-.kp-cover { position: relative; display: block; width: 78%; max-width: 300px; margin: 6px auto 10px; }
-.kp-cover img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 18px 40px rgba(10, 20, 15, .25); }
+/* The free KNM PDF (dutchy/knm-pdf/). */
+.kp h1 { max-width: 12em; font-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem); line-height: .98; letter-spacing: -0.03em; }
+.kp h2 { font-size: clamp(1.9rem, 1.5rem + 1.8vw, 2.75rem); line-height: 1.05; letter-spacing: -0.02em; }
+.kp .lead { max-width: 40ch; margin: 18px 0 26px; font-size: clamp(1.1875rem, 1.1rem + .4vw, 1.375rem); line-height: 1.45; }
+.kp .say { max-width: 52ch; margin-top: 12px; font-size: 1.125rem; }
+.kp-small { margin-top: 14px; font-size: 1rem; }
+.kp-top { padding-block: clamp(24px, 4vw, 56px) clamp(48px, 7vw, 88px); background: var(--sky); color: var(--on-sky); }
+.kp-top .wrap { display: grid; gap: 40px; }
+.kp-app { margin-top: 14px; padding: 12px 16px; border: 2px solid var(--on-sky); border-radius: 12px; }
+.kp-cover { position: relative; display: block; width: 74%; max-width: 340px; margin: 6px auto 10px; }
+.kp-cover img { display: block; width: 100%; height: auto; border: 3px solid var(--print-ink); border-radius: 8px; }
 .kp-cover img:first-child { position: absolute; inset: 0; transform: rotate(6deg) translateX(6%); }
 .kp-cover img:last-child { position: relative; transform: rotate(-2deg); }
-.kp-pages { display: grid; gap: 22px; margin-top: 22px; }
+.kp-in { padding-block: clamp(56px, 8vw, 104px); }
+.kp-pages { display: grid; gap: 26px; margin: 34px 0 0; }
 .kp-pages figure { margin: 0; }
-.kp-pages img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--gz-line); }
-.kp-pages figcaption { margin-top: 10px; font-weight: 700; text-align: center; }
-.kp-end { text-align: center; }
-.kp-end .gz-stores { justify-content: center; margin-top: 22px; }
-@media (min-width: 720px) {
-  .kp h1 { font-size: 54px; }
-  .kp .btn { width: auto; }
-  .kp-cover { max-width: 340px; }
-  .kp-pages { grid-template-columns: repeat(3, 1fr); }
-}
+.kp-pages img { display: block; width: 100%; height: auto; border: 2px solid var(--line); border-radius: 8px; }
+.kp-pages figcaption { margin-top: 12px; font: 700 1.25rem/1.2 var(--font-display); }
+.kp-end { padding-block: clamp(48px, 7vw, 88px); background: var(--sky); color: var(--on-sky); }
+.kp-end h2 { margin: 0; }
+@media (max-width: 519px) { .kp-top .go { width: 100%; padding-inline: 12px; } }
+@media (min-width: 720px) { .kp-pages { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 900px) { .kp-top .wrap { grid-template-columns: 1.4fr 1fr; align-items: center; gap: 64px; } }

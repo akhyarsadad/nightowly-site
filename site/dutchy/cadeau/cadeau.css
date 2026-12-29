@@ -65,12 +65,8 @@
 /* Off-screen, not display:none: a bot that skips hidden fields would skip this one too. */
 .gift-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
-.gift-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; counter-reset: step; }
-.doc.gift .gift-steps li { margin: 0; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; align-items: start; counter-increment: step; }
-.gift-steps li::before {
-  content: counter(step); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
-  background: var(--violet-soft); color: var(--violet); font-weight: 700;
-}
+.gift-steps { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--line); }
+.doc.gift .gift-steps li { margin: 0; padding-block: 12px; border-bottom: 2px solid var(--line); }
 .gift-steps strong { display: block; }
 .gift-good { margin: 0; }
 .doc.gift ul.gift-good { padding-left: 1.2em; }
