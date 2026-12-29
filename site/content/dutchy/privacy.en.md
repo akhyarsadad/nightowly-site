@@ -84,7 +84,7 @@ For those figures, RevenueCat’s server also passes each purchase, renewal, can
 
 After a purchase, a restore or a change to your subscription, the app also sends your user code (see AI check and Owly) to our own server, which then asks RevenueCat whether you have Dutchy Volledig or Dutchy Pro, so that the AI limits are right.
 
-If you buy with a creator’s code, we keep on our server at Cloudflare which payments, renewals and refunds belong to that code: the order number, the product, the date, the amount and a scrambled mark of your install. We pay the creator a share of the proceeds and must be able to show how much (legitimate interest and our legal duty to keep accounts). We keep this for seven years. The creator only gets numbers and amounts, never anything about you.
+If you buy with a creator’s code or link, we keep on our server at Cloudflare which payments, renewals and refunds belong to that creator: the order number, the product, the date, the amount and a scrambled mark of your install. We pay the creator a share of the proceeds and must be able to show how much (legitimate interest and our legal duty to keep accounts). We keep this for seven years. The creator only gets numbers and amounts, never anything about you.
 
 Legal basis (GDPR): performing the agreement with you, which is the subscription you take out, and our legitimate interest in catching fake receipts and keeping purchase figures.
 

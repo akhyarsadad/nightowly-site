@@ -84,7 +84,7 @@ Voor die cijfers stuurt de server van RevenueCat elke aankoop, verlenging, opzeg
 
 Na een aankoop, een herstel of een wijziging van je abonnement stuurt de app je gebruikerscode (zie AI-beoordeling en Owly) ook naar onze eigen server, die RevenueCat dan vraagt of je Dutchy Volledig of Dutchy Pro hebt, zodat de AI-limieten kloppen.
 
-Koop je met de code van een creator, dan bewaren wij op onze server bij Cloudflare welke betalingen, verlengingen en terugbetalingen bij die code horen: het ordernummer, het product, de datum, het bedrag en een versleuteld kenmerk van je installatie. Wij betalen de creator een deel van de opbrengst en moeten dat kunnen aantonen (gerechtvaardigd belang en onze wettelijke administratieplicht). We bewaren dit zeven jaar. De creator krijgt alleen aantallen en bedragen, nooit gegevens over jou.
+Koop je met de code of de link van een creator, dan bewaren wij op onze server bij Cloudflare welke betalingen, verlengingen en terugbetalingen bij die creator horen: het ordernummer, het product, de datum, het bedrag en een versleuteld kenmerk van je installatie. Wij betalen de creator een deel van de opbrengst en moeten dat kunnen aantonen (gerechtvaardigd belang en onze wettelijke administratieplicht). We bewaren dit zeven jaar. De creator krijgt alleen aantallen en bedragen, nooit gegevens over jou.
 
 Grondslag (AVG): het uitvoeren van de overeenkomst met jou, namelijk het abonnement dat je neemt, en ons gerechtvaardigd belang om valse aankoopbewijzen op te sporen en aankoopcijfers bij te houden.
 
