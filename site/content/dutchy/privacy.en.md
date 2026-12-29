@@ -6,7 +6,7 @@
 
 Dutchy has no adverts, needs no account (you can sign in with Google or Apple, for a backup), and does not track you across other apps or websites. Your progress, notes and word lists live on your own device. What the app sends: usage statistics including screen recordings with all text hidden, without your name, but only if you say yes (below; you can turn them off again in Settings at any time), the purchase check under Payments, a bare tally of the introduction screens (see Usage statistics), your user code to our server when you buy and on screens with AI, what you post on the feedback board and your answer to the thumbs question after a lesson (see Sending feedback), your phone’s speech recognition when that works online, your backup to our server if you sign in, and, only when you use AI and agreed to it, your answers to the AI service (see AI check and Owly).
 
-Buying a gift code on our website is separate from the app: see Gift codes (website).
+Buying a gift code and asking for our newsletter on our website are separate from the app: see Gift codes (website) and Newsletter (website).
 
 Two things deserve an honest explanation, and they are below: speech recognition does not always happen on your device, and the app sends usage statistics to PostHog.
 
@@ -154,6 +154,22 @@ The payment page belongs to RevenueCat and Stripe, and they may use the cookies 
 Why, and on what basis (GDPR): to carry out the subscription you take out (performing the agreement), to meet tax and bookkeeping duties (legal obligation), and to stop fraud and fake links (legitimate interest).
 
 How long: while your subscription runs, and after that as long as the law requires us to keep payment records. Stripe keeps payment records as long as the law requires, under its own terms. Ask us by email and we have the other records about you deleted, as far as the law allows.
+
+## Newsletter (website)
+
+This is about Owly’s post, the free newsletter you can ask for on nightowly.dev/dutchy. It is separate from the app: the app does not know whether you read it.
+
+What we keep: your email address, the language of the page, which page you signed up on, when you asked, and when you pressed the button in our email. That last one is the proof that you asked for it. Without that button you are not on the list and get no newsletter.
+
+Who handles it:
+- **Resend** (Resend, Inc., sending from its EU region in Ireland) sends the email. It sees your address and the message.
+- **Cloudflare**, which runs our server, as under AI check and Owly. For at most two days our server keeps a scrambled form of your network address, to stop abuse of the form.
+
+We use your address only to send you this newsletter: at most twice a month, with one thing about Dutch and now and then news about Dutchy itself. We do not sell or share it, and we do not measure whether you open an email.
+
+Why, and on what basis (GDPR): your consent. You can take it back at any time with the link at the bottom of every email, or by emailing us.
+
+How long: until you unsubscribe. Then we delete your address from the list right away. If you never press the button in our first email, we delete it by itself within 31 days.
 
 ## Cookies and tracking
 

@@ -25,10 +25,14 @@ from urllib.parse import parse_qsl, urlsplit, urlunsplit
 
 import markdown
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import dutchy_pages  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 
-# One entry per app and language: where its pages live and what they are called.
+# One entry per app and language: where its pages live and what they are called. Dutchy's header, footer, landing page
+# and blog are in dutchy_pages.py.
 APPS = {
     ("aprompter", "en"): {
         "name": "APrompter",
@@ -39,28 +43,8 @@ APPS = {
         "by": "APrompter by",
         "skip": "Skip to content",
     },
-    ("dutchy", "en"): {
-        "name": "Dutchy",
-        "home": "dutchy",
-        "icons": "dutchy/img",
-        "nav": ("Features", "Pricing", "FAQ", "Support", "Privacy", "Terms"),
-        "footer": ("Privacy statement", "Terms of use", "Support"),
-        "by": "Dutchy by",
-        "skip": "Skip to content",
-        "alt": ("nl", "Nederlands"),
-        "css": "dutchy/dutchy.css",
-    },
-    ("dutchy", "nl"): {
-        "name": "Dutchy",
-        "home": "dutchy/nl",
-        "icons": "dutchy/img",
-        "nav": ("Functies", "Prijzen", "Vragen", "Support", "Privacy", "Voorwaarden"),
-        "footer": ("Privacyverklaring", "Gebruiksvoorwaarden", "Support"),
-        "by": "Dutchy van",
-        "skip": "Ga naar de inhoud",
-        "alt": ("en", "English"),
-        "css": "dutchy/dutchy.css",
-    },
+    ("dutchy", "en"): {"icons": "dutchy/img", "skip": "Skip to content"},
+    ("dutchy", "nl"): {"icons": "dutchy/img", "skip": "Ga naar de inhoud"},
 }
 
 # Rendered pages: app, language, Markdown source, output folder, title,
@@ -173,29 +157,10 @@ LINKS = {"PRIVACY.md": "../privacy/", "TERMS.md": "../terms/"}
 BARE_URL = re.compile(r"(?<![<(\"'=])\b(https?://[^\s<>()]+[^\s<>().,;:!?])")
 BARE_EMAIL = re.compile(r"(?<![<\w.@/])([\w.+-]+@[\w-]+(?:\.[\w-]+)+)(?![\w>])")
 
-THEME_BTN = {
-    "en": '''<button class="theme-btn" type="button" hidden aria-label="Switch to the dark theme" data-to-dark="Switch to the dark theme" data-to-light="Switch to the light theme"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="i-moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><g class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>''',
-    "nl": '''<button class="theme-btn" type="button" hidden aria-label="Schakel over naar het donkere thema" data-to-dark="Schakel over naar het donkere thema" data-to-light="Schakel over naar het lichte thema"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="i-moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><g class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>''',
-}
+THEME_BTN = '''<button class="theme-btn" type="button" hidden aria-label="Switch to the dark theme" data-to-dark="Switch to the dark theme" data-to-light="Switch to the light theme"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="i-moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><g class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>'''
 
-TEMPLATE = """<!doctype html>
-<html lang="{lang}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{title}</title>
-<meta name="description" content="{description}">
-<meta name="theme-color" content="{light}" media="(prefers-color-scheme: light)" data-t="light">
-<meta name="theme-color" content="#0e1126" media="(prefers-color-scheme: dark)" data-t="dark">
-<script>try{{var d=document.documentElement,s=localStorage.getItem("nightowly-theme"),t=s==="light"||s==="dark"?s:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t);if(s===t)for(var m=document.querySelectorAll('meta[name="theme-color"]'),i=0;i<m.length;i++)m[i].media=m[i].getAttribute("data-t")===t?"all":"not all"}}catch(e){{}}</script>
-<link rel="icon" href="{icons}icon-64.png" type="image/png">
-<link rel="apple-touch-icon" href="{icons}icon-180.png">
-<link rel="stylesheet" href="{root}assets/site.css">{extra_head}
-</head>
-<body>
-<a class="skip" href="#main">{skip}</a>
-
-<header class="site-header has-menu">
+# The header and footer of APrompter's rendered pages; Dutchy's are in dutchy_pages.py.
+HEADER = """<header class="site-header has-menu">
   <div class="wrap">
     <a class="brand" href="{home}">
       <img src="{icons}icon-256.webp" alt="" width="34" height="34">
@@ -206,13 +171,43 @@ TEMPLATE = """<!doctype html>
       <a href="{home}#features">{nav_features}</a>
       <a class="nav-buy" href="{home}#plans">{nav_plans}</a>
       <a href="{home}#faq">{nav_faq}</a>
-      <a href="../support/">{nav_support}</a>{nav_feedback}
+      <a href="../support/">{nav_support}</a>
       <a href="../privacy/"{privacy_current}>{nav_privacy}</a>
       <a href="../terms/"{terms_current}>{nav_terms}</a>
-    </nav>{lang_switch}
+    </nav>
     {theme_btn}
   </div>
-</header>
+</header>"""
+
+FOOTER = """<footer class="site-footer">
+  <div class="wrap">
+    <span>{by} <a href="{root}">night owly</a></span>
+    <nav aria-label="Footer">
+      <a href="../privacy/">{footer_privacy}</a>
+      <a href="../terms/">{footer_terms}</a>
+      <a href="../support/">{footer_support}</a>
+    </nav>
+  </div>
+</footer>"""
+
+TEMPLATE = """<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content="{description}">
+<meta name="theme-color" content="{light}" media="(prefers-color-scheme: light)" data-t="light">
+<meta name="theme-color" content="{dark}" media="(prefers-color-scheme: dark)" data-t="dark">
+<script>try{{var d=document.documentElement,s=localStorage.getItem("nightowly-theme"),t=s==="light"||s==="dark"?s:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t);if(s===t)for(var m=document.querySelectorAll('meta[name="theme-color"]'),i=0;i<m.length;i++)m[i].media=m[i].getAttribute("data-t")===t?"all":"not all"}}catch(e){{}}</script>
+<link rel="icon" href="{icons}icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="{icons}icon-180.png">
+<link rel="stylesheet" href="{root}assets/site.css">{extra_head}
+</head>
+<body>
+<a class="skip" href="#main">{skip}</a>
+
+{header}
 <script src="{root}assets/site.js"></script>
 
 <main id="main" class="doc">
@@ -223,16 +218,7 @@ TEMPLATE = """<!doctype html>
   </div>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <span>{by} <a href="{root}">night owly</a></span>
-    <nav aria-label="Footer">
-      <a href="../privacy/">{footer_privacy}</a>
-      <a href="../terms/">{footer_terms}</a>
-      <a href="../support/">{footer_support}</a>
-    </nav>
-  </div>
-</footer>
+{footer}
 </body>
 </html>
 """
@@ -240,7 +226,7 @@ TEMPLATE = """<!doctype html>
 
 # Search and share tags: the canonical address, the EN/NL language pair, Open Graph and Twitter card.
 # `path` is the page's folder from the site root ("dutchy/support"); `alt` the other language's folder.
-OG_IMAGE = "dutchy/img/og-v2.jpg"
+OG_IMAGE = "dutchy/img/og-v3.jpg"
 OG_IMAGE_ALT = {
     "en": "Dutchy, a Dutch course app from A1 to C2, with exam practice for inburgering, NT2 and KNM.",
     "nl": "Dutchy, een cursus Nederlands van A1 tot C2, met oefenexamens voor inburgering, NT2 en KNM.",
@@ -248,7 +234,8 @@ OG_IMAGE_ALT = {
 OG_LOCALE = {"en": "en_US", "nl": "nl_NL"}
 
 
-def seo_tags(path: str, lang: str, title: str, description: str, alt: str | None = None) -> str:
+def seo_tags(path: str, lang: str, title: str, description: str, alt: str | None = None,
+             image: str = "", image_alt: str = "", article: bool = False) -> str:
     """The <head> lines that matter to search engines and share previews, for a Dutchy page.
     {{SITE_URL}} is filled in by main()."""
     url = lambda p: "{{SITE_URL}}/" + (p.strip("/") + "/" if p.strip("/") else "")
@@ -262,8 +249,9 @@ def seo_tags(path: str, lang: str, title: str, description: str, alt: str | None
             f'<link rel="alternate" hreflang="x-default" href="{url(en)}">',
         ]
     other = "nl" if lang == "en" else "en"
+    picture, picture_alt = image or OG_IMAGE, image_alt or OG_IMAGE_ALT[lang]
     lines += [
-        '<meta property="og:type" content="website">',
+        f'<meta property="og:type" content="{"article" if article else "website"}">',
         '<meta property="og:site_name" content="Dutchy by night owly">',
         f'<meta property="og:url" content="{url(path)}">',
         f'<meta property="og:title" content="{t}">',
@@ -273,14 +261,14 @@ def seo_tags(path: str, lang: str, title: str, description: str, alt: str | None
     if alt:
         lines.append(f'<meta property="og:locale:alternate" content="{OG_LOCALE[other]}">')
     lines += [
-        f'<meta property="og:image" content="{{{{SITE_URL}}}}/{OG_IMAGE}">',
+        f'<meta property="og:image" content="{{{{SITE_URL}}}}/{picture}">',
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
-        f'<meta property="og:image:alt" content="{html.escape(OG_IMAGE_ALT[lang], quote=True)}">',
+        f'<meta property="og:image:alt" content="{html.escape(picture_alt, quote=True)}">',
         '<meta name="twitter:card" content="summary_large_image">',
         f'<meta name="twitter:title" content="{t}">',
         f'<meta name="twitter:description" content="{d}">',
-        f'<meta name="twitter:image" content="{{{{SITE_URL}}}}/{OG_IMAGE}">',
+        f'<meta name="twitter:image" content="{{{{SITE_URL}}}}/{picture}">',
     ]
     return "\n".join(lines)
 
@@ -302,7 +290,9 @@ def write_sitemap(out: Path, site_url: str) -> None:
         links = "".join(
             f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{h}"/>' for l, h in alts
         )
-        entries.append(f"  <url>\n    <loc>{loc}</loc>{links}\n  </url>")
+        changed = re.search(r'"dateModified": "([\d-]+)"', text)
+        lastmod = f"\n    <lastmod>{changed.group(1)}</lastmod>" if changed else ""
+        entries.append(f"  <url>\n    <loc>{loc}</loc>{lastmod}{links}\n  </url>")
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -361,26 +351,23 @@ def render(page: dict) -> str:
         (first.group(0) if first else page["title"]).split()
     )[:155]
 
-    lang_switch, extra_head = "", ""
-    if "css" in app:
-        folder, _, sheet = app["css"].rpartition("/")
-        extra_head += f'\n<link rel="stylesheet" href="{rel(folder, out)}{sheet}">'
-    alt_out = None
-    if "alt" in app:
-        alt_lang, alt_label = app["alt"]
-        alt_out = out.replace("dutchy/nl/", "dutchy/") if alt_lang == "en" else out.replace(
-            "dutchy/", "dutchy/nl/", 1
-        )
-        lang_switch = (
-            f'\n    <a class="lang-switch" href="{rel(alt_out, out)}" hreflang="{alt_lang}" '
-            f'lang="{alt_lang}">{alt_label}</a>'
-        )
-    if page["app"] == "dutchy":
+    dutchy = page["app"] == "dutchy"
+    extra_head = ""
+    if dutchy:
+        extra_head += f'\n<link rel="stylesheet" href="{rel("dutchy", out)}dutchy.css">'
+        alt_out = out.replace("dutchy/nl/", "dutchy/") if page["lang"] == "nl" else out.replace("dutchy/", "dutchy/nl/", 1)
         extra_head += "\n" + seo_tags(out, page["lang"], page["title"], description, alt_out)
+        header, footer = dutchy_pages.header(out), dutchy_pages.footer(out)
     else:
         extra_head += f'\n<link rel="canonical" href="{{{{SITE_URL}}}}/{out}/">'
-    labels = app["nav"]
-    footer = app["footer"]
+        labels, home = app["nav"], rel(app["home"], out)
+        header = HEADER.format(
+            home=home, icons=rel(app["icons"], out), name=app["name"], theme_btn=THEME_BTN,
+            nav_features=labels[0], nav_plans=labels[1], nav_faq=labels[2], nav_support=labels[3], nav_privacy=labels[4], nav_terms=labels[5],
+            privacy_current=' aria-current="page"' if page["nav"] == "privacy" else "",
+            terms_current=' aria-current="page"' if page["nav"] == "terms" else "",
+        )
+        footer = FOOTER.format(by=app["by"], root=root, footer_privacy=app["footer"][0], footer_terms=app["footer"][1], footer_support=app["footer"][2])
     return TEMPLATE.format(
         lang=page["lang"],
         title=html.escape(page["title"]),
@@ -389,25 +376,11 @@ def render(page: dict) -> str:
         root=root,
         extra_head=extra_head,
         skip=app["skip"],
-        home=rel(app["home"], out),
-        name=app["name"],
-        nav_features=labels[0],
-        nav_plans=labels[1],
-        nav_faq=labels[2],
-        nav_support=labels[3],
-        nav_feedback='\n      <a href="../feedback/">Feedback</a>' if page["app"] == "dutchy" else "",
-        nav_privacy=labels[4],
-        nav_terms=labels[5],
-        privacy_current=' aria-current="page"' if page["nav"] == "privacy" else "",
-        terms_current=' aria-current="page"' if page["nav"] == "terms" else "",
-        lang_switch=lang_switch,
-        theme_btn=THEME_BTN[page["lang"]],
-        light="#fbf7f0" if page["app"] == "dutchy" else "#f5f4fb",
+        light="#f8ecd4" if dutchy else "#f5f4fb",
+        dark="#2b2947" if dutchy else "#0e1126",
+        header=header,
         body=body,
-        by=app["by"],
-        footer_privacy=footer[0],
-        footer_terms=footer[1],
-        footer_support=footer[2],
+        footer=footer,
     )
 
 
@@ -434,12 +407,14 @@ def main() -> None:
             sys.exit(f"{out} is not empty and was not built by this script: pick a new folder")
         shutil.rmtree(out)
     shutil.copytree(
-        SITE, out, ignore=shutil.ignore_patterns("build.py", "__pycache__", "content")
+        SITE, out, ignore=shutil.ignore_patterns("*.py", "__pycache__", "content")
     )
     for page in PAGES:
         target = out / page["out"] / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(render(page), encoding="utf-8")
+    dutchy_pages.write_all(out, seo_tags, site_url)
+    dutchy_pages.shared_parts(out)
     web_url = check_web_purchase_url(WEB_PURCHASE_URL)
     for page in out.rglob("*.html"):
         text = page.read_text(encoding="utf-8")

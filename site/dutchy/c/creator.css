@@ -9,14 +9,8 @@
 .cr-then { font-weight: 700; }
 .cr .sub-buy { gap: 10px; }
 .doc.cr h2 { margin-top: 40px; }
-.cr-stores { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.doc.cr .cr-stores { margin-top: 24px; }
-.cr-stores button { padding: 0; border: 0; background: none; cursor: pointer; }
-.cr-stores a, .cr-stores button { display: inline-flex; min-height: 48px; align-items: center; }
-.cr-stores img { height: 46px; width: auto; display: block; }
+.cr-retry .button { cursor: pointer; font: inherit; font-weight: 700; min-height: 48px; }
 .cr-dialog { border: 0; border-radius: 22px; padding: 28px 26px 24px; max-width: 360px; width: calc(100% - 40px); background: var(--surface); color: var(--ink); }
 .cr-dialog::backdrop { background: rgb(20 20 40 / .55); }
 .cr-dialog h2 { font-size: 24px; margin: 0 0 10px; }
 .cr-dialog p { margin: 0 0 20px; }
-.cr-dialog form { margin: 0; }
-.cr-dialog .button, .cr-retry .button { cursor: pointer; font: inherit; font-weight: 700; min-height: 48px; }

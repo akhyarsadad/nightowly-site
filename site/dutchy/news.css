@@ -1,0 +1,30 @@
+/* Owly's post: the newsletter block, on the landing page and under every article. */
+.post { overflow: hidden; padding-block: clamp(64px, 9vw, 120px); background: var(--print-yellow) url(img/print/ink-yellow.webp) 0 0 / 300px; color: var(--print-ink); }
+.post .wrap { display: grid; gap: 28px; align-items: end; }
+.post h2 { font-size: clamp(2.1rem, 1.5rem + 2.9vw, 3.7rem); line-height: 1.02; letter-spacing: -0.02em; }
+.post .say { max-width: 44ch; margin-top: 14px; font-size: 1.125rem; color: inherit !important; }
+.post-box { position: relative; justify-self: center; width: 330px; height: 300px; margin-bottom: calc(-1 * clamp(64px, 9vw, 120px)); }
+.post-box img { position: absolute; height: auto; }
+.post-box .mailbox { left: 0; bottom: -10px; width: 236px; }
+.post-box .owl { right: -26px; bottom: 0; width: 164px; }
+.post-box .env { left: 52px; top: -4px; width: 128px; z-index: 1; animation: drop 4.8s steps(38) infinite; }
+/* The letter flies in, stands over the slot and goes down into it: the lower part is cut off as it sinks. */
+@keyframes drop { 0% { transform: translate(-70%, -90%) rotate(-16deg); clip-path: inset(-60px -60px 0 -60px) } 30%, 40% { transform: translate(0, 0) rotate(0); clip-path: inset(-60px -60px 0 -60px) } 58%, 100% { transform: translate(0, 100%); clip-path: inset(-60px -60px 100% -60px) } }
+.news { margin-top: 26px; max-width: 560px; }
+.news label { display: block; margin-bottom: 8px; font-weight: 600; }
+.news-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.news input[type="email"] { flex: 1 1 240px; min-width: 0; min-height: 60px; padding: 0 18px; border: 3px solid var(--print-ink); border-radius: 14px; background: #fff; color: var(--print-ink); font: 500 1.125rem/1 var(--font-body); }
+.news input[aria-invalid="true"] { border-color: #a11f17; }
+.news .go { flex: 0 0 auto; background: var(--print-ink); color: #fff; box-shadow: none; padding-bottom: 0; }
+.news .go:disabled { cursor: progress; }
+.news-trap { position: absolute; left: -9999px; }
+.news-say { min-height: 1.6em; margin-top: 12px; font-weight: 600; }
+.news-small { font-size: 1rem; }
+.news-small a { color: inherit; }
+.news.sent .news-row, .news.sent > label, .news.sent .news-small { display: none; }
+.news.sent .news-say { margin: 0; font-size: 1.25rem; }
+.post :focus-visible { outline-color: #1f45c4; }
+@media (min-width: 900px) { .post .wrap { grid-template-columns: 1fr 1.35fr; gap: 56px; align-items: center; } .post-box { align-self: end; justify-self: start; width: 400px; height: 390px; } .post-box .mailbox { width: 290px; } .post-box .owl { width: 190px; right: -20px; } .post-box .env { left: 70px; top: 18px; width: 150px; } }
+@media (max-width: 899px) { .post .wrap { padding-top: 0; } .post-box { order: 2; } }
+@media (max-width: 519px) { .news .go { flex: 1 1 100%; } }
+@media (prefers-reduced-motion: reduce) { .post-box .env { animation: none; transform: translate(0, 34%); clip-path: inset(-60px -60px 34% -60px); } }

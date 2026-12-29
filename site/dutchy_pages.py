@@ -1,0 +1,499 @@
+"""Dutchy's own page parts, used by build.py: the shared header and footer, the landing page (one source for English
+and Dutch), the newsletter block and the blog. Nothing here is published as a file.
+
+Two switches, to flip when the world changes (then build, look, push):
+  APP_12        True once app version 1.2.0 is in the stores: the coupon line under the prices.
+  IPHONE_LIVE   True once Apple has released Dutchy: the App Store badge becomes a link and the 'soon' words go.
+A build can try them without a change here: DUTCHY_APP_12=1 DUTCHY_IPHONE_LIVE=1 python site/build.py _site
+"""
+
+import html
+import json
+import os
+import re
+from datetime import date
+from pathlib import Path
+
+import markdown
+
+HERE = Path(__file__).resolve().parent
+CONTENT = HERE / "content" / "dutchy"
+
+APP_12 = os.environ.get("DUTCHY_APP_12", "") == "1" or False
+IPHONE_LIVE = os.environ.get("DUTCHY_IPHONE_LIVE", "") == "1" or False
+
+API = "https://dutchy-ai.akhyarsadad.workers.dev"
+APP_STORE = "https://apps.apple.com/app/id6843675459"
+
+
+def play(medium: str, campaign: str = "") -> str:
+    """The Google Play link. The referrer shows up in Play Console, so we can see which page brings installs."""
+    ref = f"utm_source%3Dsite%26utm_medium%3D{medium}" + (f"%26utm_campaign%3D{campaign}" if campaign else "")
+    return f"https://play.google.com/store/apps/details?id=app.dutchy&amp;referrer={ref}"
+
+
+# ---------------------------------------------------------------- header and footer
+
+THEME_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="i-moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><g class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>'
+WORDS = {
+    "en": dict(how="How it works", prices="Prices", faq="FAQ", support="Support", other="Nederlands", other_lang="nl",
+               dark="Switch to the dark theme", light="Switch to the light theme", by="Dutchy by", privacy="Privacy statement",
+               terms="Terms of use", feedback="Feedback", gift="Give a gift", pdf="Free KNM PDF", footer="Footer"),
+    "nl": dict(how="Zo werkt het", prices="Prijzen", faq="Vragen", support="Support", other="English", other_lang="en",
+               dark="Schakel over naar het donkere thema", light="Schakel over naar het lichte thema", by="Dutchy van",
+               privacy="Privacyverklaring", terms="Gebruiksvoorwaarden", feedback="Feedback", gift="Cadeau geven",
+               pdf="Gratis KNM-pdf", footer="Voettekst"),
+}
+# English pages with no Dutch twin: the language switch goes to the Dutch home page.
+ONLY_EN = ("dutchy/knm-pdf", "dutchy/blog", "dutchy/c")
+
+
+def up(folder: str, target: str) -> str:
+    """A relative link from the folder `folder` to the folder `target`, both from the site root."""
+    p = os.path.relpath(target or ".", folder)
+    return "./" if p == "." else p.rstrip("/") + "/"
+
+
+def lang_of(folder: str) -> str:
+    return "nl" if folder == "dutchy/nl" or folder.startswith("dutchy/nl/") else "en"
+
+
+def header(folder: str) -> str:
+    """The one header of every Dutchy page. `folder` is the page's place from the site root."""
+    lang = lang_of(folder)
+    w, home = WORDS[lang], "dutchy/nl" if lang == "nl" else "dutchy"
+    h = "" if folder == home else up(folder, home)
+    here = lambda f: ' aria-current="page"' if folder == f else ""
+    blog = ' aria-current="page"' if folder.startswith("dutchy/blog") else ""
+    if lang == "nl":
+        twin = folder.replace("dutchy/nl", "dutchy", 1)
+    elif folder.startswith(ONLY_EN):
+        twin = "dutchy/nl"
+    else:
+        twin = folder.replace("dutchy", "dutchy/nl", 1)
+    return f"""<header class="site-header has-menu">
+  <div class="wrap">
+    <a class="brand" href="{up(folder, home)}">
+      <img src="{up(folder, 'dutchy/img')}icon-256.webp" alt="" width="34" height="34">
+      <span class="brand-name">Dutchy</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" aria-label="Dutchy" id="site-nav">
+      <a href="{h}#how">{w['how']}</a>
+      <a href="{h}#plans">{w['prices']}</a>
+      <a href="{up(folder, 'dutchy/blog')}"{blog}>Blog</a>
+      <a href="{h}#faq">{w['faq']}</a>
+      <a href="{up(folder, home + '/support')}"{here(home + '/support')}>{w['support']}</a>
+    </nav>
+    <a class="lang-switch" href="{up(folder, twin)}" hreflang="{w['other_lang']}" lang="{w['other_lang']}">{w['other']}</a>
+    <button class="theme-btn" type="button" hidden aria-label="{w['dark']}" data-to-dark="{w['dark']}" data-to-light="{w['light']}">{THEME_SVG}</button>
+  </div>
+</header>"""
+
+
+def footer(folder: str) -> str:
+    lang = lang_of(folder)
+    w, home = WORDS[lang], "dutchy/nl" if lang == "nl" else "dutchy"
+    links = [(home + "/privacy", w["privacy"]), (home + "/terms", w["terms"]), (home + "/support", w["support"]),
+             (home + "/feedback", w["feedback"]), (home + "/cadeau", w["gift"]), ("dutchy/knm-pdf", w["pdf"]), ("dutchy/blog", "Blog")]
+    items = "\n".join(f'      <a href="{up(folder, f)}">{t}</a>' for f, t in links)
+    return f"""<footer class="site-footer">
+  <div class="wrap">
+    <span>{w['by']} <a href="{up(folder, '')}" lang="en">night owly</a></span>
+    <nav aria-label="{w['footer']}">
+{items}
+    </nav>
+  </div>
+</footer>"""
+
+
+# ---------------------------------------------------------------- the newsletter
+
+NEWS = {
+    "en": dict(
+        h="Owly's post",
+        p="One thing that trips people up in Dutch, with sentences you can use the same day. Free, twice a month at most.",
+        label="Your e-mail address", button="Send me the post", busy="One moment…",
+        small='We first mail you a link to confirm. Every mail has a link to stop. <a href="{privacy}">How we handle your address</a>',
+        done="Check your inbox. One tap on the button in our mail, and you're on the list.",
+        bad_email="That doesn't look like an e-mail address yet.",
+        limited="That's a lot of tries. Please try again later.",
+        off="Sign-up isn't open yet. Please come back in a few days.",
+        failed="That didn't work. Check your connection and try again.",
+    ),
+    "nl": dict(
+        h="De post van Owly",
+        p="Eén ding waar veel mensen over struikelen in het Nederlands, met zinnen die je dezelfde dag gebruikt. Gratis, hooguit twee keer per maand. De mails zijn in het Engels.",
+        label="Je e-mailadres", button="Stuur me de post", busy="Moment…",
+        small='Je krijgt eerst een mail met een link om te bevestigen. In elke mail staat een link om te stoppen. <a href="{privacy}">Wat we met je adres doen</a>',
+        done="Kijk in je inbox. Eén tik op de knop in onze mail en je staat op de lijst.",
+        bad_email="Dit lijkt nog geen e-mailadres.",
+        limited="Dat zijn veel pogingen. Probeer het later opnieuw.",
+        off="Aanmelden kan nog niet. Kom over een paar dagen terug.",
+        failed="Dat lukte niet. Controleer je verbinding en probeer het opnieuw.",
+    ),
+}
+
+
+def newsletter(folder: str, where: str) -> str:
+    """The sign-up block. `where` says which page it stands on; the server keeps only that word with the address."""
+    lang = lang_of(folder)
+    t = NEWS[lang]
+    d = up(folder, "dutchy")
+    d = "" if d == "./" else d
+    privacy = up(folder, ("dutchy/nl" if lang == "nl" else "dutchy") + "/privacy") + ("#newsletter-website" if lang == "en" else "#nieuwsbrief-website")
+    says = html.escape(json.dumps({k: t[k] for k in ("busy", "done", "bad_email", "limited", "off", "failed")}, ensure_ascii=False), quote=True)
+    return f"""<section class="post" id="post" aria-labelledby="post-h" data-scene>
+    <div class="wrap">
+      <div class="post-box" aria-hidden="true">
+        <img class="env" src="{d}img/print/envelope.webp" alt="" width="212" height="142" loading="lazy">
+        <img class="mailbox" src="{d}img/print/mailbox.webp" alt="" width="264" height="336" loading="lazy">
+        <img class="owl" src="{d}img/owly/happy.svg" alt="" width="248" height="226" loading="lazy">
+      </div>
+      <div>
+        <h2 id="post-h">{t['h']}</h2>
+        <p class="say">{t['p']}</p>
+        <form class="news" action="{API}/v1/news/join" method="post" data-says="{says}" novalidate>
+          <input type="hidden" name="lang" value="{lang}"><input type="hidden" name="where" value="{where}">
+          <label for="news-mail">{t['label']}</label>
+          <div class="news-row">
+            <input id="news-mail" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" aria-describedby="news-say">
+            <button class="go" type="submit">{t['button']}</button>
+          </div>
+          <div class="news-trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <p class="news-say" id="news-say" role="status"></p>
+          <p class="news-small">{t['small'].format(privacy=privacy)}</p>
+        </form>
+      </div>
+    </div>
+  </section>"""
+
+
+# ---------------------------------------------------------------- the stores
+
+SOON = """<dialog id="soon" class="soon" aria-labelledby="soon-h">
+  <h2 id="soon-h">[[Almost on iPhone||Bijna op iPhone]]</h2>
+  <p>[[Dutchy is in review at Apple. Owly's post tells you the day it opens. On Android you can start now.||Apple beoordeelt Dutchy nu. In de post van Owly lees je wanneer hij er is. Op Android kun je nu al beginnen.]]</p>
+  <form method="dialog">
+    <button class="go" value="post">[[Tell me when||Laat het me weten]]</button>
+    <button class="lk x" value="no">[[Not now||Niet nu]]</button>
+  </form>
+</dialog>"""
+
+
+def soon(lang: str) -> str:
+    """The 'not on the App Store yet' box. news.js opens it; without it, news.js sends an iPhone to the App Store."""
+    return "" if IPHONE_LIVE else pick(SOON, lang)
+
+
+def badges(folder: str, medium: str) -> str:
+    """Both store badges, for a page of its own."""
+    d, nl = up(folder, "dutchy"), lang_of(folder) == "nl"
+    apple = f'<img src="{d}img/badge-app-store.svg" alt="{{}}" width="120" height="40" loading="lazy">'
+    ios = (f'<a href="{APP_STORE}">' + apple.format("Download in de App Store" if nl else "Download on the App Store") + "</a>" if IPHONE_LIVE else
+           '<button type="button" data-soon aria-haspopup="dialog">' + apple.format("App Store: binnenkort" if nl else "App Store: coming soon") + "</button>")
+    return (f'<div class="stores"><a href="{play(medium)}"><img src="{d}img/badge-google-play.png" alt="{"Ontdek het op Google Play" if nl else "Get it on Google Play"}" '
+            f'width="161" height="48" loading="lazy"></a>{ios}</div>')
+
+
+# ---------------------------------------------------------------- the landing page
+
+# The app of version 1.2.0, on the site since 29 Dec 2026 (the owner: "screenshots needs new"), before the stores have it.
+SHOTS = [
+    ("img/v3/{lang}-leren.webp", "The course: units with their lessons, one after the other", "De cursus: units met hun lessen, een voor een"),
+    ("img/v3/{lang}-vandaag.webp", "Today: a street with a house per task, and one Start button", "Vandaag: een straat met een huis per taak, en één Start-knop"),
+    ("img/v3/{lang}-examen.webp", "Exam: a stamp for each part, and the days you have left", "Examen: een postzegel per onderdeel, en de dagen die je nog hebt"),
+]
+STARS = "".join(
+    f'<i style="left:{x}%;top:{y}%;--i:{i}"></i>'
+    for i, (x, y) in enumerate([(4, 12), (11, 34), (19, 8), (27, 24), (36, 11), (45, 30), (53, 7), (61, 20), (70, 9), (78, 31), (86, 14), (94, 26), (8, 52), (57, 44), (90, 50)])
+)
+
+
+def pick(text: str, lang: str) -> str:
+    """[[English||Nederlands]] becomes the page's own language."""
+    return re.sub(r"\[\[(.*?)\|\|(.*?)\]\]", lambda m: m.group(1 if lang == "en" else 2), text, flags=re.S)
+
+
+def switch(text: str) -> str:
+    """<!--if NAME-->…<!--else-->…<!--end--> for the two switches above."""
+    flags = {"app12": APP_12, "iphone": IPHONE_LIVE}
+
+    def part(m: re.Match) -> str:
+        yes, _, no = m.group(2).partition("<!--else-->")
+        return yes if flags[m.group(1)] else no
+
+    return re.sub(r"<!--if (\w+)-->(.*?)<!--end-->", part, text, flags=re.S)
+
+
+def faq_ld(body: str) -> str:
+    """The questions on the page, as the FAQPage data search engines read: one text, never two that drift apart."""
+    items = []
+    for q, a in re.findall(r"<summary>(.*?)</summary>\s*(.*?)\s*</details>", body, re.S):
+        plain = lambda s: html.unescape(" ".join(re.sub(r"<[^>]+>", " ", s).split())).replace(" ,", ",").replace(" .", ".")
+        items.append({"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}})
+    return json.dumps(items, ensure_ascii=False, indent=2)
+
+
+def landing(lang: str, seo_tags) -> str:
+    folder = "dutchy" if lang == "en" else "dutchy/nl"
+    d = "" if lang == "en" else "../"
+    text = switch(pick((CONTENT / "landing.html").read_text(encoding="utf-8"), lang))
+    text = re.sub(r"\{\{PLAY:([\w-]+)\}\}", lambda m: play(m.group(1), "" if lang == "en" else "nl"), text)
+    for i, (src, en, nl) in enumerate(SHOTS, 1):
+        text = text.replace("{{SHOT_%d}}" % i, f'src="{d}{src.format(lang=lang)}" alt="{en if lang == "en" else nl}"')
+    title = re.search(r"<title>(.*?)</title>", text).group(1)
+    description = re.search(r'<meta name="description" content="(.*?)">', text).group(1)
+    fill = {
+        "{{LANG}}": lang, "{{D}}": d, "{{ROOT}}": "../" if lang == "en" else "../../", "{{STARS}}": STARS, "{{APP_STORE}}": APP_STORE,
+        "{{SEO}}": seo_tags(folder, lang, html.unescape(title), html.unescape(description), "dutchy/nl" if lang == "en" else "dutchy"),
+        "{{HEADER}}": header(folder), "{{FOOTER}}": footer(folder), "{{NEWSLETTER}}": newsletter(folder, "home"), "{{SOON}}": soon(lang),
+        "{{BLOG_LATEST}}": cards(posts()[:3], folder), "{{FAQ_LD}}": faq_ld(text),
+        "{{QR}}": f'<img src="{d}img/qr-play.svg" alt="" width="132" height="132" loading="lazy">',
+        "{{DESCRIPTION}}": html.unescape(description).replace('"', "'"),
+    }
+    for k, v in fill.items():
+        text = text.replace(k, v)
+    return text
+
+
+# ---------------------------------------------------------------- the blog
+
+def posts() -> list[dict]:
+    """The articles, newest first. Each is content/dutchy/blog/<slug>.md with a small header of key: value lines."""
+    out = []
+    for f in sorted((CONTENT / "blog").glob("*.md")):
+        head, _, body = f.read_text(encoding="utf-8").partition("\n---\n")
+        meta = dict(re.findall(r"^(\w+): (.*)$", head, re.M))
+        missing = {"title", "description", "date", "short"} - meta.keys()
+        if missing:
+            raise SystemExit(f"{f.name}: no {', '.join(sorted(missing))}")
+        words = len(re.sub(r"[^\w\s]", " ", body).split())
+        out.append(dict(meta, slug=f.stem, body=body, updated=meta.get("updated", meta["date"]), minutes=max(2, round(words / 220))))
+    return sorted(out, key=lambda p: (p["date"], -int(p.get("order", 0))), reverse=True)
+
+
+def day(iso: str, lang: str = "en") -> str:
+    d = date.fromisoformat(iso)
+    nl = "januari februari maart april mei juni juli augustus september oktober november december".split()
+    return f"{d.day} {nl[d.month - 1] if lang == 'nl' else d.strftime('%B')} {d.year}"
+
+
+def cards(items: list[dict], folder: str, level: int = 3) -> str:
+    d = up(folder, "dutchy")
+    d = "" if d == "./" else d
+    blog = up(folder, "dutchy/blog")
+    blog = "" if blog == "./" else blog
+    en = "" if lang_of(folder) == "en" else ' lang="en"'
+    li = "".join(
+        f"""
+        <li class="read"><a href="{blog}{p['slug']}/"{en}>
+          <img src="{d}img/print/cover-{p['slug']}.webp" alt="" width="1200" height="630" loading="lazy">
+          <h{level}>{html.escape(p['title'])}</h{level}>
+          <p>{html.escape(p['short'])}</p>
+        </a></li>"""
+        for p in items
+    )
+    return f'<ul class="reads">{li}\n      </ul>'
+
+
+ARTICLE = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content="{description}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#f8ecd4" media="(prefers-color-scheme: light)" data-t="light">
+<meta name="theme-color" content="#2b2947" media="(prefers-color-scheme: dark)" data-t="dark">
+<script>try{{var d=document.documentElement,s=localStorage.getItem("nightowly-theme"),t=s==="light"||s==="dark"?s:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t);if(s===t)for(var m=document.querySelectorAll('meta[name="theme-color"]'),i=0;i<m.length;i++)m[i].media=m[i].getAttribute("data-t")===t?"all":"not all"}}catch(e){{}}</script>
+<link rel="icon" href="{d}img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="{d}img/icon-180.png">
+<link rel="preload" href="{d}fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{root}assets/site.css">
+<link rel="stylesheet" href="{d}dutchy.css">
+<link rel="stylesheet" href="{d}news.css">
+<link rel="stylesheet" href="{d}blog/blog.css">
+<link rel="alternate" type="application/rss+xml" title="Dutchy blog" href="{{{{SITE_URL}}}}/dutchy/blog/feed.xml">
+{seo}
+<script type="application/ld+json">
+{ld}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+{header}
+<script src="{root}assets/site.js"></script>
+
+<main id="main" class="bl">
+{main}
+</main>
+
+{soon}
+{footer}
+<script src="{d}news.js" defer></script>
+</body>
+</html>
+"""
+
+
+def _page(folder: str, title: str, description: str, main: str, ld: list, seo_tags, image: str = "", alt: str = "", article: bool = False) -> str:
+    d, root = up(folder, "dutchy"), up(folder, "")
+    seo = seo_tags(folder, "en", title, description, None, image=image, image_alt=alt, article=article)
+    return ARTICLE.format(
+        title=html.escape(title), description=html.escape(description, quote=True), d=d, root=root, seo=seo,
+        ld=json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False, indent=1).replace("</", "<\\/"),
+        header=header(folder), main=main, footer=footer(folder), soon=soon("en"),
+    )
+
+
+def crumbs(*items: tuple[str, str]) -> dict:
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": n, "item": "{{SITE_URL}}/" + u} for i, (n, u) in enumerate(items, 1)]}
+
+
+# A line in an article that asks one thing: {{app:text}} is the button to the app, {{pdf}} the free KNM questions.
+def _asks(text: str, slug: str, d: str) -> str:
+    app = lambda m: (
+        f'<aside class="ask"><img src="{d}img/owly/wave.svg" alt="" width="248" height="226" loading="lazy">'
+        f'<div><p>{m.group(1)}</p><a class="go" data-get href="{play("blog", slug)}">Start free</a></div></aside>'
+    )
+    pdf = (
+        f'<aside class="ask"><img src="{d}img/print/exam.webp" alt="" width="236" height="286" loading="lazy">'
+        f'<div><p>40 KNM practice questions in Dutch, each explained in English. Free, no e-mail needed.</p>'
+        f'<a class="go" href="{d}knm-pdf/">Get the free PDF</a></div></aside>'
+    )
+    text = re.sub(r"<p>\{\{app:(.*?)\}\}</p>", app, text, flags=re.S)
+    return text.replace("<p>{{pdf}}</p>", pdf)
+
+
+def blog_post(p: dict, everything: list[dict], seo_tags) -> str:
+    folder = f"dutchy/blog/{p['slug']}"
+    d = up(folder, "dutchy")
+    md = markdown.Markdown(extensions=["tables", "toc", "sane_lists", "attr_list", "md_in_html", "def_list"],
+                           extension_configs={"toc": {"permalink": False, "toc_depth": "2-2"}}, output_format="html")
+    body = md.convert(p["body"])
+    body = _asks(body, p["slug"], d)
+    body = body.replace("<table>", '<div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>').replace("</table>", "</table></div>")
+    left = re.findall(r"\{\{(?!SITE_URL)[^}]*\}\}", body)
+    if left:
+        raise SystemExit(f"{p['slug']}: {left[0]} is not something an article can ask for")
+    body = re.sub(r"<dt>(?!<em>)", '<dt lang="nl">', body)  # a pair is a Dutch sentence and its meaning; English ones are in italics
+    body = re.sub(r"<(em|strong)>(-\w+|\w+-)</\1>", r'<\1 class="nb">\2</\1>', body)  # an ending never breaks after its hyphen
+    toc = "".join(f'<li><a href="#{t["id"]}">{t["name"]}</a></li>' for t in md.toc_tokens)
+    # The next reads: the ones named in the header, then the newest others.
+    named = [x for s in p.get("next", "").split() for x in everything if x["slug"] == s]
+    rest = [x for x in everything if x is not p and x not in named]
+    checked = day(p["updated"])
+    main = f"""  <article class="art">
+    <header class="art-top"><div class="wrap">
+      <p class="crumb"><a href="../">Blog</a></p>
+      <h1>{html.escape(p['title'])}</h1>
+      <p class="lead">{html.escape(p['short'])}</p>
+      <p class="meta">By the people behind Dutchy. Checked on <time datetime="{p['updated']}">{checked}</time>. {p['minutes']} minutes to read.</p>
+    </div></header>
+    <div class="cover-in"><div class="wrap"><img class="cover" src="{d}img/print/cover-{p['slug']}.webp" alt="{html.escape(p.get('alt', ''), quote=True)}" width="1200" height="630" fetchpriority="high"></div></div>
+    <div class="wrap art-in">
+      <nav class="toc" aria-label="On this page"><b>On this page</b><ol>{toc}</ol></nav>
+      <div class="prose">
+{body}
+      </div>
+    </div>
+  </article>
+  {newsletter(folder, 'blog')}
+  <section class="wrap next" aria-labelledby="next-h">
+    <h2 id="next-h">Read next</h2>
+      {cards((named + rest)[:3], folder)}
+  </section>"""
+    url = "{{SITE_URL}}/" + folder + "/"
+    image = f"dutchy/img/print/cover-{p['slug']}.jpg"
+    ld = [
+        {"@type": "BlogPosting", "@id": url + "#article", "mainEntityOfPage": url, "headline": p["title"], "description": p["description"],
+         "image": ["{{SITE_URL}}/" + image], "datePublished": p["date"], "dateModified": p["updated"], "inLanguage": "en",
+         "author": {"@type": "Organization", "name": "Dutchy", "url": "{{SITE_URL}}/dutchy/"},
+         "publisher": {"@type": "Organization", "@id": "{{SITE_URL}}/#organization", "name": "night owly", "url": "{{SITE_URL}}/",
+                       "logo": {"@type": "ImageObject", "url": "{{SITE_URL}}/dutchy/img/icon-512.png"}},
+         "isPartOf": {"@type": "Blog", "@id": "{{SITE_URL}}/dutchy/blog/#blog", "name": "Dutchy blog"}},
+        crumbs(("Dutchy", "dutchy/"), ("Blog", "dutchy/blog/"), (p["title"], folder + "/")),
+    ]
+    return _page(folder, p.get("head", p["title"]), p["description"], main, ld, seo_tags, image=image, alt=p.get("alt", ""), article=True)
+
+
+def blog_index(items: list[dict], seo_tags) -> str:
+    folder = "dutchy/blog"
+    title = "Dutch, explained: exams, grammar and daily life | Dutchy blog"
+    description = "Clear guides to the inburgering exams, KNM, NT2, de and het, word order and speaking Dutch every day. Written in English, with the official sources."
+    main = f"""  <section class="wrap bl-top">
+    <h1>Dutch, explained.</h1>
+    <p class="lead">The exams, the grammar and the talking, in plain English. Every article names its sources and the day we checked them.</p>
+    {cards(items, folder, 2).replace('class="reads"', 'class="reads all"', 1).replace(' loading="lazy"', '', 1)}
+    <p class="bl-pdf"><a class="lk" href="../knm-pdf/">Free PDF: 40 KNM practice questions, explained in English</a></p>
+  </section>
+  {newsletter(folder, 'blog')}"""
+    ld = [
+        {"@type": "Blog", "@id": "{{SITE_URL}}/dutchy/blog/#blog", "name": "Dutchy blog", "url": "{{SITE_URL}}/dutchy/blog/", "description": description, "inLanguage": "en",
+         "publisher": {"@id": "{{SITE_URL}}/#organization"},
+         "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": "{{SITE_URL}}/dutchy/blog/" + p["slug"] + "/", "datePublished": p["date"]} for p in items]},
+        crumbs(("Dutchy", "dutchy/"), ("Blog", "dutchy/blog/")),
+    ]
+    return _page(folder, title, description, main, ld, seo_tags)
+
+
+def feed(items: list[dict], site_url: str) -> str:
+    from email.utils import format_datetime
+    from datetime import datetime, timezone
+
+    e = lambda s: html.escape(s, quote=False)
+    rows = "".join(
+        f"""
+    <item>
+      <title>{e(p['title'])}</title>
+      <link>{site_url}/dutchy/blog/{p['slug']}/</link>
+      <guid>{site_url}/dutchy/blog/{p['slug']}/</guid>
+      <pubDate>{format_datetime(datetime.combine(date.fromisoformat(p['date']), datetime.min.time(), timezone.utc))}</pubDate>
+      <description>{e(p['description'])}</description>
+    </item>"""
+        for p in items
+    )
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Dutchy blog</title>
+    <link>{site_url}/dutchy/blog/</link>
+    <atom:link href="{site_url}/dutchy/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Dutch, explained: the exams, the grammar and daily life.</description>
+    <language>en</language>{rows}
+  </channel>
+</rss>
+"""
+
+
+def write_all(out: Path, seo_tags, site_url: str) -> None:
+    """The landing page in both languages, the blog and its feed. build.py fills {{SITE_URL}} afterwards."""
+    items = posts()
+    pages = {"dutchy": landing("en", seo_tags), "dutchy/nl": landing("nl", seo_tags), "dutchy/blog": blog_index(items, seo_tags)}
+    for p in items:
+        pages[f"dutchy/blog/{p['slug']}"] = blog_post(p, items, seo_tags)
+        for ext in ("webp", "jpg"):
+            if not (out / f"dutchy/img/print/cover-{p['slug']}.{ext}").exists():
+                raise SystemExit(f"{p['slug']} has no cover: draw it in tools/print/art.cjs and run bake.cjs")
+    for folder, text in pages.items():
+        (out / folder).mkdir(parents=True, exist_ok=True)
+        (out / folder / "index.html").write_text(text, encoding="utf-8")
+    (out / "dutchy/blog/feed.xml").write_text(feed(items, site_url), encoding="utf-8")
+
+
+def shared_parts(out: Path) -> None:
+    """The one header and footer in every hand-written Dutchy page: {{HEADER}} and {{FOOTER}}. Also {{STORES:medium}},
+    {{NEWSLETTER:where}} and {{SOON}} where a page asks for them."""
+    for page in (out / "dutchy").rglob("*.html"):
+        text = page.read_text(encoding="utf-8")
+        if "{{HEADER}}" not in text and "{{FOOTER}}" not in text:
+            continue
+        folder = page.parent.relative_to(out).as_posix()
+        text = text.replace("{{HEADER}}", header(folder)).replace("{{FOOTER}}", footer(folder)).replace("{{SOON}}", soon(lang_of(folder)))
+        text = re.sub(r"\{\{STORES:([\w-]+)\}\}", lambda m: badges(folder, m.group(1)), text)
+        text = re.sub(r"\{\{NEWSLETTER:([\w-]+)\}\}", lambda m: newsletter(folder, m.group(1)), text)
+        page.write_text(text, encoding="utf-8")

@@ -6,7 +6,7 @@
 
 Dutchy heeft geen advertenties, vraagt geen account (inloggen met Google of Apple kan, voor een back-up), en volgt je niet in andere apps of op andere websites. Je voortgang, je aantekeningen en je woordenlijsten staan op je eigen apparaat. Wat de app verstuurt: gebruiksstatistieken met schermopnames waarin alle tekst is afgeschermd, zonder je naam, maar alleen als je daar ja op zegt (hieronder; altijd weer uit te zetten in Instellingen), de aankoopcontrole onder Betalingen, een kale telling van de introductieschermen (zie Gebruiksstatistieken), je gebruikerscode naar onze server bij een aankoop en bij schermen met AI, wat je zelf op het feedbackbord plaatst en je antwoord op de duimvraag na een les (zie Feedback sturen), de spraakherkenning van je telefoon als die online werkt, je back-up naar onze server als je inlogt, en, alleen als je AI gebruikt en daar akkoord op gaf, je antwoorden naar de AI-dienst (zie AI-beoordeling en Owly).
 
-Een cadeaucode kopen op onze website staat los van de app: zie Cadeaucodes (website).
+Een cadeaucode kopen en onze nieuwsbrief aanvragen op onze website staan los van de app: zie Cadeaucodes (website) en Nieuwsbrief (website).
 
 Twee dingen verdienen een eerlijke uitleg, en die staan hieronder: spraakherkenning gebeurt niet altijd op je toestel, en de app stuurt gebruiksstatistieken naar PostHog.
 
@@ -154,6 +154,22 @@ De betaalpagina is van RevenueCat en Stripe, en zij mogen de cookies gebruiken d
 Waarom, en op welke grondslag (AVG): om het abonnement uit te voeren dat je afsluit (uitvoering van de overeenkomst), om aan belasting- en boekhoudplichten te voldoen (wettelijke verplichting), en om fraude en valse links te voorkomen (gerechtvaardigd belang).
 
 Hoelang: zolang je abonnement loopt, en daarna zolang de wet ons verplicht betalingsgegevens te bewaren. Stripe bewaart betalingsgegevens zolang de wet dat eist, onder zijn eigen voorwaarden. Mail ons en we laten de overige gegevens over jou verwijderen, voor zover de wet dat toestaat.
+
+## Nieuwsbrief (website)
+
+Dit gaat over de post van Owly, de gratis nieuwsbrief die je kunt aanvragen op nightowly.dev/dutchy. Die staat los van de app: de app weet niet of je hem leest.
+
+Wat we bewaren: je e-mailadres, de taal van de pagina, op welke pagina je je aanmeldde, wanneer je dat deed, en wanneer je op de knop in onze mail drukte. Dat laatste is het bewijs dat je erom vroeg. Zonder die knop sta je niet op de lijst en krijg je geen nieuwsbrief.
+
+Wie het verwerkt:
+- **Resend** (Resend, Inc., verstuurt vanuit zijn EU-regio in Ierland) verstuurt de mail. Die ziet je adres en het bericht.
+- **Cloudflare**, dat onze server draait, zoals onder AI-beoordeling en Owly. Onze server bewaart hooguit twee dagen een versleutelde vorm van je netwerkadres, tegen misbruik van het formulier.
+
+We gebruiken je adres alleen om je deze nieuwsbrief te sturen: hooguit twee keer per maand, met één ding over het Nederlands en af en toe nieuws over Dutchy zelf. We verkopen of delen het niet, en we meten niet of je een mail opent.
+
+Waarom, en op welke grondslag (AVG): jouw toestemming. Die trek je op elk moment in met de link onderaan elke mail, of door ons te mailen.
+
+Hoe lang: tot je je uitschrijft. Dan verwijderen we je adres meteen van de lijst. Druk je nooit op de knop in onze eerste mail, dan verwijderen we het vanzelf binnen 31 dagen.
 
 ## Cookies en tracking
 

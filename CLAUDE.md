@@ -10,21 +10,45 @@ Rules for every session in this repository.
 - When you tell the owner where to click (a menu, setting or button in GitHub, a store console or any app), mark
   every name they must click with 🟠, e.g. `aprompter → 🟠 Settings → 🟠 Pages`. Same reason: no real colours in chat.
 
-## One header per app
+## The Dutchy pages (redesign of 29 Dec 2026)
 
-APrompter and Dutchy pages (landing, support, privacy, terms; English and Dutch) share the same header and links.
-Change it in `site/build.py` and in each hand-written page together.
-The header also holds the theme switch (`.theme-btn`, hidden until `assets/site.js` runs) and every `<head>` has the two
+- `site/dutchy_pages.py` makes the landing page (`site/content/dutchy/landing.html` with its texts in English and Dutch),
+  the blog, the RSS feed, and the parts every Dutchy page shares: `{{HEADER}}`, `{{FOOTER}}`, `{{SOON}}`,
+  `{{STORES:medium}}`, `{{NEWSLETTER:where}}`. Change the header once, there.
+- Two switches at the top of that file: `APP_12` on when app 1.2.0 is in the stores (the coupon line); `IPHONE_LIVE` on when
+  Apple has approved the app and it is released (every App Store badge becomes a link).
+- The phones show the app of version 1.2.0 already (the owner, 29 Dec 2026: "screenshots needs new"): `site/dutchy/img/v3/`,
+  taken from the app's PR 446. Take them again from the released app: `AUDIT_DPR=2 npm run audit -- --state <id> --viewport
+  390x844 --theme light --shots DIR` in the app's repo, seeds `a1Mid` (/leren/pad), `planPath` (/) and `exHalf` (/practice),
+  with `+en` for the English page, 585 px wide.
+- A blog post is one file in `site/content/dutchy/blog/`: front matter, then Markdown. Every fact about an exam, a price
+  or a rule links to its source, with the day it was checked; no source, no claim. Never "real questions": practice questions.
+- The look: three inks (orange #e25c33, yellow #f8b829, Delft blue #2042a4) on cream #f8ecd4, printed with dots and grain;
+  big flat areas; no gradients, no numbered circles, no thin line icons in pale circles. **Owly is never printed or
+  redrawn.** `node tools/print/bake.cjs` prints the drawings of `tools/print/art.cjs` into `site/dutchy/img/print/`;
+  `tools/print/og.cjs` makes the share picture. Everything that moves stops with "reduce motion" and with the Pause button.
+- The newsletter form posts to the app's AI Worker (`worker/src/news.ts` in `akhyarsadad/dutchy`). Change the words under the
+  form and `NEWS_WORDS` there together: it records what people said yes to.
+- Prices and what is free: the app's `CLAUDE.md`. Say "Start free", never "A1 is free"; no EUR 9.99 without a coupon.
+- Before pushing: `pip install markdown==3.7 && python site/build.py _site && python tools/check.py _site` (dead links,
+  titles, descriptions, headings, structured data, sitemap), then look at the page at 360 and 1280 px.
+
+## Headers and themes
+
+APrompter's pages (landing, support, privacy, terms) share a header: change it in `site/build.py` and in each hand-written
+page together. Dutchy's comes from `site/dutchy_pages.py`.
+Every header holds the theme switch (`.theme-btn`, hidden until `assets/site.js` runs) and every `<head>` has the two
 `theme-color` metas plus the inline script that sets `data-theme` before paint; keep them when adding a page.
-The site follows the system light/dark setting; colours are tokens in `assets/site.css` (Dutchy's are in `dutchy/dutchy.css`).
-Build before pushing: `pip install markdown==3.7 && python site/build.py _site`.
+The site follows the system light/dark setting, Dutchy's pages start light; colours are tokens in `assets/site.css`
+(Dutchy's are in `dutchy/dutchy.css`).
 
 ## About Dutchy
 
 Dutchy is the owner's Dutch course app (A1 to C2, built on the inburgering A2/B1 and Staatsexamen NT2 I/II exams),
-with Owly the owl as mascot. The first unit is free ("Start free", never "A1 is free"; 29 Dec 2026); Dutchy Volledig EUR 14.99 per 3 months
-(EUR 9.99 for the first 3 months only for a new subscriber with a coupon; the pages name no amount for it). The app lives in `akhyarsadad/dutchy` (develop on a `claude/...` branch, merge to `main` by PR), whose `CLAUDE.md` holds the full
-product context. This site's Dutchy pages copy the app's `src/content/legal.ts`: change both together.
+with Owly the owl as mascot. The first unit is free ("Start free", never "A1 is free"; 29 Dec 2026); Dutchy Volledig EUR 14.99 per 3 months, Dutchy Pro EUR 24.99
+(EUR 9.99 for the first 3 months of Volledig only for a new subscriber with a coupon or through a creator's page, `site/dutchy/c/`; no other page names that amount, only the terms do). The app lives in `akhyarsadad/dutchy` (develop on a `claude/...` branch, merge to `main` by PR), whose `CLAUDE.md` holds the full
+product context. This site's Dutchy privacy and terms copy the app's `src/content/legal.ts`: change both together (the sections
+marked "(website)" exist only here).
 
 ## The owner's address (standing rule, 28 Nov 2026)
 

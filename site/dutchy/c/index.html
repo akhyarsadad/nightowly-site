@@ -8,9 +8,9 @@
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Learn Dutch with Dutchy">
 <meta property="og:description" content="Dutch from A1 to C2, on the way to the real exam.">
-<meta property="og:image" content="{{SITE_URL}}/dutchy/img/og-v2.jpg">
-<meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" data-t="light">
-<meta name="theme-color" content="#0e1126" media="(prefers-color-scheme: dark)" data-t="dark">
+<meta property="og:image" content="{{SITE_URL}}/dutchy/img/og-v3.jpg">
+<meta name="theme-color" content="#f8ecd4" media="(prefers-color-scheme: light)" data-t="light">
+<meta name="theme-color" content="#2b2947" media="(prefers-color-scheme: dark)" data-t="dark">
 <script>try{var d=document.documentElement,s=localStorage.getItem("nightowly-theme"),t=s==="light"||s==="dark"?s:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t);if(s===t)for(var m=document.querySelectorAll('meta[name="theme-color"]'),i=0;i<m.length;i++)m[i].media=m[i].getAttribute("data-t")===t?"all":"not all"}catch(e){}</script>
 <link rel="icon" href="../img/icon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="../img/icon-180.png">
@@ -22,25 +22,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header has-menu">
-  <div class="wrap">
-    <a class="brand" href="../">
-      <img src="../img/icon-256.webp" alt="" width="34" height="34">
-      <span class="brand-name">Dutchy</span>
-    </a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav class="nav" aria-label="Dutchy" id="site-nav">
-      <a href="../#features">Features</a>
-      <a class="nav-buy" href="../#plans">Pricing</a>
-      <a href="../#faq">FAQ</a>
-      <a href="../support/">Support</a>
-      <a href="../feedback/">Feedback</a>
-      <a href="../privacy/">Privacy</a>
-      <a href="../terms/">Terms</a>
-    </nav>
-    <button class="theme-btn" type="button" hidden aria-label="Switch to the dark theme" data-to-dark="Switch to the dark theme" data-to-light="Switch to the light theme"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="i-moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><g class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
-  </div>
-</header>
+{{HEADER}}
 <script src="../../assets/site.js"></script>
 
 <!-- A creator's page: /dutchy/c/?mila (creator.js asks Dutchy's server whether that creator counts, and shows one of three
@@ -69,10 +51,7 @@
           <li><span><strong>Get the app</strong>Skip this if you already have Dutchy.</span></li>
           <li><span><strong>Open the link in our e-mail</strong>On the phone with Dutchy. Everything is open.</span></li>
         </ol>
-        <div class="cr-stores">
-          <button type="button" data-soon aria-haspopup="dialog"><img src="../img/badge-app-store.svg" alt="Download on the App Store" width="120" height="40"></button>
-          <a href="https://play.google.com/store/apps/details?id=app.dutchy"><img src="../img/badge-google-play.png" alt="Get it on Google Play" width="161" height="48"></a>
-        </div>
+        {{STORES:creator}}
         <p class="cr-app" id="cr-app" hidden>Rather pay in the app? Your coupon there is <strong data-code></strong>.</p>
       </div>
 
@@ -86,10 +65,7 @@
           <li><span><strong>Open Dutchy Volledig</strong>Tap <em>Do you have a coupon?</em></span></li>
           <li><span><strong>Fill in <span data-code></span></strong>You see your new price.</span></li>
         </ol>
-        <div class="cr-stores">
-          <button type="button" data-soon aria-haspopup="dialog"><img src="../img/badge-app-store.svg" alt="Download on the App Store" width="120" height="40"></button>
-          <a href="https://play.google.com/store/apps/details?id=app.dutchy"><img src="../img/badge-google-play.png" alt="Get it on Google Play" width="161" height="48"></a>
-        </div>
+        {{STORES:creator}}
       </div>
 
       <div id="cr-none" hidden>
@@ -97,27 +73,16 @@
         <h1 tabindex="-1">Learn Dutch with Dutchy</h1>
         <p class="sub-lede" id="cr-why" data-ended="This offer is not open. You can still start free." data-failed="We cannot check this link right now. Try again in a moment, or start free.">You can start free.</p>
         <p class="cr-retry" id="cr-retry" hidden><button class="button" type="button">Try again</button></p>
-        <div class="cr-stores">
-          <button type="button" data-soon aria-haspopup="dialog"><img src="../img/badge-app-store.svg" alt="Download on the App Store" width="120" height="40"></button>
-          <a href="https://play.google.com/store/apps/details?id=app.dutchy"><img src="../img/badge-google-play.png" alt="Get it on Google Play" width="161" height="48"></a>
-        </div>
+        {{STORES:creator}}
         <p><a href="../">See what Dutchy does</a></p>
       </div>
       <noscript><p>This page needs JavaScript to check the link. <a href="../">See Dutchy</a>.</p></noscript>
     </article>
   </div>
 </main>
-<dialog id="soon" class="cr-dialog" aria-labelledby="soon-h"><h2 id="soon-h">Coming soon to the App Store</h2><p>Dutchy is in review at Apple and will be on the App Store very soon. On Android, get it on Google Play.</p><form method="dialog"><button class="button primary" value="ok">Close</button></form></dialog>
+<!-- Only while Dutchy is not on the App Store: after that the badge is a link (IPHONE_LIVE in dutchy_pages.py) and nothing opens this. -->
+<dialog id="soon" class="cr-dialog" aria-labelledby="soon-h"><h2 id="soon-h">Almost on iPhone</h2><p>Dutchy is in review at Apple. On Android you can start now.</p><form method="dialog"><button class="go" value="ok">Close</button></form></dialog>
 <script src="creator.js"></script>
-<footer class="site-footer">
-  <div class="wrap">
-    <span>Dutchy by <a href="../../">night owly</a></span>
-    <nav aria-label="Footer">
-      <a href="../privacy/">Privacy statement</a>
-      <a href="../terms/">Terms of use</a>
-      <a href="../support/">Support</a>
-    </nav>
-  </div>
-</footer>
+{{FOOTER}}
 </body>
 </html>
