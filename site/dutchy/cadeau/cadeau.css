@@ -1,172 +1,65 @@
-/* Dutchy cadeau (cadeau.js): the buy page (three plans, e-mail, consent, one button) and the success page
-   (the code, a copy button, a gift card to print). Shared by the English and the Dutch pages. */
+/* Dutchy cadeau: the gift page (three lengths, an address, one button) and the page with the code and the card to print.
+   Shared by the English and the Dutch pages. The rest is in ../pages.css. */
 
-.doc.gift article { max-width: 46rem; }
-.doc.gift article > * { margin-block: 0; }
-.doc.gift article > * + * { margin-top: 1.4em; }
-.doc.gift h1 { margin-bottom: 0; }
-.doc.gift h2 { font-size: var(--step-1); margin-top: 2em; margin-bottom: 0; }
-.gift-lede { font-size: var(--step-0); max-width: 60ch; }
-.gift-muted { color: var(--muted); font-size: var(--step--1); }
-
-/* ---- buy page ---- */
-.gift-form { display: grid; gap: 26px; }
-
-.gift-plans { border: 0; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); min-width: 0; }
-.gift-plans legend { font-weight: 700; padding: 0; margin-bottom: 12px; }
-@media (min-width: 640px) {
-  .gift-plans { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-}
-.gift-plan { position: relative; display: block; }
-.gift-plan input {
-  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1;
-}
-.gift-plan-body {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center;
-  min-height: 72px; padding: 16px 18px; border-radius: 18px; border: 2px solid var(--line); background: var(--surface);
-}
-@media (min-width: 640px) {
-  .gift-plan-body { grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: start; padding-top: 28px; min-height: 140px; }
-}
-.gift-plan-months { font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); line-height: 1.2; }
-.gift-plan-price { font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); text-align: right; }
-.gift-plan-vat { grid-column: 2; grid-row: 2; color: var(--muted); font-size: var(--step--1); text-align: right; }
-@media (min-width: 640px) {
-  .gift-plan-price, .gift-plan-vat { text-align: left; grid-column: auto; grid-row: auto; }
-  .gift-plan-price { font-size: var(--step-2); }
-}
-.gift-plan input:checked ~ .gift-plan-body { border-color: var(--violet); background: var(--violet-soft); }
+/* ---- how long? ---- */
+.gift-plans { display: grid; gap: 14px; align-content: start; margin: 0; border: 0; }
+.gift-plans legend { float: left; width: 100%; padding: 0; margin-bottom: 4px; font: 700 clamp(1.75rem, 1.4rem + 1.5vw, 2.3rem)/1.06 var(--font-display); letter-spacing: -0.02em; }
+.gift-plan { position: relative; display: block; cursor: pointer; }
+.gift-plan input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.gift-plan-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; min-height: 92px; padding: 14px 20px; border: 2px solid var(--control-line); border-radius: 16px; }
+.gift-plan-months { grid-row: 1 / span 2; font: 700 1.5rem/1.1 var(--font-display); }
+.gift-plan-price { align-self: end; font: 700 1.75rem/1.1 var(--font-display); text-align: right; }
+.gift-plan-vat { align-self: start; font-size: 1rem; text-align: right; }
+.gift-plan input:checked ~ .gift-plan-body { padding: 12px 18px; border: 4px solid var(--print-ink); background: var(--print-yellow) url(../img/print/ink-yellow.webp) 0 0 / 300px; color: var(--print-ink); }
 .gift-plan input:focus-visible ~ .gift-plan-body { outline: 3px solid var(--focus); outline-offset: 3px; }
-.gift-pick {
-  position: absolute; top: -12px; left: 16px; z-index: 2; pointer-events: none;
-  padding: 2px 10px; border-radius: 999px; background: var(--violet); color: var(--on-violet);
-  font-size: var(--step--1); font-weight: 700;
-}
-@media (min-width: 640px) { .gift-pick { left: 18px; } }
+.gift-pick { position: absolute; z-index: 1; left: 20px; top: -9px; padding: .34em .6em .4em; background: var(--print-ink); color: #fff8ea; font: 700 .9375rem/1 var(--font-display); pointer-events: none; }
 
-.gift-field { display: grid; gap: 6px; font-weight: 700; }
-.gift-field small { font-weight: 400; color: var(--muted); font-size: var(--step--1); }
-.gift-field input[type="email"] {
-  font: inherit; font-weight: 400; color: var(--ink); background: var(--surface);
-  border: 1px solid var(--control-line); border-radius: 10px; padding: 10px 12px; min-height: 48px; width: 100%; box-sizing: border-box;
-}
-.gift-field input[aria-invalid="true"], .gift-consent input[aria-invalid="true"] { outline: 2px solid var(--err-line); outline-offset: 2px; }
-
-.gift-consent { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: start; padding-block: 4px; cursor: pointer; }
-.gift-consent input { width: 24px; height: 24px; margin: 10px 0 0; accent-color: var(--violet); cursor: pointer; }
-.gift-consent span { padding-block: 10px; }
-
-.gift-buy { display: grid; gap: 12px; justify-items: start; }
-.gift-total { margin: 0; font-weight: 700; font-size: var(--step-0); }
-.gift-buy .button { cursor: pointer; font: inherit; font-weight: 700; min-height: 52px; padding-inline: 32px; }
-.gift-buy .button[disabled] { opacity: 0.6; cursor: progress; }
-.gift-error { margin: 0; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--err-line); background: var(--err-bg); color: var(--err-ink); }
-.gift-error[hidden], .gift-state[hidden], [hidden].gift-section { display: none; }
-/* Off-screen, not display:none: a bot that skips hidden fields would skip this one too. */
+/* ---- the address and the button ---- */
+.gift-field { display: grid; gap: 8px; font: 700 1.3125rem/1.2 var(--font-display); }
+.gift-field small { font: 400 1rem/1.5 var(--font-body); color: var(--muted); }
+.gift-field input { width: 100%; min-height: 58px; padding: 10px 16px; border: 3px solid var(--ink); border-radius: 14px; background: var(--bg); color: var(--ink); font: 500 1.125rem/1.3 var(--font-body); }
+.gift-field input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.gift-field input[aria-invalid="true"], .agree input[aria-invalid="true"] { border-color: var(--err-line); }
+.gift-buy { display: grid; gap: 14px; margin-top: 4px; }
+.pg .gift-total { font: 700 1.3125rem/1.2 var(--font-display); }
+.gift-buy .go[disabled] { opacity: .6; cursor: progress; }
+.gift-error { padding: 12px 14px; border: 2px solid var(--err-line); border-radius: 12px; background: var(--err-bg); color: var(--err-ink, var(--ink)); }
+.gift-section[hidden], .gift-error[hidden] { display: none; }
 .gift-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
-.gift-steps { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--line); }
-.doc.gift .gift-steps li { margin: 0; padding-block: 12px; border-bottom: 2px solid var(--line); }
-.gift-steps strong { display: block; }
-.gift-good { margin: 0; }
-.doc.gift ul.gift-good { padding-left: 1.2em; }
-
-/* ---- success page ---- */
-.gift-section { padding: 0; }
-.gift-section > * + * { margin-top: 1.2em; }
-.doc.gift .gift-section > h2 { margin-top: 2em; }
-.doc.gift .gift-codebox h2, .doc.gift .gift-state h2 { margin-top: 0; }
-.doc.gift h2[tabindex="-1"]:focus { outline: none; }
-.gift button.button.secondary { background: transparent; color: var(--ink); border-color: var(--control-line); }
-.gift .gift-section > .actions { margin-top: 1.2em; }
-.gift-card { margin-top: 0.6em; }
-.gift-state { display: grid; gap: 14px; padding: 22px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
-.gift-state > * { margin: 0; }
-.gift-state .actions { margin-top: 4px; }
-.gift-state .button { cursor: pointer; font: inherit; font-weight: 700; min-height: 48px; }
-.gift-codebox {
-  display: grid; gap: 14px; justify-items: start; padding: 22px; border-radius: 22px;
-  border: 2px solid var(--violet); background: var(--violet-soft);
-}
-.gift-codebox > * { margin: 0; }
-.gift-code {
-  font-family: var(--font-mono); font-weight: 500; font-size: clamp(1.45rem, 7.2vw, 2.4rem); letter-spacing: 0.04em;
-  line-height: 1.2; overflow-wrap: anywhere; user-select: all; color: var(--ink);
-}
-.gift-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; margin: 0; }
-.gift-facts dt { color: var(--muted); }
+/* ---- the page after paying ---- */
+.gift h2[tabindex="-1"]:focus { outline: none; }
+.gift-state { display: grid; gap: 14px; justify-items: start; max-width: 720px; padding: clamp(22px, 3vw, 40px); border: 4px solid var(--print-ink); background: var(--paper); color: var(--print-ink); }
+.gift-state .actions { margin-top: 8px; }
+.gift-state a:not(.go) { color: inherit; }
+.gift-state .gift-muted { color: #5b524c; }
+.gift-section .two { margin-top: clamp(48px, 6vw, 80px); }
+.two > div > :is(.gift-muted, .actions) { max-width: 62ch; margin-top: 22px; color: var(--muted); }
+/* A ticket: two bites out of its sides. */
+.gift-codebox { --bite: 17px; display: grid; gap: 18px; justify-items: start; padding: clamp(26px, 4vw, 52px) clamp(30px, 5vw, 64px); background: var(--print-orange) url(../img/print/ink-orange.webp) 0 0 / 300px; color: var(--print-ink); -webkit-mask: radial-gradient(circle var(--bite) at 0 50%, transparent 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle var(--bite) at 100% 50%, transparent 98%, #000) 100% 0 / 51% 100% no-repeat; mask: radial-gradient(circle var(--bite) at 0 50%, transparent 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle var(--bite) at 100% 50%, transparent 98%, #000) 100% 0 / 51% 100% no-repeat; }
+.pg .gift-code { padding: 14px 18px; background: var(--paper); color: var(--print-ink); font: 700 clamp(1.3rem, .6rem + 3.6vw, 2.6rem)/1.15 var(--font-display); letter-spacing: .02em; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+.gift-codebox .go { --violet: var(--print-ink); --on-violet: #fff; --go-edge: #000; }
+.gift-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 18px; margin: 0; }
 .gift-facts dd { margin: 0; font-weight: 700; }
-.gift-copied { min-height: 1.5em; color: var(--violet); font-weight: 700; }
+.gift-copied { font-weight: 700; }
 .gift-copied:empty { display: none; }
 
-.gift-card {
-  display: grid; gap: 14px; justify-items: center; text-align: center; padding: 28px 22px;
-  border-radius: 22px; border: 2px dashed var(--violet); background: var(--surface); max-width: 26rem;
-}
-.gift-card > * { margin: 0; }
-.gift-card img { border-radius: 14px; }
-.gift-card-for { font-size: var(--step--1); color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
-.gift-card-title { font-family: var(--font-display); font-weight: 700; font-size: var(--step-2); line-height: 1.15; }
-.gift-card .gift-code { font-size: clamp(1.25rem, 6.4vw, 1.8rem); padding: 10px 14px; border-radius: 12px; background: var(--violet-soft); }
-.gift-card-how { font-size: var(--step--1); color: var(--muted); max-width: 30ch; }
-.gift-card-until { font-size: var(--step--1); }
+/* ---- the card to print ---- */
+.gift-card { display: grid; gap: 14px; justify-items: center; max-width: 27rem; margin-top: 26px; padding: 30px 24px; text-align: center; border: 6px solid var(--print-ink); background: var(--print-blue) url(../img/print/ink-blue.webp) 0 0 / 300px; color: #fff; }
+.gift-card .gift-card-owly { order: 1; width: 150px; height: auto; }
+.gift-card > * { order: 2; }
+.gift-card .gift-card-for { order: 0; padding: .4em .8em .46em; background: var(--print-yellow); color: var(--print-ink); font: 700 1.125rem/1 var(--font-display); }
+.gift-card-title { text-wrap: balance; font: 700 clamp(1.625rem, 7vw, 1.875rem)/1.1 var(--font-display); }
+.pg .gift-card .gift-code { width: 100%; font-size: clamp(1.25rem, 6vw, 1.75rem); }
+.gift-card-how { max-width: 32ch; }
 
-/* The premium card (15 Dec 2026): deep green with a rose ribbon, Owly, the code on a cream plate. Print keeps black on white. */
-.gift-card {
-  border: 0; color: #fff; max-width: 28rem; position: relative; overflow: hidden; padding: 36px 24px 26px;
-  background: linear-gradient(155deg, #0f3b2c 0%, #1a5c43 60%, #1f6b4f 100%); box-shadow: 0 24px 40px -28px rgb(15 59 44 / 0.7);
-}
-.gift-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 8px; background: linear-gradient(90deg, #e8475f, #ff8fa8, #e8475f); }
-.gift-card .gift-card-owly { width: 130px; height: auto; border-radius: 0; }
-.gift-card-for { color: #fff; background: #e8475f; padding: 6px 14px; border-radius: 999px; font-weight: 700; }
-.gift-card-title { color: #fff; font-weight: 400; }
-.gift-card .gift-code { background: #fbf7f0; color: #0f3b2c; border: 1px solid #f3c2cc; border-radius: 16px; padding: 16px 18px; width: 100%; font-weight: 600; }
-.gift-card-how, .gift-card-until { color: #bfe3d0; }
+@media (max-width: 359px) { .gift-plan-months { font-size: 1.25rem; } .pg .gift-code, .pg .gift-card .gift-code { padding-inline: 10px; font-size: 1.0625rem; letter-spacing: 0; text-align: center; } .gift-facts { grid-template-columns: minmax(0, 1fr); gap: 2px; } .gift-facts dd + dt { margin-top: 8px; } }
 @media print {
   html, body { background: #fff !important; color: #000 !important; }
   .site-header, .site-footer, .skip, .no-print { display: none !important; }
-  .doc.gift { padding: 0; }
-  .doc.gift article { max-width: none; }
-  .gift-card {
-    display: grid; margin: 0 auto; border: 3px solid #000; background: #fff; color: #000; break-inside: avoid; max-width: 16cm; padding: 1.2cm;
-  }
+  .gift-card { margin: 0 auto; border: 3px solid #000; background: #fff; break-inside: avoid; max-width: 16cm; padding: 1.2cm; }
+  .gift-section .two { display: block; margin: 0; }
   .gift-card * { color: #000 !important; background: transparent !important; }
   .gift-card .gift-code { border: 2px solid #000; }
 }
-
-/* ---- Polish pass ---- */
-/* Pay is the one main button: full width on a phone, a comfortable size beside the total on larger screens. */
-@media (max-width: 639px) {
-  #gift-pay { width: 100%; }
-  /* The klaar page too: its one main button (copy, retry, back to the gift page) is full width on a phone. */
-  .gift-klaar .actions .button.primary, #gift-copy { width: 100%; justify-content: center; }
-}
-#gift-pay { min-height: 52px; padding-inline: 40px; }
-/* The tick box and its sentence are one 44px+ tap, with the box lined up with the first line of text. */
-.gift-consent, label:has(> input[type="checkbox"]) { min-height: 44px; }
-.gift-plan-body { min-height: 76px; }
-.gift-plan-months { align-self: center; grid-row: 1 / span 2; }
-@media (min-width: 640px) { .gift-plan-months { grid-row: auto; } }
-.gift-plan-price { align-self: end; }
-.gift-plan-vat { align-self: start; }
-@media (min-width: 640px) { .gift-plan-price, .gift-plan-vat { align-self: auto; } }
-.doc.gift article { max-width: 44rem; }
-/* The steps line up with the text around them (the shared .doc ol inset is not wanted here). */
-.doc.gift ol.gift-steps { padding-left: 0; }
-
-/* Owly with the gift: a real render of the app's owl, on a soft tint band. Beside the text on a wide screen, under it on a phone. */
-.gift-hero { display: grid; gap: 22px; align-items: center; }
-.gift-hero-text > * { margin-block: 0; }
-.gift-hero-text > * + * { margin-top: 1.1em; }
-.gift-hero-img {
-  margin: 0; justify-self: center; width: 100%; max-width: 120px; padding: 8px 10px 4px;
-  border-radius: 24px; background: var(--violet-soft); line-height: 0;
-}
-.gift-hero-img img { width: 100%; height: auto; display: block; }
-@media (min-width: 640px) {
-  .gift-hero { grid-template-columns: minmax(0, 1fr) 120px; gap: 28px; }
-}
-@media (max-width: 639px) {
-  .gift-hero-img { max-width: 88px; border-radius: 16px; }
-}
-@media print { .gift-hero-img { display: none; } }
+@media (max-width: 639px) { .gift-klaar .actions .go, #gift-copy { width: 100%; padding-inline: 12px; } .gift-codebox, .gift-state { justify-items: stretch; } }

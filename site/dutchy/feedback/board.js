@@ -144,7 +144,7 @@
     body.required = true
     body.maxLength = 1000
     body.rows = 3
-    var go = el('button', 'button secondary', T.sendComment)
+    var go = el('button', 'go', T.sendComment)
     var note = el('p', 'board-note')
     note.setAttribute('role', 'status')
     f.append(field(T.commentLabel, body), me(), trap(), go, note)

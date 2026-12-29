@@ -30,6 +30,11 @@ Rules for every session in this repository.
   put in the page by `{{OWLY:name}}` so that the Pause button reaches them; the lines are from the app's `worker/src/persona.ts`.
 - Subscribing on the web and giving Volledig as a gift are two big cards under the prices (the owner, 29 Dec 2026: "make this
   prominent"), `.ways`; never small print again. Their prices are also on `abonnement/` and `cadeau/`: change them together.
+- The other Dutchy pages wear the same look (the owner, 29 Dec 2026: "other sub pages arent designed yet"): `site/dutchy/pages.css`,
+  a band of one ink with a printed picture of what the page is about (`top-*.webp`, or Owly with the gift), what is for sale
+  under the market stall (`.stall` > `.deal`), the steps as printed tiles (`step-*.webp`), questions as `.qa`. Privacy, terms and
+  delete account stay Markdown: `long_text()` in `site/dutchy_pages.py` puts them in the band with a list of their parts. A new
+  page of Dutchy starts from these; test the gift's thank-you page with `?s=cs_test_...` and a mocked `/v1/gift/session`.
 - A blog post is one file in `site/content/dutchy/blog/`: front matter, then Markdown. Every fact about an exam, a price
   or a rule links to its source, with the day it was checked; no source, no claim. Never "real questions": practice questions.
 - The look: three inks (orange #e25c33, yellow #f8b829, Delft blue #2042a4) on cream #f8ecd4, printed with dots and grain;

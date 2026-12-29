@@ -78,6 +78,8 @@ h1, h2, h3 { font-weight: 700; }
 .site-header :is(.lang-switch, .theme-btn, .menu-btn) { background: transparent; border: 2px solid var(--on-sky); border-radius: 12px; color: var(--on-sky); }
 .site-header .theme-btn:hover, .site-header .lang-switch:hover { border-color: var(--on-sky); background: var(--print-yellow); color: var(--print-ink); }
 
+/* The narrowest phones: language, theme and menu stay in one row. */
+@media (max-width: 359px) { .site-header .wrap { gap: 6px; } .site-header :is(.lang-switch, .menu-btn) { padding-inline: 10px; } }
 @media (min-width: 900px) { .site-header .wrap { justify-content: flex-start; } .site-header .nav { margin-inline: auto 20px; } .site-header .theme-btn { margin-left: 0; } }
 
 /* The footer is the canal. */
@@ -114,6 +116,20 @@ button.lk { padding: 0; border: 0; background: none; font: inherit; font-weight:
 .more { margin-top: 26px; }
 @media (max-width: 719px) { .reads { gap: 18px; } .read a { display: grid; grid-template-columns: 132px 1fr; gap: 14px; align-items: center; } .read img { border-radius: 10px; } .reads:not(.all) .read p { display: none; } .read h3 { margin: 0; font-size: 1.1875rem; } }
 @media (min-width: 720px) { .reads { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---- a market stall: what is for sale stands under its awning ---- */
+.stall { --edge: var(--print-ink); margin-top: 36px; }
+:root[data-theme="dark"] .stall { --edge: var(--control-line); }
+.awning { position: relative; z-index: 1; height: 74px; margin-inline: -12px; background: url(img/print/awning.webp) 0 0 / 480px 74px round no-repeat; } /* round: whole stripes only */
+
+/* ---- questions that open ---- */
+.qa details { border-bottom: 2px solid var(--line); }
+.qa details:first-child { border-top: 2px solid var(--line); }
+.qa summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 64px; padding-block: 12px; font: 700 1.25rem/1.25 var(--font-display); cursor: pointer; list-style: none; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::after { content: ""; flex: none; width: 11px; height: 11px; margin-right: 6px; border-right: 3px solid var(--violet); border-bottom: 3px solid var(--violet); rotate: 45deg; translate: 0 -3px; }
+.qa [open] summary::after { rotate: 225deg; translate: 0 3px; }
+.qa details p { max-width: 66ch; padding-bottom: 20px; }
 
 /* ---- the store badges ---- */
 .stores { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 24px; }

@@ -12,6 +12,7 @@
 <link rel="apple-touch-icon" href="../../img/icon-180.png">
 <link rel="stylesheet" href="../../../assets/site.css">
 <link rel="stylesheet" href="../../dutchy.css">
+<link rel="stylesheet" href="../../pages.css">
 <link rel="stylesheet" href="../../feedback/board.css">
 <link rel="canonical" href="{{SITE_URL}}/dutchy/nl/feedback/">
 <link rel="alternate" hreflang="en" href="{{SITE_URL}}/dutchy/feedback/">
@@ -39,26 +40,33 @@
 {{HEADER}}
 <script src="../../../assets/site.js"></script>
 
-<main id="main" class="doc">
-  <div class="wrap">
-    <article>
-      <h1>Feedback</h1>
-      <p>Wat leerders van Dutchy willen, en wat ze fout vonden. Stem op de ideeën die je het liefst wilt. Ik lees alles, en zet het hier zodra ik het gelezen heb.</p>
+<main id="main" class="pg">
+  <section class="top blue">
+    <div class="wrap">
+      <div class="top-in">
+        <h1>Feedback</h1>
+        <p class="lead">Wat leerders van Dutchy willen, en wat ze fout vonden. Stem op de ideeën die je het liefst wilt. Ik lees alles, en zet het hier zodra ik het gelezen heb.</p>
+      </div>
+      <img class="top-art" src="../../img/print/top-board.webp" alt="" width="816" height="648" fetchpriority="high">
+    </div>
+  </section>
+  <div class="wrap block">
       <section id="board" class="board" aria-labelledby="board-h">
-        <h2 id="board-h" class="sr-only">Ideeën, fouten en vragen</h2>
-        <div class="board-head">
-          <p class="board-app">Een idee, fout of vraag plaats je in de app: <em>Instellingen</em> → <em>Feedback geven</em> → <em>Deel een idee</em>. Hier stem en reageer je.</p>
+        <div class="board-side">
+          <h2 id="board-h">Heb je een idee?</h2>
+          <p>Een idee, fout of vraag plaats je in de app: <em>Instellingen</em> → <em>Feedback geven</em> → <em>Deel een idee</em>. Hier stem en reageer je.</p>
+          <div class="board-sort" role="group" aria-label="Meeste stemmen / Nieuwste">
+            <button type="button" data-sort="top" aria-pressed="true">Meeste stemmen</button>
+            <button type="button" data-sort="new" aria-pressed="false">Nieuwste</button>
+          </div>
         </div>
-        <div class="board-sort" role="group" aria-label="Meeste stemmen / Nieuwste">
-          <button type="button" data-sort="top" aria-pressed="true">Meeste stemmen</button>
-          <button type="button" data-sort="new" aria-pressed="false">Nieuwste</button>
+        <div>
+          <p class="board-status" role="status"></p>
+          <ul class="board-list"></ul>
         </div>
-        <p class="board-status" role="status"></p>
-        <ul class="board-list"></ul>
       </section>
       <script type="application/json" id="board-text">{"locale": "nl-NL", "loading": "Laden…", "empty": "Nog niets. Wees de eerste.", "vote": "Stem", "voteOne": "stem", "voteMany": "stemmen", "reply": "Reageren", "commentOne": "reactie", "commentMany": "reacties", "commentLabel": "Je reactie", "sendComment": "Reageren", "anonymous": "Anonieme Uil", "thanksPost": "Dank je! Het staat hier zodra ik het gelezen heb.", "thanksComment": "Dank je! Je reactie staat hier zodra ik hem gelezen heb.", "kinds": {"idee": "Idee", "fout": "Fout", "vraag": "Vraag"}, "statuses": {"open": "Open", "planned": "Gepland", "done": "Klaar"}, "errors": {"offline": "Het bord is niet bereikbaar. Controleer je verbinding en probeer het opnieuw.", "daily_limit": "Genoeg voor vandaag vanaf deze verbinding. Probeer het morgen.", "too_short": "Schrijf er iets meer bij.", "not_found": "Dit bericht is er niet meer.", "failed": "Er ging iets mis. Probeer het opnieuw."}, "meLabel": "Je plaatst als"}</script>
       <script src="../../feedback/board.js" defer></script>
-    </article>
   </div>
 </main>
 
