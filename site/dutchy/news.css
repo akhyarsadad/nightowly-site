@@ -9,7 +9,7 @@
 .post-box .owl { right: -26px; bottom: 0; width: 164px; }
 .post-box .env { left: 52px; top: -4px; width: 128px; z-index: 1; animation: drop 4.8s steps(38) infinite; }
 /* The letter flies in, stands over the slot and goes down into it: the lower part is cut off as it sinks. */
-@keyframes drop { 0% { transform: translate(-70%, -90%) rotate(-16deg); clip-path: inset(-60px -60px 0 -60px) } 30%, 40% { transform: translate(0, 0) rotate(0); clip-path: inset(-60px -60px 0 -60px) } 58%, 100% { transform: translate(0, 100%); clip-path: inset(-60px -60px 100% -60px) } }
+@keyframes drop { 0% { transform: translate(-70%, var(--fly, -90%)) rotate(-16deg); clip-path: inset(-60px -60px 0 -60px) } 30%, 40% { transform: translate(0, 0) rotate(0); clip-path: inset(-60px -60px 0 -60px) } 58%, 100% { transform: translate(0, 100%); clip-path: inset(-60px -60px 100% -60px) } }
 .news { margin-top: 26px; max-width: 560px; }
 .news label { display: block; margin-bottom: 8px; font-weight: 600; }
 .news-row { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -25,6 +25,7 @@
 .news.sent .news-say { margin: 0; font-size: 1.25rem; }
 .post :focus-visible { outline-color: #1f45c4; }
 @media (min-width: 900px) { .post .wrap { grid-template-columns: 1fr 1.35fr; gap: 56px; align-items: center; } .post-box { align-self: end; justify-self: start; width: 400px; height: 390px; } .post-box .mailbox { width: 290px; } .post-box .owl { width: 190px; right: -20px; } .post-box .env { left: 70px; top: 18px; width: 150px; } }
-@media (max-width: 899px) { .post .wrap { padding-top: 0; } .post-box { order: 2; } }
+/* Under the form the letter comes in from the side: from above it would fly over the small print. */
+@media (max-width: 899px) { .post .wrap { padding-top: 0; } .post-box { order: 2; --fly: 0%; } }
 @media (max-width: 519px) { .news .go { flex: 1 1 100%; } }
 @media (prefers-reduced-motion: reduce) { .post-box .env { animation: none; transform: translate(0, 34%); clip-path: inset(-60px -60px 34% -60px); } }
