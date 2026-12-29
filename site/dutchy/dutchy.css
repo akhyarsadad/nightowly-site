@@ -131,6 +131,12 @@ button.lk { padding: 0; border: 0; background: none; font: inherit; font-weight:
 .qa [open] summary::after { rotate: 225deg; translate: 0 3px; }
 .qa details p { max-width: 66ch; padding-bottom: 20px; }
 
+/* ---- the eight trades, a picture each: the landing page and Pro ---- */
+.jobs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
+.jobs img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.jobs b { display: block; margin-top: 9px; font: 700 1.0625rem/1.25 var(--font-display); }
+@media (min-width: 600px) { .jobs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
 /* ---- the store badges ---- */
 .stores { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 24px; }
 .stores a, .stores button { display: inline-flex; min-height: 48px; padding: 0; border: 0; background: none; cursor: pointer; }
@@ -143,6 +149,7 @@ button.lk { padding: 0; border: 0; background: none; font: inherit; font-weight:
 .soon p { margin-top: 10px; }
 .soon form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: 22px; }
 .soon .x { min-height: 44px; }
+.scan img { display: block; width: 200px; height: 200px; margin: 18px 0 16px; }
 
 /* ---- the forms and small boxes on the other pages ---- */
 .button { justify-content: center; border-radius: 14px; font-family: var(--font-display); font-weight: 700; font-size: 1.1875rem; }

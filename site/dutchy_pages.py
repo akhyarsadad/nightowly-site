@@ -94,7 +94,7 @@ def header(folder: str) -> str:
 def footer(folder: str) -> str:
     lang = lang_of(folder)
     w, home = WORDS[lang], "dutchy/nl" if lang == "nl" else "dutchy"
-    links = [(home + "/privacy", w["privacy"]), (home + "/terms", w["terms"]), (home + "/support", w["support"]),
+    links = [(home + "/pro", "Dutchy Pro"), (home + "/privacy", w["privacy"]), (home + "/terms", w["terms"]), (home + "/support", w["support"]),
              (home + "/feedback", w["feedback"]), (home + "/cadeau", w["gift"]), ("dutchy/knm-pdf", w["pdf"]), ("dutchy/blog", "Blog")]
     items = "\n".join(f'      <a href="{up(folder, f)}">{t}</a>' for f, t in links)
     return f"""<footer class="site-footer">
@@ -181,9 +181,30 @@ SOON = """<dialog id="soon" class="soon" aria-labelledby="soon-h">
 </dialog>"""
 
 
-def soon(lang: str) -> str:
-    """The 'not on the App Store yet' box. news.js opens it; without it, news.js sends an iPhone to the App Store."""
-    return "" if IPHONE_LIVE else pick(SOON, lang)
+# Dutchy runs on a phone, so on a computer a Start button shows a code to scan. The code opens dutchy/?app (nl/?app), and
+# news.js sends that phone on to its own store. Made with: segno.make(URL, error="m").save(FILE, scale=4, border=2, dark="#241e1b", light="#fff")
+SCAN = """<dialog id="scan" class="soon scan" aria-labelledby="scan-h">
+  <h2 id="scan-h">[[Open Dutchy on your phone||Open Dutchy op je telefoon]]</h2>
+  <img src="{qr}" alt="[[A code to scan||Een code om te scannen]]" width="200" height="200" loading="lazy">
+  <p>[[Point your phone's camera at the code. Starting is free, and you need no account.||Richt de camera van je telefoon op de code. Beginnen is gratis en je hebt geen account nodig.]]</p>
+  <form method="dialog">
+    <a class="lk" id="scan-play" href="{play}">[[Open Google Play here||Open Google Play hier]]</a>
+    <button class="lk x" value="no">[[Close||Sluiten]]</button>
+  </form>
+</dialog>"""
+
+
+def soon(lang: str, folder: str = "") -> str:
+    """The windows behind a Start button (news.js opens them): 'not on the App Store yet' for an iPhone (without it, news.js
+    sends an iPhone to the App Store), and the code to scan for a computer."""
+    d = up(folder, "dutchy") if folder else ""
+    scan = SCAN.format(qr=f"{d}img/qr-app-{lang}.svg", play=play("scan"))
+    return pick(("" if IPHONE_LIVE else SOON + "\n") + scan, lang)
+
+
+def phones(lang: str) -> str:
+    """Said where people pay, for as long as there is no iPhone app: {{PHONES}}."""
+    return "" if IPHONE_LIVE else pick("[[For Android phones now. On an iPhone, wait until Dutchy is in the App Store.||Nu voor Android-telefoons. Heb je een iPhone? Wacht dan tot Dutchy in de App Store staat.]]", lang)
 
 
 def badges(folder: str, medium: str, lazy: bool = True) -> str:
@@ -236,10 +257,11 @@ def faq_ld(body: str) -> str:
     return json.dumps(items, ensure_ascii=False, indent=2)
 
 
-def landing(lang: str, seo_tags) -> str:
-    folder = "dutchy" if lang == "en" else "dutchy/nl"
-    d = "" if lang == "en" else "../"
-    text = switch(pick((CONTENT / "landing.html").read_text(encoding="utf-8"), lang))
+def two_tongues(name: str, sub: str, lang: str, seo_tags) -> str:
+    """A page whose English and Dutch texts are one file in site/content/dutchy/: the landing page (sub "") and pro ("/pro")."""
+    folder = ("dutchy" if lang == "en" else "dutchy/nl") + sub
+    d = up(folder, "dutchy").replace("./", "", 1) if folder == "dutchy" else up(folder, "dutchy")
+    text = switch(pick((CONTENT / f"{name}.html").read_text(encoding="utf-8"), lang))
     text = re.sub(r"\{\{PLAY:([\w-]+)\}\}", lambda m: play(m.group(1), "" if lang == "en" else "nl"), text)
     text = re.sub(r"\{\{STORES:([\w-]+)\}\}", lambda m: badges(folder, m.group(1), m.group(1) != "hero_badge"), text)
     for i, (src, en, nl) in enumerate(SHOTS, 1):
@@ -248,11 +270,11 @@ def landing(lang: str, seo_tags) -> str:
     title = re.search(r"<title>(.*?)</title>", text).group(1)
     description = re.search(r'<meta name="description" content="(.*?)">', text).group(1)
     fill = {
-        "{{LANG}}": lang, "{{D}}": d, "{{ROOT}}": "../" if lang == "en" else "../../", "{{STARS}}": STARS, "{{APP_STORE}}": APP_STORE,
-        "{{SEO}}": seo_tags(folder, lang, html.unescape(title), html.unescape(description), "dutchy/nl" if lang == "en" else "dutchy"),
-        "{{HEADER}}": header(folder), "{{FOOTER}}": footer(folder), "{{NEWSLETTER}}": newsletter(folder, "home"), "{{SOON}}": soon(lang),
+        "{{LANG}}": lang, "{{D}}": d, "{{ROOT}}": up(folder, ""), "{{STARS}}": STARS, "{{APP_STORE}}": APP_STORE,
+        "{{SEO}}": seo_tags(folder, lang, html.unescape(title), html.unescape(description), ("dutchy/nl" if lang == "en" else "dutchy") + sub),
+        "{{HEADER}}": header(folder), "{{FOOTER}}": footer(folder), "{{NEWSLETTER}}": newsletter(folder, "home"), "{{SOON}}": soon(lang, folder), "{{PHONES}}": phones(lang),
         "{{BLOG_LATEST}}": cards(posts()[:3], folder), "{{FAQ_LD}}": faq_ld(text),
-        "{{QR}}": f'<img src="{d}img/qr-play.svg" alt="" width="132" height="132" loading="lazy">',
+        "{{QR}}": f'<img src="{d}img/qr-app-{lang}.svg" alt="" width="132" height="132" loading="lazy">',
         "{{DESCRIPTION}}": html.unescape(description).replace('"', "'"),
     }
     for k, v in fill.items():
@@ -386,7 +408,7 @@ def _page(folder: str, title: str, description: str, main: str, ld: list, seo_ta
     return ARTICLE.format(
         title=html.escape(title), description=html.escape(description, quote=True), d=d, root=root, seo=seo,
         ld=json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False, indent=1).replace("</", "<\\/"),
-        header=header(folder), main=main, footer=footer(folder), soon=soon("en"),
+        header=header(folder), main=main, footer=footer(folder), soon=soon("en", folder),
     )
 
 
@@ -514,7 +536,10 @@ def feed(items: list[dict], site_url: str) -> str:
 def write_all(out: Path, seo_tags, site_url: str) -> None:
     """The landing page in both languages, the blog and its feed. build.py fills {{SITE_URL}} afterwards."""
     items = posts()
-    pages = {"dutchy": landing("en", seo_tags), "dutchy/nl": landing("nl", seo_tags), "dutchy/blog": blog_index(items, seo_tags)}
+    pages = {"dutchy/blog": blog_index(items, seo_tags)}
+    for name, sub in (("landing", ""), ("pro", "/pro")):
+        pages["dutchy" + sub] = two_tongues(name, sub, "en", seo_tags)
+        pages["dutchy/nl" + sub] = two_tongues(name, sub, "nl", seo_tags)
     for p in items:
         pages[f"dutchy/blog/{p['slug']}"] = blog_post(p, items, seo_tags)
         for ext in ("webp", "jpg"):
@@ -534,7 +559,7 @@ def shared_parts(out: Path) -> None:
         if "{{HEADER}}" not in text and "{{FOOTER}}" not in text:
             continue
         folder = page.parent.relative_to(out).as_posix()
-        text = text.replace("{{HEADER}}", header(folder)).replace("{{FOOTER}}", footer(folder)).replace("{{SOON}}", soon(lang_of(folder)))
+        text = text.replace("{{HEADER}}", header(folder)).replace("{{FOOTER}}", footer(folder)).replace("{{SOON}}", soon(lang_of(folder), folder)).replace("{{PHONES}}", phones(lang_of(folder)))
         text = re.sub(r"\{\{STORES:([\w-]+)\}\}", lambda m: badges(folder, m.group(1)), text)
         text = re.sub(r"\{\{NEWSLETTER:([\w-]+)\}\}", lambda m: newsletter(folder, m.group(1)), text)
         page.write_text(text, encoding="utf-8")

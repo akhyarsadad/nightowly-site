@@ -193,17 +193,14 @@
 .phone:nth-child(2) { width: clamp(224px, 22.6vw, 300px); }
 @media (max-width: 899px) { .phone:first-child, .phone:last-child { margin-inline: -52px; } .phone:first-child { translate: -30px 0; } .phone:last-child { translate: 30px 0; } .phone:nth-child(2) { z-index: 2; } }
 
-/* ---- Pro ---- */
+/* ---- Pro (the trades: dutchy.css) ---- */
+.pro .jobs span { color: #e6e1f3; }
+.pro .go { margin-top: 28px; --violet: #ffd257; --on-violet: #241e1b; --go-edge: #d99a00; }
 .pro { background: var(--night); color: #fff; }
 .pro .say { color: #e6e1f3; }
 .pro .crown { width: 64px; height: auto; margin-bottom: 14px; }
 .pro-list { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 10px; font-size: 1.125rem; }
 .pro-list b { font-family: var(--font-display); font-weight: 700; }
-.jobs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
-.jobs img { display: block; width: 100%; height: auto; border-radius: 14px; }
-.jobs b { display: block; margin-top: 9px; font: 700 1.0625rem/1.25 var(--font-display); }
-.jobs span { color: #e6e1f3; }
-@media (min-width: 600px) { .jobs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .pro .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 56px; align-items: center; } }
 @media (max-width: 1099px) { .jobs { margin-top: 36px; } }
 
@@ -291,7 +288,7 @@
 
 /* ---- prices: a market stall ---- */
 .plans { display: grid; margin-top: -50px; padding-top: 50px; border: 4px solid var(--edge); border-top: 0; background: var(--surface); }
-.plan { display: grid; grid-template-rows: auto auto auto 1fr auto; padding: 26px clamp(20px, 2.4vw, 34px) 30px; }
+.plan { display: grid; grid-template-rows: auto auto auto 1fr auto auto; padding: 26px clamp(20px, 2.4vw, 34px) 30px; }
 .plan + .plan { border-top: 4px solid var(--edge); }
 .plan h3 { display: flex; align-items: center; gap: 10px; min-height: 40px; }
 .plan h3 img { width: 40px; height: 40px; }
@@ -301,19 +298,20 @@
 .plan ul { list-style: none; margin: 16px 0 24px; padding: 0; }
 .plan li { padding-block: 9px; border-top: 2px solid var(--line); }
 .plan .go { width: 100%; padding-inline: 12px; }
+.plan .next { margin-top: 10px; color: var(--muted); text-align: center; }
 .ways { display: grid; gap: 18px; margin-top: 30px; }
 .ways .poster { grid-column: auto; min-height: 0; gap: 18px 24px; align-content: start; }
 .ways .poster > img { justify-self: center; width: 184px; height: auto; }
 .terms { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: .9375rem; }
 .terms li { padding-top: 9px; border-top: 2px solid currentColor; }
+.terms small { display: block; font-size: .875rem; }
 .terms b { display: block; margin-top: 2px; font: 700 1.25rem/1.2 var(--font-display); }
 .ways .go { padding-inline: 14px; text-align: center; --violet: var(--print-ink); --on-violet: #fff; --go-edge: #000; }
 .ways .blue .go { --violet: #ffd257; --on-violet: #241e1b; --go-edge: #d99a00; }
 @media (min-width: 560px) {
-  .ways .poster { grid-template-columns: minmax(0, 1fr) auto; }
-  .ways .poster > div { grid-column: 1 / -1; }
-  .ways .poster > img { grid-area: 2 / 2 / span 2; align-self: end; width: 232px; }
-  .ways .go { align-self: end; }
+  .ways .poster { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; }
+  .ways .poster > div, .ways .go { grid-column: 1 / -1; }
+  .ways .poster > img { grid-area: 2 / 2; align-self: center; width: 232px; max-height: 190px; object-fit: contain; }
   .terms { display: block; font-size: 1.125rem; }
   .terms li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; padding-block: 9px; }
   .terms b { margin: 0; font-size: 1.125rem; line-height: inherit; }

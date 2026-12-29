@@ -6,3 +6,10 @@
 .sub-buy { display: grid; gap: 16px; margin-top: 8px; }
 .sub-buy .go[disabled] { background: var(--surface); color: var(--muted); box-shadow: inset 0 0 0 2px var(--control-line); cursor: not-allowed; }
 .sub-alt { padding-top: 14px; border-top: 2px solid var(--line); }
+.lengths { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--line); scroll-margin-top: 45vh; }
+.lengths li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-bottom: 2px solid var(--line); }
+.lengths small { display: block; color: var(--muted); font-size: 1rem; }
+.lengths b { font: 700 1.3125rem/1.2 var(--font-display); white-space: nowrap; }
+.lengths:target li { background: var(--print-yellow); color: var(--print-ink); border-color: var(--print-ink); }
+.lengths:target small { color: inherit; }
+.deal-get .other { margin-top: 26px; }
