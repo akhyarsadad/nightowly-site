@@ -1,12 +1,14 @@
 /* Opens every page of a build in a browser, from 320 to 1280 px: node tools/check-pages.cjs _site
    Fails on a script error, a file that does not load, a page that runs off the edge, text that is cut, spills out of its box
    or lies over other text (questions and the menu open, and with text at 125 %), a store badge or a Start button that
-   does nothing (also as an iPhone), and a newsletter block whose picture covers its text. Needs Playwright. */
+   does nothing (also as an iPhone and an Android phone), a price button with the wrong next step, and a newsletter block whose picture covers its text. Needs Playwright. */
 const { chromium } = require('playwright')
 const fs = require('fs'), http = require('http'), path = require('path')
 const ROOT = path.resolve(process.argv[2] || '_site')
 const TYPES = { html: 'text/html', css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', woff2: 'font/woff2', xml: 'text/xml', json: 'application/json' }
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
+
+const ANDROID = 'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36'
 
 const pages = []
 ;(function walk(dir) {
@@ -115,19 +117,19 @@ async function look(browser, base, url, kind) {
     const seen = await p.evaluate(() => [...document.querySelectorAll('.hero-act .stores img')].filter((e) => { const r = e.getBoundingClientRect(); return r.height >= 40 && r.top >= 0 && r.bottom <= innerHeight && r.right <= innerWidth }).length)
     if (seen !== 2) bad.push(`${seen} of the 2 store badges on the first screen`)
   }
-  const open = () => p.evaluate(() => !!document.querySelector('#soon[open]'))
-  const press = async (sel) => {
+  const press = async (sel, box) => {
     for (let i = 0, n = await p.locator(sel).count(); i < n; i++) {
       const b = p.locator(sel).nth(i)
       if (!(await b.isVisible())) continue
       await b.evaluate((e) => e.click())
-      if (!(await open())) bad.push(`${sel} number ${i + 1} does nothing`)
-      else await p.evaluate(() => document.getElementById('soon').close('no'))
+      if (!(await p.evaluate((q) => !!document.querySelector(q + '[open]'), box).catch(() => false))) { bad.push(`${sel} number ${i + 1} does not open ${box}`); return }
+      await p.evaluate((q) => document.querySelector(q).close('no'), box)
     }
   }
-  if (await p.locator('#soon').count()) {
-    await press('[data-soon]')
-    if (kind === 'iphone') await press('[data-get]')
+  const soon = await p.locator('#soon').count(), gets = await p.locator('[data-get]').count()
+  if (soon) {
+    await press('[data-soon]', '#soon')
+    if (kind === 'iphone') await press('[data-get]', '#soon')
     // The window's button to the newsletter: the field on this page, or the form on the landing page.
     if (await p.locator('[data-soon]').count()) {
       await p.evaluate(() => document.getElementById('soon').showModal())
@@ -135,9 +137,17 @@ async function look(browser, base, url, kind) {
       const there = await p.waitForFunction(() => (document.activeElement && document.activeElement.id === 'news-mail') || (location.hash === '#post' && document.getElementById('news-mail')), null, { timeout: 5000 }).catch(() => null)
       if (!there) bad.push('the window does not lead to the newsletter')
     }
-  } else if (kind === 'iphone' && await p.locator('[data-get]').count()) {
+  } else if (kind === 'iphone' && gets) {
     const h = await p.locator('[data-get]').first().getAttribute('href')
     if (!/apps\.apple\.com/.test(h)) bad.push('Start does not go to the App Store on an iPhone')
+  }
+  // On a computer a Start button shows the code to scan.
+  if (kind !== 'iphone' && gets) await press('[data-get]', '#scan')
+  // Each price has its own next step (the owner, 29 Dec 2026): free is the app, Volledig is paid here, Pro and a gift have a page.
+  if (/^\/dutchy\/(nl\/)?$/.test(url)) {
+    const to = await p.evaluate(() => [...document.querySelectorAll('#plans a.go')].map((a) => a.getAttribute('href').replace(/\?.*/, '')))
+    const want = ['https://play.google.com/store/apps/details', 'abonnement/', 'pro/', 'abonnement/#lengths', 'cadeau/']
+    if (to.join() !== want.join()) bad.push('the price buttons go to ' + to.join(', '))
   }
   await c.close()
   return bad.map((b) => `${url} (${kind}): ${b}`)
@@ -147,6 +157,23 @@ server.listen(0, async () => {
   const base = `http://localhost:${server.address().port}`, browser = await chromium.launch(), found = []
   const jobs = pages.flatMap((u) => Object.keys(WIDTH).map((k) => [u, k]))
   await Promise.all([0, 1, 2, 3, 4, 5].map(async () => { for (let j; (j = jobs.shift());) found.push(...await look(browser, base, j[0], j[1]).catch((e) => [`${j[0]} (${j[1]}): ${e.message.split('\n')[0]}`])) }))
+  // Who scans the code (?app) goes on to the store of that phone; on Android a Start button is a plain link to Google Play.
+  for (const u of ['/dutchy/', '/dutchy/nl/']) for (const [ua, name] of [[ANDROID, 'android'], [IPHONE, 'iphone']]) {
+    if (!pages.includes(u)) continue
+    const c = await browser.newContext({ userAgent: ua, viewport: { width: 390, height: 760 }, isMobile: true, hasTouch: true }), p = await c.newPage(), gone = []
+    await p.route(/play\.google\.com|apps\.apple\.com/, (r) => { gone.push(r.request().url()); return r.fulfill({ status: 200, contentType: 'text/html', body: 'store' }) })
+    await p.goto(base + u + '?app')
+    await p.waitForTimeout(400)
+    const waits = await p.evaluate(() => !!document.querySelector('#soon[open]')).catch(() => false)
+    if (name === 'android' ? !/play\.google\.com.*medium%3Dscan/.test(gone[0]) : !waits && !/apps\.apple\.com/.test(gone[0])) found.push(`${u}?app (${name}): does not lead to the store`)
+    if (name === 'android') {
+      await p.goto(base + u)
+      await p.locator('[data-get]').first().click()
+      await p.waitForTimeout(400)
+      if (!/play\.google\.com.*medium%3Dhero/.test(gone[1])) found.push(`${u} (android): Start free does not open Google Play`)
+    }
+    await c.close()
+  }
   await browser.close()
   server.close()
   console.log(found.sort().join('\n') || `${pages.length} pages in a browser, nothing wrong`)

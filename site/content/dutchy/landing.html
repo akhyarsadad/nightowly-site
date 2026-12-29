@@ -56,8 +56,8 @@
       "publisher": { "@id": "{{SITE_URL}}/#organization" },
       "offers": [
         { "@type": "Offer", "name": "[[Free: the first lessons||Gratis: de eerste lessen]]", "price": "0", "priceCurrency": "EUR" },
-        { "@type": "Offer", "name": "Dutchy Volledig, [[3 months||3 maanden]]", "price": "14.99", "priceCurrency": "EUR" },
-        { "@type": "Offer", "name": "Dutchy Pro, [[3 months||3 maanden]]", "price": "24.99", "priceCurrency": "EUR" }
+        { "@type": "Offer", "name": "Dutchy Volledig, [[3 months||3 maanden]]", "price": "14.99", "priceCurrency": "EUR", "url": "{{SITE_URL}}/dutchy/[[||nl/]]abonnement/" },
+        { "@type": "Offer", "name": "Dutchy Pro, [[3 months||3 maanden]]", "price": "24.99", "priceCurrency": "EUR", "url": "{{SITE_URL}}/dutchy/[[||nl/]]pro/" }
       ]
     },
     { "@type": "FAQPage", "mainEntity": {{FAQ_LD}} }
@@ -251,6 +251,7 @@
           <li><b>[[Eight trades.||Acht vakken.]]</b> [[50 words for each, and a practice talk with Owly.||Per vak 50 woorden, en een oefengesprek met Owly.]]</li>
           <li><b>[[Your e-mail, checked.||Je mail, nagekeken.]]</b> [[The way a colleague would read it.||Zoals een collega hem leest.]]</li>
         </ul>
+        <a class="go" href="pro/">[[Get Dutchy Pro||Neem Dutchy Pro]]</a>
       </div>
       <!-- One thing from each trade in the course, with its word (tools/print/art.cjs, JOBS). -->
       <ul class="jobs">
@@ -317,7 +318,7 @@
           <div class="bub o"><p lang="nl">Is dat alles? Wat een teleurstelling. Probeer het nog eens, maar dan goed.</p>[[<p class="tr">Is that all? How disappointing. Try again, and do it right this time.</p>||]]</div>
         </div>
       </div>
-      <p class="cast-pro"><img src="{{D}}img/print/crown.webp" alt="" width="76" height="76" loading="lazy">[[All four are in Dutchy Pro.||Alle vier zitten in Dutchy Pro.]] <a class="lk" href="#plans">[[See the plans||Bekijk de abonnementen]]</a></p>
+      <p class="cast-pro"><img src="{{D}}img/print/crown.webp" alt="" width="76" height="76" loading="lazy">[[All four are in Dutchy Pro.||Alle vier zitten in Dutchy Pro.]] <a class="lk" href="pro/">[[Get Dutchy Pro||Neem Dutchy Pro]]</a></p>
     </div>
   </section>
 
@@ -335,20 +336,23 @@
             <p class="alt">[[No card needed||Geen betaalkaart nodig]]</p>
             <ul><li>[[The first lessons of A1||De eerste lessen van A1]]</li><li>[[One conversation topic per level||Eén gespreksonderwerp per niveau]]</li><li>[[Works offline||Werkt offline]]</li></ul>
             <a class="go quiet" href="{{PLAY:plan-free}}" data-get>[[Start free||Begin gratis]]</a>
+            <p class="next">[[On your phone, no account||Op je telefoon, zonder account]]</p>
           </div>
           <div class="plan">
             <h3><img src="{{D}}img/print/key.webp" alt="" width="76" height="76" loading="lazy">Dutchy Volledig</h3>
             <p class="price">[[€14.99||€ 14,99]] <small>[[per 3 months||per 3 maanden]]</small></p>
-            <p class="alt">[[On the web: 6 months €27.99, 12 months €49.99||Op het web: 6 maanden € 27,99, 12 maanden € 49,99]]</p>
+            <p class="alt">[[6 months €27.99, 12 months €49.99||6 maanden € 27,99, 12 maanden € 49,99]]</p>
             <ul><li>[[Every level, A1 to C2||Elk niveau, A1 tot C2]]</li><li>[[Every practice exam||Elk oefenexamen]]</li><li>[[All 22 conversations with Owly||Alle 22 gesprekken met Owly]]</li><li>[[5 AI checks a week on your writing and speaking||5 AI-checks per week op je schrijven en spreken]]</li></ul>
-            <a class="go" href="{{PLAY:plan-volledig}}" data-get>[[Get Volledig||Neem Volledig]]</a>
+            <a class="go" href="abonnement/">[[Get Volledig||Neem Volledig]]</a>
+            <p class="next">[[Pay here, open it in the app||Betaal hier, open het in de app]]</p>
           </div>
           <div class="plan">
             <h3><img src="{{D}}img/print/crown.webp" alt="" width="76" height="76" loading="lazy">Dutchy Pro</h3>
             <p class="price">[[€24.99||€ 24,99]] <small>[[per 3 months||per 3 maanden]]</small></p>
-            <p class="alt">[[6 months €47.48, 12 months €89.96||6 maanden € 47,48, 12 maanden € 89,96]]</p>
+            <p class="alt">[[Cancel any time||Altijd opzegbaar]]</p>
             <ul><li>[[Everything in Volledig||Alles van Volledig]]</li><li>[[Dutch for work||Nederlands voor je werk]]</li><li>[[Owly's four characters||De vier karakters van Owly]]</li></ul>
-            <a class="go quiet" href="{{PLAY:plan-pro}}" data-get>[[Get Pro||Neem Pro]]</a>
+            <a class="go quiet" href="pro/">[[Get Pro||Neem Pro]]</a>
+            <p class="next">[[You buy it in the app||Je koopt het in de app]]</p>
           </div>
         </div>
       </div>
@@ -356,12 +360,12 @@
       <!--end--><div class="ways">
         <article class="poster blue">
           <div>
-            <h3>[[Subscribe on the web||Abonneer je op het web]]</h3>
-            <p>[[Pay here, open it on your phone. The longer you choose, the less you pay per month.||Betaal hier, open het op je telefoon. Hoe langer je kiest, hoe minder je per maand betaalt.]]</p>
+            <h3>[[Longer costs less||Langer kost minder]]</h3>
+            <p>[[Subscribe here on the web for 6 or 12 months, and a month of Volledig gets cheaper.||Neem hier op het web een abonnement van 6 of 12 maanden. Dan kost een maand Volledig minder.]]</p>
           </div>
           <img src="{{D}}img/print/buy-web.webp" alt="" width="600" height="432" loading="lazy">
-          <ul class="terms"><li>[[3 months||3 maanden]] <b>[[€14.99||€ 14,99]]</b></li><li>[[6 months||6 maanden]] <b>[[€27.99||€ 27,99]]</b></li><li>[[12 months||12 maanden]] <b>[[€49.99||€ 49,99]]</b></li></ul>
-          <a class="go" href="abonnement/">[[Choose your plan||Kies je abonnement]]</a>
+          <ul class="terms"><li><span>[[3 months||3 maanden]] <small>[[€5.00 a month||€ 5,00 per maand]]</small></span> <b>[[€14.99||€ 14,99]]</b></li><li><span>[[6 months||6 maanden]] <small>[[€4.67 a month||€ 4,67 per maand]]</small></span> <b>[[€27.99||€ 27,99]]</b></li><li><span>[[12 months||12 maanden]] <small>[[€4.17 a month||€ 4,17 per maand]]</small></span> <b>[[€49.99||€ 49,99]]</b></li></ul>
+          <a class="go" href="abonnement/#lengths">[[Choose 6 or 12 months||Kies 6 of 12 maanden]]</a>
         </article>
         <article class="poster yellow">
           <div>
