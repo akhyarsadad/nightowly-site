@@ -1,9 +1,9 @@
 /* Owly's post: the newsletter block, on the landing page and under every article. */
 .post { overflow: hidden; padding-block: clamp(64px, 9vw, 120px); background: var(--print-yellow) url(img/print/ink-yellow.webp) 0 0 / 300px; color: var(--print-ink); }
-.post .wrap { display: grid; gap: 28px; align-items: end; }
+.post .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: end; }
 .post h2 { font-size: clamp(2.1rem, 1.5rem + 2.9vw, 3.7rem); line-height: 1.02; letter-spacing: -0.02em; }
 .post .say { max-width: 44ch; margin-top: 14px; font-size: 1.125rem; color: inherit !important; }
-.post-box { position: relative; justify-self: center; width: 330px; height: 300px; margin-bottom: calc(-1 * clamp(64px, 9vw, 120px)); }
+.post-box { position: relative; justify-self: center; width: min(330px, 100%); height: 300px; margin-bottom: calc(-1 * clamp(64px, 9vw, 120px)); }
 .post-box img { position: absolute; height: auto; }
 .post-box .mailbox { left: 0; bottom: -10px; width: 236px; }
 .post-box .owl { right: -26px; bottom: 0; width: 164px; }
@@ -24,7 +24,7 @@
 .news.sent .news-row, .news.sent > label, .news.sent .news-small { display: none; }
 .news.sent .news-say { margin: 0; font-size: 1.25rem; }
 .post :focus-visible { outline-color: #1f45c4; }
-@media (min-width: 900px) { .post .wrap { grid-template-columns: 1fr 1.35fr; gap: 56px; align-items: center; } .post-box { align-self: end; justify-self: start; width: 400px; height: 390px; } .post-box .mailbox { width: 290px; } .post-box .owl { width: 190px; right: -20px; } .post-box .env { left: 70px; top: 18px; width: 150px; } }
+@media (min-width: 900px) { .post .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 56px; align-items: center; } .post-box { align-self: end; justify-self: start; width: 400px; height: 390px; } .post-box .mailbox { width: 290px; } .post-box .owl { width: 190px; right: -20px; } .post-box .env { left: 70px; top: 18px; width: 150px; } }
 /* Under the form the letter comes in from the side: from above it would fly over the small print. */
 @media (max-width: 899px) { .post .wrap { padding-top: 0; } .post-box { order: 2; --fly: 0%; } }
 @media (max-width: 519px) { .news .go { flex: 1 1 100%; } }

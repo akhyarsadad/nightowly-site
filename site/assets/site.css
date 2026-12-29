@@ -611,6 +611,19 @@ section {
 .doc tr:last-child td {
   border-bottom: 0;
 }
+/* A phone shows the whole table: no column half off the edge. */
+@media (max-width: 599px) {
+  .doc table {
+    min-width: 0;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+  .doc th,
+  .doc td {
+    padding: 10px 8px;
+    overflow-wrap: break-word;
+  }
+}
 .doc th {
   background: var(--violet-soft);
 }

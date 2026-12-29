@@ -84,6 +84,7 @@ h1, h2, h3 { font-weight: 700; }
 .site-footer { margin-top: 0; padding-block: 34px 40px; border: 0; background: var(--print-blue) url("img/print/ink-blue.webp") 0 0 / 300px; color: #fff; }
 .site-footer .wrap { gap: 14px 28px; }
 .site-footer :is(a, span) { color: #fff; }
+.site-footer nav a { justify-content: flex-start; }
 .site-footer nav a, .site-footer span a { text-decoration-color: rgb(255 255 255 / .6); }
 .site-footer :focus-visible { outline-color: #ffd257; }
 
