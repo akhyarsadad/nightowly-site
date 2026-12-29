@@ -2,7 +2,7 @@
 and Dutch), the newsletter block and the blog. Nothing here is published as a file.
 
 Two switches, to flip when the world changes (then build, look, push):
-  APP_12        True once app version 1.2.0 is in the stores: the new screens in the phones, and the coupon line.
+  APP_12        True once app version 1.2.0 is in the stores: the coupon line under the prices.
   IPHONE_LIVE   True once Apple has released Dutchy: the App Store badge becomes a link and the 'soon' words go.
 A build can try them without a change here: DUTCHY_APP_12=1 DUTCHY_IPHONE_LIVE=1 python site/build.py _site
 """
@@ -198,14 +198,12 @@ def badges(folder: str, medium: str) -> str:
 
 # ---------------------------------------------------------------- the landing page
 
-SHOTS = {  # file, English alt, Dutch alt
-    False: [("img/v2/02-leren.webp", "The course: units with their lessons, one after the other", "De cursus: units met hun lessen, een voor een"),
-            ("img/v2/01-vandaag.webp", "Today: the day's tasks and one Start button", "Vandaag: de taken van de dag en één Start-knop"),
-            ("img/v2/04-examen.webp", "Exams: practice exams per level", "Examen: oefenexamens per niveau")],
-    True: [("img/v3/{lang}-leren.webp", "The course: units with their lessons, one after the other", "De cursus: units met hun lessen, een voor een"),
-           ("img/v3/{lang}-vandaag.webp", "Today: a street with a house per task, and one Start button", "Vandaag: een straat met een huis per taak, en één Start-knop"),
-           ("img/v3/{lang}-gesprek.webp", "A conversation with Owly, with sentences you can say", "Een gesprek met Owly, met zinnen die je kunt zeggen")],
-}
+# The app of version 1.2.0, on the site since 29 Dec 2026 (the owner: "screenshots needs new"), before the stores have it.
+SHOTS = [
+    ("img/v3/{lang}-leren.webp", "The course: units with their lessons, one after the other", "De cursus: units met hun lessen, een voor een"),
+    ("img/v3/{lang}-vandaag.webp", "Today: a street with a house per task, and one Start button", "Vandaag: een straat met een huis per taak, en één Start-knop"),
+    ("img/v3/{lang}-examen.webp", "Exam: a stamp for each part, and the days you have left", "Examen: een postzegel per onderdeel, en de dagen die je nog hebt"),
+]
 STARS = "".join(
     f'<i style="left:{x}%;top:{y}%;--i:{i}"></i>'
     for i, (x, y) in enumerate([(4, 12), (11, 34), (19, 8), (27, 24), (36, 11), (45, 30), (53, 7), (61, 20), (70, 9), (78, 31), (86, 14), (94, 26), (8, 52), (57, 44), (90, 50)])
@@ -242,7 +240,7 @@ def landing(lang: str, seo_tags) -> str:
     d = "" if lang == "en" else "../"
     text = switch(pick((CONTENT / "landing.html").read_text(encoding="utf-8"), lang))
     text = re.sub(r"\{\{PLAY:([\w-]+)\}\}", lambda m: play(m.group(1), "" if lang == "en" else "nl"), text)
-    for i, (src, en, nl) in enumerate(SHOTS[APP_12], 1):
+    for i, (src, en, nl) in enumerate(SHOTS, 1):
         text = text.replace("{{SHOT_%d}}" % i, f'src="{d}{src.format(lang=lang)}" alt="{en if lang == "en" else nl}"')
     title = re.search(r"<title>(.*?)</title>", text).group(1)
     description = re.search(r'<meta name="description" content="(.*?)">', text).group(1)

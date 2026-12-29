@@ -15,11 +15,12 @@ Rules for every session in this repository.
 - `site/dutchy_pages.py` makes the landing page (`site/content/dutchy/landing.html` with its texts in English and Dutch),
   the blog, the RSS feed, and the parts every Dutchy page shares: `{{HEADER}}`, `{{FOOTER}}`, `{{SOON}}`,
   `{{STORES:medium}}`, `{{NEWSLETTER:where}}`. Change the header once, there.
-- Two switches at the top of that file: `APP_12` on when app 1.2.0 is in the stores (new screens in the phones, the coupon
-  line); `IPHONE_LIVE` on when Apple has approved the app and it is released (every App Store badge becomes a link).
-  The screens for `APP_12` are in `site/dutchy/img/v3/`, taken 29 Dec 2026 from the app's Leren branch (PR 439). Take them
-  again from the released app: `AUDIT_DPR=2 npm run audit -- --state <id> --viewport 390x844 --theme light --shots DIR` in the
-  app's repo, seeds `planPath`, `a1Mid` and `aiTalk`, with `+en` for the English page, 585 px wide.
+- Two switches at the top of that file: `APP_12` on when app 1.2.0 is in the stores (the coupon line); `IPHONE_LIVE` on when
+  Apple has approved the app and it is released (every App Store badge becomes a link).
+- The phones show the app of version 1.2.0 already (the owner, 29 Dec 2026: "screenshots needs new"): `site/dutchy/img/v3/`,
+  taken from the app's PR 446. Take them again from the released app: `AUDIT_DPR=2 npm run audit -- --state <id> --viewport
+  390x844 --theme light --shots DIR` in the app's repo, seeds `a1Mid` (/leren/pad), `planPath` (/) and `exHalf` (/practice),
+  with `+en` for the English page, 585 px wide.
 - A blog post is one file in `site/content/dutchy/blog/`: front matter, then Markdown. Every fact about an exam, a price
   or a rule links to its source, with the day it was checked; no source, no claim. Never "real questions": practice questions.
 - The look: three inks (orange #e25c33, yellow #f8b829, Delft blue #2042a4) on cream #f8ecd4, printed with dots and grain;
