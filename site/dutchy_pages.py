@@ -244,6 +244,7 @@ def landing(lang: str, seo_tags) -> str:
     text = re.sub(r"\{\{STORES:([\w-]+)\}\}", lambda m: badges(folder, m.group(1), m.group(1) != "hero_badge"), text)
     for i, (src, en, nl) in enumerate(SHOTS, 1):
         text = text.replace("{{SHOT_%d}}" % i, f'src="{d}{src.format(lang=lang)}" alt="{en if lang == "en" else nl}"')
+    text = re.sub(r"\{\{OWLY:(\w+)\}\}", lambda m: (HERE / "dutchy/img/owly" / f"{m.group(1)}.svg").read_text(encoding="utf-8").strip(), text)
     title = re.search(r"<title>(.*?)</title>", text).group(1)
     description = re.search(r'<meta name="description" content="(.*?)">', text).group(1)
     fill = {

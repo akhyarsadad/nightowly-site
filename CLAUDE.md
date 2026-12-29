@@ -25,6 +25,11 @@ Rules for every session in this repository.
   the KNM PDF page (the owner, 29 Dec 2026: "add platstore and appstore like before"): `badges()`, `{{STORES:medium}}`.
 - A picture shows what its heading says (the owner, 29 Dec 2026: "Dutch for your job but owly with character image?"): the Pro
   part shows one thing from each of the eight trades with its word from the course (`JOBS` in `tools/print/art.cjs`), not Owly.
+- Owly's four characters have their own section right after it (the owner, 29 Dec 2026: "but i want owly with character get
+  highlight too"): `.cast`, the app's `OwlySwap` on one solid ink each. The drawings are the app's own (`dutchy/img/owly/`),
+  put in the page by `{{OWLY:name}}` so that the Pause button reaches them; the lines are from the app's `worker/src/persona.ts`.
+- Subscribing on the web and giving Volledig as a gift are two big cards under the prices (the owner, 29 Dec 2026: "make this
+  prominent"), `.ways`; never small print again. Their prices are also on `abonnement/` and `cadeau/`: change them together.
 - A blog post is one file in `site/content/dutchy/blog/`: front matter, then Markdown. Every fact about an exam, a price
   or a rule links to its source, with the day it was checked; no source, no claim. Never "real questions": practice questions.
 - The look: three inks (orange #e25c33, yellow #f8b829, Delft blue #2042a4) on cream #f8ecd4, printed with dots and grain;
