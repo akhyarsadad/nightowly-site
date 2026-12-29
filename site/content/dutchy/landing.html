@@ -73,13 +73,14 @@
 
 <main id="main" class="lp">
 
-  <!-- The street: what it is, and the one button. The pictures come from tools/print/. -->
+  <!-- The street: what it is, and the Start button and both store badges. The pictures come from tools/print/. -->
   <div class="stage hero-st" data-scene>
     <div class="wrap hero-copy">
       <h1>[[Learn Dutch, from your first||Leer Nederlands, van je eerste]] <em class="mk">hoi</em> [[to the exam.||tot het examen.]]</h1>
       <p class="say">[[Short tasks every day. You listen, write and talk with Owly, and practise for inburgering, KNM and NT2.||Elke dag een paar korte taken. Je luistert, schrijft en praat met Owly, en je oefent voor inburgering, KNM en NT2.]]</p>
       <div class="hero-act">
         <a class="go" href="{{PLAY:hero}}" data-get>[[Start free||Begin gratis]]</a>
+        {{STORES:hero_badge}}
         <span>[[No account. No ads.||Geen account. Geen reclame.]]</span>
       </div>
     </div>
@@ -355,10 +356,7 @@
     <div class="stage end-st" data-scene>
       <div class="wrap end-copy">
         <h2 id="end-h">[[Light your first house tonight.||Doe vanavond het eerste licht aan.]]</h2>
-        <div class="stores">
-          <a href="{{PLAY:end}}"><img src="{{D}}img/badge-google-play.png" alt="[[Get it on Google Play||Ontdek het op Google Play]]" width="161" height="48" loading="lazy"></a>
-          <!--if iphone--><a href="{{APP_STORE}}"><img src="{{D}}img/badge-app-store.svg" alt="[[Download on the App Store||Download in de App Store]]" width="120" height="40" loading="lazy"></a><!--else--><button type="button" data-soon aria-haspopup="dialog"><img src="{{D}}img/badge-app-store.svg" alt="[[App Store: coming soon||App Store: binnenkort]]" width="120" height="40" loading="lazy"></button><!--end-->
-        </div>
+        {{STORES:end}}
         <p class="qr">{{QR}}<span>[[Scan it with your phone||Scan met je telefoon]]</span></p>
       </div>
       <div class="set" aria-hidden="true">

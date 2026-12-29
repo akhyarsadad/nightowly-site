@@ -54,6 +54,11 @@ async function look(browser, base, url, kind) {
     return [...out]
   })
   if (covered.length) bad.push('the letter covers ' + covered.join(', '))
+  // Both store badges stand on the first screen of the landing page (the owner, 29 Dec 2026: "like before").
+  if (/^\/dutchy\/(nl\/)?$/.test(url)) {
+    const seen = await p.evaluate(() => [...document.querySelectorAll('.hero-act .stores img')].filter((e) => { const r = e.getBoundingClientRect(); return r.height >= 40 && r.top >= 0 && r.bottom <= innerHeight && r.right <= innerWidth }).length)
+    if (seen !== 2) bad.push(`${seen} of the 2 store badges on the first screen`)
+  }
   const open = () => p.evaluate(() => !!document.querySelector('#soon[open]'))
   const press = async (sel) => {
     for (let i = 0, n = await p.locator(sel).count(); i < n; i++) {
