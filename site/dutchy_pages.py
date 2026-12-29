@@ -204,7 +204,7 @@ SHOTS = {  # file, English alt, Dutch alt
             ("img/v2/04-examen.webp", "Exams: practice exams per level", "Examen: oefenexamens per niveau")],
     True: [("img/v3/{lang}-leren.webp", "The course: units with their lessons, one after the other", "De cursus: units met hun lessen, een voor een"),
            ("img/v3/{lang}-vandaag.webp", "Today: a street with a house per task, and one Start button", "Vandaag: een straat met een huis per taak, en één Start-knop"),
-           ("img/v3/{lang}-gesprek.webp", "A conversation with Owly, checked line by line", "Een gesprek met Owly, zin voor zin nagekeken")],
+           ("img/v3/{lang}-gesprek.webp", "A conversation with Owly, with sentences you can say", "Een gesprek met Owly, met zinnen die je kunt zeggen")],
 }
 STARS = "".join(
     f'<i style="left:{x}%;top:{y}%;--i:{i}"></i>'
