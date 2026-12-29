@@ -84,6 +84,8 @@ For those figures, RevenueCat’s server also passes each purchase, renewal, can
 
 After a purchase, a restore or a change to your subscription, the app also sends your user code (see AI check and Owly) to our own server, which then asks RevenueCat whether you have Dutchy Volledig or Dutchy Pro, so that the AI limits are right.
 
+If you buy with a creator’s code, we keep on our server at Cloudflare which payments, renewals and refunds belong to that code: the order number, the product, the date, the amount and a scrambled mark of your install. We pay the creator a share of the proceeds and must be able to show how much (legitimate interest and our legal duty to keep accounts). We keep this for seven years. The creator only gets numbers and amounts, never anything about you.
+
 Legal basis (GDPR): performing the agreement with you, which is the subscription you take out, and our legitimate interest in catching fake receipts and keeping purchase figures.
 
 RevenueCat handles this data only to provide its service to us, under its data processing terms. Apart from the speech recognition, the AI features, signing in with its backup and the usage statistics described above, no company other than RevenueCat and Apple or Google gets data from the app. RevenueCat processes the data in the United States; transfers from the EU, the UK and other places with rules on sending data abroad rely on the safeguards set out in its data processing terms. RevenueCat keeps the data for as long as we use its service, or until you ask for it to be deleted, under its own retention terms. RevenueCat’s own policy: https://www.revenuecat.com/privacy/
