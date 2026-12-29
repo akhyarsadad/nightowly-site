@@ -61,8 +61,5 @@
   }
   $('cr-retry').querySelector('button').addEventListener('click', ask)
 
-  var soon = $('soon')
-  document.querySelectorAll('[data-soon]').forEach(function (b) { b.addEventListener('click', function () { if (soon.showModal) soon.showModal() }) })
-  soon.addEventListener('click', function (e) { if (e.target === soon) soon.close() })
   ask()
 })()
