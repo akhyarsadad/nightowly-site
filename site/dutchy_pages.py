@@ -1,10 +1,12 @@
 """Dutchy's own page parts, used by build.py: the shared header and footer, the landing page (one source for English
 and Dutch), the newsletter block and the blog. Nothing here is published as a file.
 
-Two switches, to flip when the world changes (then build, look, push):
+Three switches, to flip when the world changes (then build, look, push):
   APP_12        True once app version 1.2.0 is in the stores: the coupon line under the prices.
   IPHONE_LIVE   True once Apple has released Dutchy: the App Store badge becomes a link and the 'soon' words go.
-A build can try them without a change here: DUTCHY_APP_12=1 DUTCHY_IPHONE_LIVE=1 python site/build.py _site
+  WEB_PRO_URL   The production link of Dutchy Pro's payment page: pro/ then sells it. Only with APP_12: older apps sell a store
+                Pro on top of a web Volledig, so the page must not send anybody into two subscriptions.
+A build can try them without a change here: DUTCHY_APP_12=1 DUTCHY_IPHONE_LIVE=1 DUTCHY_WEB_PRO_URL=https://pay.rev.cat/try/ python site/build.py _site
 """
 
 import html
@@ -21,6 +23,9 @@ CONTENT = HERE / "content" / "dutchy"
 
 APP_12 = os.environ.get("DUTCHY_APP_12", "") == "1" or False
 IPHONE_LIVE = os.environ.get("DUTCHY_IPHONE_LIVE", "") == "1" or False
+WEB_PRO_URL = os.environ.get("DUTCHY_WEB_PRO_URL", "") or ""
+if WEB_PRO_URL and not APP_12:
+    raise SystemExit("WEB_PRO_URL needs APP_12: app 1.2.0 is the first that never sells a second subscription")
 
 API = "https://dutchy-ai.akhyarsadad.workers.dev"
 APP_STORE = "https://apps.apple.com/app/id6843675459"
@@ -238,8 +243,8 @@ def pick(text: str, lang: str) -> str:
 
 
 def switch(text: str) -> str:
-    """<!--if NAME-->…<!--else-->…<!--end--> for the two switches above."""
-    flags = {"app12": APP_12, "iphone": IPHONE_LIVE}
+    """<!--if NAME-->…<!--else-->…<!--end--> for the switches above; no block inside a block."""
+    flags = {"app12": APP_12, "iphone": IPHONE_LIVE, "webpro": bool(WEB_PRO_URL), "proapp": APP_12 and not WEB_PRO_URL}
 
     def part(m: re.Match) -> str:
         yes, _, no = m.group(2).partition("<!--else-->")

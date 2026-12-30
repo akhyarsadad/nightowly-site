@@ -30,7 +30,7 @@ There are no adverts in the app and there is no advert-supported version.
 
 Dutchy Volledig costs €14.99 per three months and unlocks every lesson from A1 through C2, all conversation practice, every Spreken topic with Owly (one per level is free), the practice exams and the rest of the story. In other countries the price is whatever the store shows there.
 
-Dutchy Pro costs €24.99 per three months, where it is on sale. You get everything in Dutchy Volledig plus Dutchy Zakelijk: Dutch for your work. If you already have Dutchy Volledig, you move over: Pro replaces Volledig and the part of Volledig you have not used yet is credited. You never pay for both. The discount on your first three months applies to Dutchy Volledig only.
+Dutchy Pro costs €24.99 per three months, where it is on sale. You get everything in Dutchy Volledig plus Dutchy Zakelijk: Dutch for your work. If you already have Dutchy Volledig, you move over: Pro replaces Volledig and the part of Volledig you have not used yet is credited. You never pay for both. Did you get Volledig somewhere other than the store of this phone? Then change or stop it there first. The app sells you Pro only once that Volledig no longer renews. The discount on your first three months applies to Dutchy Volledig only.
 
 If you have a valid coupon, from a creator or from an email of ours, and subscribe for the first time, your first three months cost €9.99. This applies once per App Store or Google Play account, while the coupon is valid. After that you pay €14.99 every three months. Without a coupon you pay €14.99 from the start. You always see what you pay before you confirm. You pay the first time right when you subscribe. There is no free trial. A promotional code can give you a free period; the store shows what a code gives before you redeem it.
 
@@ -68,16 +68,17 @@ To keep the AI working and affordable for everyone, our server also has a daily 
 
 ## Web subscription (website)
 
-You can also subscribe to Dutchy Volledig on nightowly.dev/dutchy/abonnement/. This part applies to that subscription; the rest of these terms applies too.
+You can also subscribe to Dutchy Volledig on nightowly.dev/dutchy/abonnement/ and, where that page sells it, to Dutchy Pro on nightowly.dev/dutchy/pro/. What is said here about Volledig also applies to Pro. This part applies to that subscription; the rest of these terms applies too.
 
-- **What you buy.** Dutchy Volledig, the same as in the app, as a subscription: €14.99 per three months, including VAT. Through the page of a creator whose offer is open, a new subscriber pays €9.99 for the first three months, and €14.99 after that. The payment page shows the price you pay before you pay.
+- **What you buy.** Dutchy Volledig, the same as in the app, as a subscription: €14.99 per three months, including VAT. Through the page of a creator whose offer is open, a new subscriber pays €9.99 for the first three months, and €14.99 after that. Dutchy Pro costs €24.99 per three months, including VAT, and Volledig is in it. The payment page shows the price you pay before you pay.
 - **Payment.** You pay on a secure payment page of RevenueCat, through Stripe. You need an email address, not an account.
-- **Renewal.** The subscription renews automatically for another three months, at €14.99, until you cancel. If the price changes, you are told before it applies and you can cancel before then.
+- **Renewal.** The subscription renews automatically for another period of the same length, at the same regular price, until you cancel. If the price changes, you are told before it applies and you can cancel before then.
 - **Unlocking in the app.** After you pay you get an email with a link. Opened on a phone with the Dutchy app, the link turns Volledig on. Keep the link to yourself: it unlocks Volledig on the phone that opens it first. If the link has expired, the app says so and a new link is sent to the same email address.
 - **Cancelling.** You can cancel at any time, with the link in the email with your receipt, or by email to hallo@nightowly.dev. Cancelling stops the next renewal. You keep Volledig until the end of the period you have paid for. We do not refund the part of a period that has already started, unless the law requires it.
 - **Your right of withdrawal.** As a consumer you may withdraw from the purchase within 14 days, without giving a reason. When you buy, you ask us to make Volledig available at once and you confirm that your right of withdrawal ends once you have opened the link in the app and started using Volledig. Until then you can still withdraw within those 14 days: email hallo@nightowly.dev with the email address you used. We refund the payment and the link stops working.
 - **Refunds.** A web subscription is not a store purchase: Google and Apple are not involved, and a refund goes through us, back to the payment method you used.
 - **Another subscription.** A subscription in Google Play or the App Store is separate. Cancelling one does not cancel the other.
+- **From Volledig to Pro.** Did you take Volledig on this website? Then you change it to Pro with the link in the email with your receipt, where the website sells Pro. Pro starts at once, you pay for Pro right away, and the part of Volledig you have not used yet is refunded.
 - **Who sells it.** night owly, Dutch trade register (KvK) 42238203.
 
 ## What you may do with the app

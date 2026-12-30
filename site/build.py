@@ -121,11 +121,11 @@ def check_web_purchase_url(url: str) -> str:
     return url
 
 
-def web_purchase_form(lang: str, url: str) -> str:
+def web_purchase_form(lang: str, url: str, plan: str = "Volledig") -> str:
     """The one main button of the subscribe page. With a link: a form (GET, so the link is opened as it is, its
     query kept as hidden fields) with the withdrawal consent as a required box, which the browser enforces even
     without scripts. Without: a disabled button."""
-    t = WEB_FORM_TEXT[lang]
+    t = {k: v.replace("Volledig", plan) for k, v in WEB_FORM_TEXT[lang].items()}
     if not url:
         return (
             '<div class="sub-buy">\n'
@@ -434,6 +434,9 @@ def main() -> None:
         if "{{WEB_PURCHASE_FORM}}" in text:
             lang = "nl" if page.relative_to(out).as_posix().startswith("dutchy/nl/") else "en"
             text = text.replace("{{WEB_PURCHASE_FORM}}", web_purchase_form(lang, web_url))
+        if "{{WEB_PRO_FORM}}" in text:
+            lang = "nl" if page.relative_to(out).as_posix().startswith("dutchy/nl/") else "en"
+            text = text.replace("{{WEB_PRO_FORM}}", web_purchase_form(lang, check_web_purchase_url(dutchy_pages.WEB_PRO_URL), "Pro"))
         # Dutchy pages open in the light theme unless the visitor chose the dark one (the switch still works).
         if page.relative_to(out).as_posix().startswith("dutchy/"):
             text = text.replace(DARK_BY_SYSTEM, '"light"').replace("<html ", '<html data-default="light" ', 1) if DARK_BY_SYSTEM in text else text
