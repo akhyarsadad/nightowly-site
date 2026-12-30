@@ -1,6 +1,6 @@
 # Gebruiksvoorwaarden
 
-*Laatst bijgewerkt: 29 december 2026*
+*Laatst bijgewerkt: 30 december 2026*
 
 ## Wie Dutchy aanbiedt
 
@@ -78,7 +78,7 @@ Je kunt Dutchy Volledig ook afsluiten op nightowly.dev/dutchy/nl/abonnement/ en,
 - **Je herroepingsrecht.** Als consument mag je binnen 14 dagen zonder opgave van reden herroepen. Bij de aankoop vraag je ons om Volledig meteen beschikbaar te maken en bevestig je dat je herroepingsrecht eindigt zodra je de link in de app hebt geopend en Volledig gaat gebruiken. Tot dan kun je binnen die 14 dagen nog herroepen: mail hallo@nightowly.dev met het e-mailadres dat je gebruikte. We betalen het bedrag terug en de link werkt niet meer.
 - **Terugbetaling.** Een webabonnement is geen aankoop in een store: Google en Apple zijn er niet bij betrokken, en een terugbetaling loopt via ons, terug naar het betaalmiddel dat je gebruikte.
 - **Ander abonnement.** Een abonnement in Google Play of de App Store staat los hiervan. Het ene opzeggen zegt het andere niet op.
-- **Van Volledig naar Pro.** Nam je Volledig op deze website? Dan wijzig je het naar Pro met de link in de e-mail met je bon, waar de website Pro verkoopt. Pro gaat meteen in, je betaalt Pro direct, en het deel van Volledig dat je nog niet hebt gebruikt krijg je terug.
+- **Van Volledig naar Pro.** Nam je Volledig op deze website? Dan wijzig je het naar Pro met de link in de e-mail met je bon, waar de website Pro verkoopt. Pro gaat meteen in, je betaalt Pro direct, en het deel van Volledig dat je nog niet hebt gebruikt gaat van de prijs af.
 - **Wie verkoopt.** night owly, Kamer van Koophandel (KvK) 42238203.
 
 ## Wat je met de app mag doen

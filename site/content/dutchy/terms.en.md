@@ -1,6 +1,6 @@
 # Terms of Use
 
-*Last updated: 29 December 2026*
+*Last updated: 30 December 2026*
 
 ## Who provides Dutchy
 
@@ -78,7 +78,7 @@ You can also subscribe to Dutchy Volledig on nightowly.dev/dutchy/abonnement/ an
 - **Your right of withdrawal.** As a consumer you may withdraw from the purchase within 14 days, without giving a reason. When you buy, you ask us to make Volledig available at once and you confirm that your right of withdrawal ends once you have opened the link in the app and started using Volledig. Until then you can still withdraw within those 14 days: email hallo@nightowly.dev with the email address you used. We refund the payment and the link stops working.
 - **Refunds.** A web subscription is not a store purchase: Google and Apple are not involved, and a refund goes through us, back to the payment method you used.
 - **Another subscription.** A subscription in Google Play or the App Store is separate. Cancelling one does not cancel the other.
-- **From Volledig to Pro.** Did you take Volledig on this website? Then you change it to Pro with the link in the email with your receipt, where the website sells Pro. Pro starts at once, you pay for Pro right away, and the part of Volledig you have not used yet is refunded.
+- **From Volledig to Pro.** Did you take Volledig on this website? Then you change it to Pro with the link in the email with your receipt, where the website sells Pro. Pro starts at once, you pay for Pro right away, and the part of Volledig you have not used yet is taken off the price.
 - **Who sells it.** night owly, Dutch trade register (KvK) 42238203.
 
 ## What you may do with the app
