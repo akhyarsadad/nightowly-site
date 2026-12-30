@@ -15,11 +15,11 @@ Rules for every session in this repository.
 - `site/dutchy_pages.py` makes the landing page (`site/content/dutchy/landing.html` with its texts in English and Dutch),
   the blog, the RSS feed, and the parts every Dutchy page shares: `{{HEADER}}`, `{{FOOTER}}`, `{{SOON}}`,
   `{{STORES:medium}}`, `{{NEWSLETTER:where}}`. Change the header once, there.
-- `WEB_PRO_URL` there (30 Dec 2026): Dutchy Pro's production payment link; with it `pro/` sells Pro on the web. Only with `APP_12` (the build refuses
-  it otherwise): app 1.2.0 is the first that never sells a second subscription. RevenueCat clicks: the app's `docs/SUBSCRIPTION-SETUP.md` Part H. `abonnement/` then lets people pick Volledig or Pro
+- `WEB_PRO_LINK` there (30 Dec 2026): Dutchy Pro's payment link, in place and off; `APP_12` turns it on (`WEB_PRO_URL`) and `pro/` then sells Pro on the web. Never
+  without `APP_12`: app 1.2.0 is the first that never sells a second subscription. RevenueCat clicks: the app's `docs/SUBSCRIPTION-SETUP.md` Part H. `abonnement/` then lets people pick Volledig or Pro
   (`#pro` opens with Pro picked). Pro costs 24.99, 47.48 and 89.96 for 3, 6 and 12 months on the web (the owner, 30 Dec 2026): `PRO_LENGTHS`, the terms
   and the payment page together.
-- Two switches at the top of that file: `APP_12` on when app 1.2.0 is in the stores (the coupon line); `IPHONE_LIVE` on when
+- Two switches at the top of that file: `APP_12` on when app 1.2.0 is in the stores (the coupon line, and Pro on the web: first the test of Part H); `IPHONE_LIVE` on when
   Apple has approved the app and it is released (every App Store badge becomes a link, and "For Android phones now",
   `{{PHONES}}`, goes from the pages where people pay).
 - The phones show the app of version 1.2.0 already (the owner, 29 Dec 2026: "screenshots needs new"): `site/dutchy/img/v3/`,
@@ -40,7 +40,7 @@ Rules for every session in this repository.
   | Start free (hero, Free card, articles), `data-get` | the app: Google Play on Android; a window with a code to scan on a computer (`#scan`, the code opens `dutchy/?app`, which sends that phone to its store); on an iPhone the 'almost' window, later the App Store |
   | Get Volledig | `abonnement/`: paid on the web, opened in the app |
   | Choose 6 or 12 months (`.ways`, blue) | `abonnement/#lengths`, the lengths marked |
-  | Get Pro, Get Dutchy Pro (Pro part, Owly's characters) | `pro/` (`site/content/dutchy/pro.html`): what Pro is and how to buy it in the app; the web sells Pro once `WEB_PRO_URL` is set |
+  | Get Pro, Get Dutchy Pro (Pro part, Owly's characters) | `pro/` (`site/content/dutchy/pro.html`): what Pro is and how to buy it in the app; the web sells Pro once `APP_12` is on |
   | Got a creator's name or coupon? (one line under the prices, `APP_12`) | `abonnement/#coupon`: the field (`coupon.js`) opens the creator's page `c/?name`; it never names the lower price itself |
   | Give a gift (`.ways`, yellow; "make this prominent") | `cadeau/` |
   A line under each price button says where people pay. Name only prices people

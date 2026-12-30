@@ -1,12 +1,12 @@
 """Dutchy's own page parts, used by build.py: the shared header and footer, the landing page (one source for English
 and Dutch), the newsletter block and the blog. Nothing here is published as a file.
 
-Three switches, to flip when the world changes (then build, look, push):
-  APP_12        True once app version 1.2.0 is in the stores: the coupon line under the prices.
+Two switches, to flip when the world changes (then build, look, push):
+  APP_12        True once app version 1.2.0 is in the stores: the coupon line under the prices, and Dutchy Pro sold on the web (WEB_PRO_LINK).
   IPHONE_LIVE   True once Apple has released Dutchy: the App Store badge becomes a link and the 'soon' words go.
-  WEB_PRO_URL   The production link of Dutchy Pro's payment page: pro/ then sells it. Only with APP_12: older apps sell a store
-                Pro on top of a web Volledig, so the page must not send anybody into two subscriptions.
-A build can try them without a change here: DUTCHY_APP_12=1 DUTCHY_IPHONE_LIVE=1 DUTCHY_WEB_PRO_URL=https://pay.rev.cat/try/ python site/build.py _site
+Pro's payment link works only with APP_12: older apps sell a store Pro on top of a web Volledig, so the page must not send anybody
+into two subscriptions. DUTCHY_WEB_PRO_URL= (empty) builds 1.2.0 without Pro on the web.
+A build can try them without a change here: DUTCHY_APP_12=1 DUTCHY_IPHONE_LIVE=1 python site/build.py _site
 """
 
 import html
@@ -23,7 +23,8 @@ CONTENT = HERE / "content" / "dutchy"
 
 APP_12 = os.environ.get("DUTCHY_APP_12", "") == "1" or False
 IPHONE_LIVE = os.environ.get("DUTCHY_IPHONE_LIVE", "") == "1" or False
-WEB_PRO_URL = os.environ.get("DUTCHY_WEB_PRO_URL", "") or ""
+WEB_PRO_LINK = "https://pay.rev.cat/cigqiqiwoumwacio/"  # RevenueCat, offering web_pro (3, 6 and 12 months), the owner, 30 Dec 2026
+WEB_PRO_URL = os.environ.get("DUTCHY_WEB_PRO_URL", WEB_PRO_LINK if APP_12 else "")
 # Pro on the web for 6 and 12 months (the owner, 30 Dec 2026); 3 months is 24.99, as in the app. The same on the payment page.
 PRO_LENGTHS = [(6, "47.48", "7.91"), (12, "89.96", "7.50")]
 if WEB_PRO_URL and not APP_12:
