@@ -1,6 +1,6 @@
 # Gebruiksvoorwaarden
 
-*Laatst bijgewerkt: 19 december 2026*
+*Laatst bijgewerkt: 30 december 2026*
 
 ## Wie Dutchy aanbiedt
 
@@ -68,7 +68,7 @@ Om de AI voor iedereen werkend en betaalbaar te houden, heeft onze server ook ee
 
 Je kunt Dutchy Volledig ook afsluiten op nightowly.dev/dutchy/nl/abonnement/. Dit deel geldt voor dat abonnement; de rest van deze voorwaarden geldt ook.
 
-- **Wat je koopt.** Dutchy Volledig, hetzelfde als in de app, als abonnement: € 14,99 per drie maanden, inclusief btw. Ben je een nieuwe abonnee, dan kosten je eerste drie maanden € 9,99. De betaalpagina toont de prijs die je betaalt voordat je betaalt.
+- **Wat je koopt.** Dutchy Volledig, hetzelfde als in de app, als abonnement: € 14,99 per drie maanden, inclusief btw. De betaalpagina toont de prijs die je betaalt voordat je betaalt.
 - **Betaling.** Je betaalt op een beveiligde betaalpagina van RevenueCat, via Stripe. Je hebt een e-mailadres nodig, geen account.
 - **Verlengen.** Het abonnement verlengt automatisch met drie maanden, voor € 14,99, tot je opzegt. Verandert de prijs, dan hoor je dat voordat die ingaat en kun je daarvoor opzeggen.
 - **Aanzetten in de app.** Na je betaling krijg je een e-mail met een link. Geopend op een telefoon met de Dutchy-app zet de link Volledig aan. Houd de link voor jezelf: hij zet Volledig aan op de telefoon die hem als eerste opent. Is de link verlopen, dan zegt de app dat en wordt er een nieuwe link naar hetzelfde e-mailadres gestuurd.
