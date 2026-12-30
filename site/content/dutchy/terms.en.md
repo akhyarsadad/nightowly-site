@@ -1,6 +1,6 @@
 # Terms of Use
 
-*Last updated: 19 December 2026*
+*Last updated: 30 December 2026*
 
 ## Who provides Dutchy
 
@@ -68,7 +68,7 @@ To keep the AI working and affordable for everyone, our server also has a daily 
 
 You can also subscribe to Dutchy Volledig on nightowly.dev/dutchy/abonnement/. This part applies to that subscription; the rest of these terms applies too.
 
-- **What you buy.** Dutchy Volledig, the same as in the app, as a subscription: €14.99 per three months, including VAT. If you are a new subscriber, your first three months cost €9.99. The payment page shows the price you pay before you pay.
+- **What you buy.** Dutchy Volledig, the same as in the app, as a subscription: €14.99 per three months, including VAT. The payment page shows the price you pay before you pay.
 - **Payment.** You pay on a secure payment page of RevenueCat, through Stripe. You need an email address, not an account.
 - **Renewal.** The subscription renews automatically for another three months, at €14.99, until you cancel. If the price changes, you are told before it applies and you can cancel before then.
 - **Unlocking in the app.** After you pay you get an email with a link. Opened on a phone with the Dutchy app, the link turns Volledig on. Keep the link to yourself: it unlocks Volledig on the phone that opens it first. If the link has expired, the app says so and a new link is sent to the same email address.
