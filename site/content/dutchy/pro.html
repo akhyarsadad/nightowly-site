@@ -43,7 +43,8 @@
           <h2 id="pro-card-title"><img src="{{D}}img/print/crown.webp" alt="" width="76" height="76">Dutchy Pro</h2>
           <p class="sub-price"><span class="sub-amount">[[€24.99||€&nbsp;24,99]]</span> <span class="sub-per">[[per 3 months||per 3 maanden]]</span></p>
           <!--if webpro-->
-          <p class="sub-then">[[Renews every 3 months. You can cancel any time.||Wordt elke 3 maanden verlengd. Opzeggen kan altijd.]]</p>
+          {{PRO_LENGTHS}}
+          <p class="small">[[You pick the length on the payment page. It renews for the same length, and you can cancel any time.||De lengte kies je op de betaalpagina. Het wordt met dezelfde lengte verlengd en opzeggen kan altijd.]]</p>
           {{WEB_PRO_FORM}}
           <p class="small">{{PHONES}}</p>
           <!--else-->
@@ -98,7 +99,7 @@
   </div>
   <div class="panel"><div class="wrap two">
     <section>
-      <h2>[[You already have Volledig?||Heb je Volledig al?]]</h2>
+      <h2 id="change">[[You already have Volledig?||Heb je Volledig al?]]</h2>
       <p>[[From the store of your phone? In the app, open <em>Jij</em> → <em>Je abonnement</em> and tap <em>Get Dutchy Pro</em>. The store credits the part of Volledig you have not used yet.||Uit de store van je telefoon? Open in de app <em>Jij</em> → <em>Je abonnement</em> en tik op <em>Neem Dutchy Pro</em>. De store verrekent het deel van Volledig dat je nog niet hebt gebruikt.]]</p>
       <!--if webpro--><p>[[Did you take Volledig on this website? Open the link in the e-mail with your receipt and choose <em>Change subscription</em>. Pro starts at once and you get back the part of Volledig you have not used. Don't buy Pro with the button above: you would pay for both.||Heb je Volledig op deze website genomen? Open de link in de e-mail met je bon en kies <em>Change subscription</em>. Pro gaat meteen in en je krijgt het deel van Volledig dat je nog niet hebt gebruikt terug. Koop Pro niet met de knop hierboven: dan betaal je voor allebei.]]</p><!--end-->
       <!--if proapp--><p>[[Did you take Volledig on this website? Stop it there first, with the link in the e-mail with your receipt. Then get Pro in the app, so that you never pay twice.||Heb je Volledig op deze website genomen? Stop het dan eerst daar, met de link in de e-mail met je bon. Neem daarna Pro in de app, zodat je nooit dubbel betaalt.]]</p><!--end-->

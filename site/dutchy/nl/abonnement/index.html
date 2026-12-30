@@ -44,8 +44,8 @@
   <section class="top blue">
     <div class="wrap">
       <div class="top-in">
-        <h1>Abonneer je op Dutchy Volledig</h1>
-        <p class="lead">Alle lessen van A1 tot C2, de oefenexamens en de gesprekken met Owly. Je betaalt op deze pagina en zet het daarna aan in de app. Een account is niet nodig.</p>
+        <h1><!--if webpro-->Abonneer je op Dutchy<!--else-->Abonneer je op Dutchy Volledig<!--end--></h1>
+        <p class="lead"><!--if webpro-->Volledig voor de hele cursus, of Pro met het Nederlands van je werk. Je betaalt op deze pagina en zet het aan in de app. Je hebt geen account nodig.<!--else-->Alle lessen van A1 tot C2, de oefenexamens en de gesprekken met Owly. Je betaalt op deze pagina en zet het daarna aan in de app. Een account is niet nodig.<!--end--></p>
       </div>
       <img class="top-art" src="../../img/print/buy-web.webp" alt="" width="840" height="605" fetchpriority="high">
     </div>
@@ -55,6 +55,14 @@
       <div class="awning" aria-hidden="true"></div>
       <div class="deal">
         <section class="deal-pay" aria-labelledby="sub-card-title">
+          <!--if webpro-->
+          <fieldset class="plans">
+            <legend>Kies je abonnement</legend>
+            <label class="plan"><input type="radio" name="plan" id="plan-volledig" checked><img src="../../img/print/key.webp" alt="" width="76" height="76"><span><b>Dutchy Volledig</b> <small>De hele cursus, A1 tot C2</small></span></label>
+            <label class="plan"><input type="radio" name="plan" id="plan-pro"><img src="../../img/print/crown.webp" alt="" width="76" height="76"><span><b>Dutchy Pro</b> <small>Volledig, plus Nederlands voor je werk</small></span></label>
+          </fieldset>
+          <!--end-->
+          <div class="pane" data-plan="volledig">
           <h2 id="sub-card-title"><img src="../../img/print/key.webp" alt="" width="76" height="76">Dutchy Volledig</h2>
           <p class="sub-price"><span class="sub-amount">€&nbsp;14,99</span> <span class="sub-per">per 3 maanden</span></p>
           <ul class="lengths" id="lengths">
@@ -74,22 +82,39 @@
             </form>
           </details>
           {{WEB_PURCHASE_FORM}}
+          </div>
+          <!--if webpro-->
+          <div class="pane" data-plan="pro">
+            <h2><img src="../../img/print/crown.webp" alt="" width="76" height="76">Dutchy Pro</h2>
+            <p class="sub-price"><span class="sub-amount">€&nbsp;24,99</span> <span class="sub-per">per 3 maanden</span></p>
+            {{PRO_LENGTHS}}
+            <p class="small">De lengte kies je op de betaalpagina. {{PHONES}}</p>
+            <p class="small">Heb je Volledig al? Koop Pro dan niet ook hier. <a href="../pro/#change">Zo stap je over</a>.</p>
+            {{WEB_PRO_FORM}}
+          </div>
+          <!--end-->
         </section>
         <div class="deal-get">
           <h3>Dit krijg je</h3>
-          <ul class="ticks">
+          <ul class="ticks" data-plan="volledig">
             <li>Elk niveau, A1 tot C2</li>
             <li>Elk oefenexamen</li>
             <li>Alle 22 gesprekken met Owly</li>
             <li>5 AI-checks per week op je schrijven en spreken</li>
           </ul>
+          <!--if webpro--><ul class="ticks" data-plan="pro">
+            <li>Alles van Volledig, A1 tot C2</li>
+            <li>Tien werkunits: vergaderen, bellen, een lastige klant</li>
+            <li>Acht vakken, elk met 50 woorden</li>
+            <li>Je werkmails nagekeken voordat je ze stuurt</li>
+          </ul><!--end-->
           <h3>Je abonnement</h3>
           <ul class="ticks">
             <li>Verlengt elke 3, 6 of 12 maanden, zoals je koos</li>
             <li>Altijd opzegbaar</li>
             <li>Prijzen zijn inclusief btw</li>
           </ul>
-          <p class="small other">Heb je Nederlands nodig voor je werk? In <a href="../pro/">Dutchy Pro</a> zit Volledig al, dus kies een van de twee.</p>
+          <!--if webpro--><!--else--><p class="small other">Heb je Nederlands nodig voor je werk? In <a href="../pro/">Dutchy Pro</a> zit Volledig al, dus kies een van de twee.</p><!--end-->
         </div>
       </div>
     </div>
@@ -97,16 +122,17 @@
       <h2>Zo werkt het</h2>
       <ol class="tiles">
         <li><img src="../../img/print/step-pay.webp" alt="" width="468" height="312" loading="lazy"><h3>Betaal</h3><p>Op de beveiligde betaalpagina. Je hebt een e-mailadres nodig, geen account.</p></li>
-        <li><img src="../../img/print/step-mail.webp" alt="" width="468" height="312" loading="lazy"><h3>Je krijgt een e-mail</h3><p>Daarin staat een link die Volledig aanzet. Na een paar minuten niet binnen? Kijk in je spam.</p></li>
-        <li><img src="../../img/print/step-open.webp" alt="" width="468" height="312" loading="lazy"><h3>Open hem op je telefoon</h3><p>Op de telefoon waarop Dutchy staat. Houd de link voor jezelf: hij zet Volledig aan op de telefoon die hem als eerste opent.</p></li>
-        <li><img src="../../img/print/step-key.webp" alt="" width="468" height="312" loading="lazy"><h3>Volledig staat aan</h3><p>Dutchy opent en zegt <em>Gelukt! Volledig staat aan</em>. Alles van A1 tot C2 staat open.</p></li>
+        <li><img src="../../img/print/step-mail.webp" alt="" width="468" height="312" loading="lazy"><h3>Je krijgt een e-mail</h3><p>Daarin staat een link die je abonnement aanzet. Na een paar minuten niet binnen? Kijk in je spam.</p></li>
+        <li><img src="../../img/print/step-open.webp" alt="" width="468" height="312" loading="lazy"><h3>Open hem op je telefoon</h3><p>Installeer eerst Dutchy en tik dan op die telefoon op de link. Houd de link voor jezelf: hij zet je abonnement aan op de telefoon die hem als eerste opent.</p></li>
+        <li><img src="../../img/print/step-key.webp" alt="" width="468" height="312" loading="lazy"><h3>Het staat aan</h3><p>Dutchy opent en zegt <em>Gelukt!</em> Alles van je abonnement staat open.</p></li>
       </ol>
+      {{STORES:subscribe}}
     </section>
   </div>
   <div class="panel"><div class="wrap two">
     <section>
       <h2>Altijd opzegbaar</h2>
-      <p>In de e-mail met je bon staat een link om je abonnement te beheren: zeg daar op of wijzig je kaart. Opzeggen stopt de volgende verlenging. Je houdt Volledig tot het einde van de periode die je hebt betaald. Je kunt ons ook mailen.</p>
+      <p>In de e-mail met je bon staat een link om je abonnement te beheren: zeg daar op of wijzig je kaart. Opzeggen stopt de volgende verlenging. Je houdt je abonnement tot het einde van de periode die je hebt betaald. Je kunt ons ook mailen.</p>
       <p>Heb je een abonnement afgesloten in de Google Play- of App Store-app? Dan beheer je dat daar; het staat niet op deze pagina.</p>
     </section>
     <section>
@@ -120,7 +146,9 @@
   </div></div>
 </main>
 
+{{SOON}}
 {{FOOTER}}
 <script src="../../abonnement/coupon.js"></script>
+<script src="../../news.js" defer></script>
 </body>
 </html>

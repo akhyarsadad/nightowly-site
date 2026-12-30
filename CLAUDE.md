@@ -16,7 +16,9 @@ Rules for every session in this repository.
   the blog, the RSS feed, and the parts every Dutchy page shares: `{{HEADER}}`, `{{FOOTER}}`, `{{SOON}}`,
   `{{STORES:medium}}`, `{{NEWSLETTER:where}}`. Change the header once, there.
 - `WEB_PRO_URL` there (30 Dec 2026): Dutchy Pro's production payment link; with it `pro/` sells Pro on the web. Only with `APP_12` (the build refuses
-  it otherwise): app 1.2.0 is the first that never sells a second subscription. RevenueCat clicks: the app's `docs/SUBSCRIPTION-SETUP.md` Part H.
+  it otherwise): app 1.2.0 is the first that never sells a second subscription. RevenueCat clicks: the app's `docs/SUBSCRIPTION-SETUP.md` Part H. `abonnement/` then lets people pick Volledig or Pro
+  (`#pro` opens with Pro picked). Pro costs 24.99, 47.48 and 89.96 for 3, 6 and 12 months on the web (the owner, 30 Dec 2026): `PRO_LENGTHS`, the terms
+  and the payment page together.
 - Two switches at the top of that file: `APP_12` on when app 1.2.0 is in the stores (the coupon line); `IPHONE_LIVE` on when
   Apple has approved the app and it is released (every App Store badge becomes a link, and "For Android phones now",
   `{{PHONES}}`, goes from the pages where people pay).
@@ -42,7 +44,7 @@ Rules for every session in this repository.
   | Got a creator's name or coupon? (one line under the prices, `APP_12`) | `abonnement/#coupon`: the field (`coupon.js`) opens the creator's page `c/?name`; it never names the lower price itself |
   | Give a gift (`.ways`, yellow; "make this prominent") | `cadeau/` |
   A line under each price button says where people pay. Name only prices people
-  can buy: Pro is sold per 3 months only. The prices stand on the landing page, `abonnement/`, `cadeau/` and `pro/`: change them together.
+  can buy: in the app Pro is sold per 3 months only. The prices stand on the landing page, `abonnement/`, `cadeau/` and `pro/`: change them together.
 - The other Dutchy pages wear the same look (the owner, 29 Dec 2026: "other sub pages arent designed yet"): `site/dutchy/pages.css`,
   a band of one ink with a printed picture of what the page is about (`top-*.webp`, or Owly with the gift), what is for sale
   under the market stall (`.stall` > `.deal`), the steps as printed tiles (`step-*.webp`), questions as `.qa`. Privacy, terms and

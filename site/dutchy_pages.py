@@ -24,6 +24,8 @@ CONTENT = HERE / "content" / "dutchy"
 APP_12 = os.environ.get("DUTCHY_APP_12", "") == "1" or False
 IPHONE_LIVE = os.environ.get("DUTCHY_IPHONE_LIVE", "") == "1" or False
 WEB_PRO_URL = os.environ.get("DUTCHY_WEB_PRO_URL", "") or ""
+# Pro on the web for 6 and 12 months (the owner, 30 Dec 2026); 3 months is 24.99, as in the app. The same on the payment page.
+PRO_LENGTHS = [(6, "47.48", "7.91"), (12, "89.96", "7.50")]
 if WEB_PRO_URL and not APP_12:
     raise SystemExit("WEB_PRO_URL needs APP_12: app 1.2.0 is the first that never sells a second subscription")
 
@@ -212,6 +214,14 @@ def phones(lang: str) -> str:
     return "" if IPHONE_LIVE else pick("[[For Android phones now. On an iPhone, wait until Dutchy is in the App Store.||Nu voor Android-telefoons. Heb je een iPhone? Wacht dan tot Dutchy in de App Store staat.]]", lang)
 
 
+def pro_lengths(lang: str) -> str:
+    """{{PRO_LENGTHS}}: Pro's longer periods, where the web sells it."""
+    money = lambda v: f"€{v}" if lang == "en" else "€&nbsp;" + v.replace(".", ",")
+    month, per = ("months", "a month") if lang == "en" else ("maanden", "per maand")
+    return '<ul class="lengths">' + "".join(
+        f"<li><span>{n} {month} <small>{money(each)} {per}</small></span> <b>{money(total)}</b></li>" for n, total, each in PRO_LENGTHS) + "</ul>"
+
+
 def badges(folder: str, medium: str, lazy: bool = True) -> str:
     """Both store badges: the App Store, then Google Play, everywhere in that order (the owner, 29 Dec 2026: "like before")."""
     d, nl = up(folder, "dutchy"), lang_of(folder) == "nl"
@@ -277,7 +287,7 @@ def two_tongues(name: str, sub: str, lang: str, seo_tags) -> str:
     fill = {
         "{{LANG}}": lang, "{{D}}": d, "{{ROOT}}": up(folder, ""), "{{STARS}}": STARS, "{{APP_STORE}}": APP_STORE,
         "{{SEO}}": seo_tags(folder, lang, html.unescape(title), html.unescape(description), ("dutchy/nl" if lang == "en" else "dutchy") + sub),
-        "{{HEADER}}": header(folder), "{{FOOTER}}": footer(folder), "{{NEWSLETTER}}": newsletter(folder, "home"), "{{SOON}}": soon(lang, folder), "{{PHONES}}": phones(lang),
+        "{{HEADER}}": header(folder), "{{FOOTER}}": footer(folder), "{{NEWSLETTER}}": newsletter(folder, "home"), "{{SOON}}": soon(lang, folder), "{{PHONES}}": phones(lang), "{{PRO_LENGTHS}}": pro_lengths(lang),
         "{{BLOG_LATEST}}": cards(posts()[:3], folder), "{{FAQ_LD}}": faq_ld(text),
         "{{QR}}": f'<img src="{d}img/qr-app-{lang}.svg" alt="" width="132" height="132" loading="lazy">',
         "{{DESCRIPTION}}": html.unescape(description).replace('"', "'"),
@@ -564,6 +574,7 @@ def shared_parts(out: Path) -> None:
         if "{{HEADER}}" not in text and "{{FOOTER}}" not in text:
             continue
         folder = page.parent.relative_to(out).as_posix()
+        text = switch(text).replace("{{PRO_LENGTHS}}", pro_lengths(lang_of(folder)))
         text = text.replace("{{HEADER}}", header(folder)).replace("{{FOOTER}}", footer(folder)).replace("{{SOON}}", soon(lang_of(folder), folder)).replace("{{PHONES}}", phones(lang_of(folder)))
         text = re.sub(r"\{\{STORES:([\w-]+)\}\}", lambda m: badges(folder, m.group(1)), text)
         text = re.sub(r"\{\{NEWSLETTER:([\w-]+)\}\}", lambda m: newsletter(folder, m.group(1)), text)

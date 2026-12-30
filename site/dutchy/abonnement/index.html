@@ -44,8 +44,8 @@
   <section class="top blue">
     <div class="wrap">
       <div class="top-in">
-        <h1>Subscribe to Dutchy Volledig</h1>
-        <p class="lead">Every lesson from A1 to C2, the practice exams and the conversations with Owly. You pay on this page, then unlock it in the app. No account needed.</p>
+        <h1><!--if webpro-->Subscribe to Dutchy<!--else-->Subscribe to Dutchy Volledig<!--end--></h1>
+        <p class="lead"><!--if webpro-->Volledig for the whole course, or Pro with the Dutch of your work. You pay on this page, then unlock it in the app. No account needed.<!--else-->Every lesson from A1 to C2, the practice exams and the conversations with Owly. You pay on this page, then unlock it in the app. No account needed.<!--end--></p>
       </div>
       <img class="top-art" src="../img/print/buy-web.webp" alt="" width="840" height="605" fetchpriority="high">
     </div>
@@ -55,6 +55,14 @@
       <div class="awning" aria-hidden="true"></div>
       <div class="deal">
         <section class="deal-pay" aria-labelledby="sub-card-title">
+          <!--if webpro-->
+          <fieldset class="plans">
+            <legend>Choose your plan</legend>
+            <label class="plan"><input type="radio" name="plan" id="plan-volledig" checked><img src="../img/print/key.webp" alt="" width="76" height="76"><span><b>Dutchy Volledig</b> <small>The whole course, A1 to C2</small></span></label>
+            <label class="plan"><input type="radio" name="plan" id="plan-pro"><img src="../img/print/crown.webp" alt="" width="76" height="76"><span><b>Dutchy Pro</b> <small>Volledig, plus Dutch for work</small></span></label>
+          </fieldset>
+          <!--end-->
+          <div class="pane" data-plan="volledig">
           <h2 id="sub-card-title"><img src="../img/print/key.webp" alt="" width="76" height="76">Dutchy Volledig</h2>
           <p class="sub-price"><span class="sub-amount">€14.99</span> <span class="sub-per">per 3 months</span></p>
           <ul class="lengths" id="lengths">
@@ -74,22 +82,39 @@
             </form>
           </details>
           {{WEB_PURCHASE_FORM}}
+          </div>
+          <!--if webpro-->
+          <div class="pane" data-plan="pro">
+            <h2><img src="../img/print/crown.webp" alt="" width="76" height="76">Dutchy Pro</h2>
+            <p class="sub-price"><span class="sub-amount">€24.99</span> <span class="sub-per">per 3 months</span></p>
+            {{PRO_LENGTHS}}
+            <p class="small">You pick the length on the payment page. {{PHONES}}</p>
+            <p class="small">Already have Volledig? Don't buy Pro here as well. <a href="../pro/#change">Change it like this</a>.</p>
+            {{WEB_PRO_FORM}}
+          </div>
+          <!--end-->
         </section>
         <div class="deal-get">
           <h3>What you get</h3>
-          <ul class="ticks">
+          <ul class="ticks" data-plan="volledig">
             <li>Every level, A1 to C2</li>
             <li>Every practice exam</li>
             <li>All 22 conversations with Owly</li>
             <li>5 AI checks a week on your writing and speaking</li>
           </ul>
+          <!--if webpro--><ul class="ticks" data-plan="pro">
+            <li>Everything in Volledig, A1 to C2</li>
+            <li>Ten work units: meetings, phone calls, a difficult client</li>
+            <li>Eight trades, 50 words for each</li>
+            <li>Your work e-mails checked before you send them</li>
+          </ul><!--end-->
           <h3>Your subscription</h3>
           <ul class="ticks">
             <li>Renews every 3, 6 or 12 months, as you chose</li>
             <li>Cancel any time</li>
             <li>Prices include VAT</li>
           </ul>
-          <p class="small other">Do you need Dutch for work? <a href="../pro/">Dutchy Pro</a> includes Volledig, so choose one of the two.</p>
+          <!--if webpro--><!--else--><p class="small other">Do you need Dutch for work? <a href="../pro/">Dutchy Pro</a> includes Volledig, so choose one of the two.</p><!--end-->
         </div>
       </div>
     </div>
@@ -97,16 +122,17 @@
       <h2>How it works</h2>
       <ol class="tiles">
         <li><img src="../img/print/step-pay.webp" alt="" width="468" height="312" loading="lazy"><h3>Pay</h3><p>On the secure payment page. You need an email address, not an account.</p></li>
-        <li><img src="../img/print/step-mail.webp" alt="" width="468" height="312" loading="lazy"><h3>Get an e-mail</h3><p>It has a link that unlocks Volledig. Not there after a few minutes? Look in your spam folder.</p></li>
-        <li><img src="../img/print/step-open.webp" alt="" width="468" height="312" loading="lazy"><h3>Open it on your phone</h3><p>On the phone where Dutchy is installed. Keep the link to yourself: it unlocks Volledig on the phone that opens it first.</p></li>
-        <li><img src="../img/print/step-key.webp" alt="" width="468" height="312" loading="lazy"><h3>Volledig is on</h3><p>Dutchy opens and says <em>Gelukt! Volledig staat aan</em>. Everything from A1 to C2 is open.</p></li>
+        <li><img src="../img/print/step-mail.webp" alt="" width="468" height="312" loading="lazy"><h3>Get an e-mail</h3><p>It has a link that unlocks your plan. Not there after a few minutes? Look in your spam folder.</p></li>
+        <li><img src="../img/print/step-open.webp" alt="" width="468" height="312" loading="lazy"><h3>Open it on your phone</h3><p>Install Dutchy first, then tap the link on that phone. Keep the link to yourself: it unlocks your plan on the phone that opens it first.</p></li>
+        <li><img src="../img/print/step-key.webp" alt="" width="468" height="312" loading="lazy"><h3>It is on</h3><p>Dutchy opens and says <em>Gelukt!</em> Everything in your plan is open.</p></li>
       </ol>
+      {{STORES:subscribe}}
     </section>
   </div>
   <div class="panel"><div class="wrap two">
     <section>
       <h2>Cancel any time</h2>
-      <p>The e-mail with your receipt has a link to manage your subscription: cancel there, or change your card. Cancelling stops the next renewal. You keep Volledig until the end of the period you paid for. You can also e-mail us.</p>
+      <p>The e-mail with your receipt has a link to manage your subscription: cancel there, or change your card. Cancelling stops the next renewal. You keep your plan until the end of the period you paid for. You can also e-mail us.</p>
       <p>Subscribed through Google Play or the App Store instead? Then you manage that subscription there; it is not on this page.</p>
     </section>
     <section>
@@ -120,7 +146,9 @@
   </div></div>
 </main>
 
+{{SOON}}
 {{FOOTER}}
 <script src="coupon.js"></script>
+<script src="../news.js" defer></script>
 </body>
 </html>

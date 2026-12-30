@@ -28,3 +28,18 @@
 :root[data-theme="dark"] .coupon { --coupon-bad: #ffa59b; }
 .coupon-say { color: var(--coupon-bad); font-weight: 600; }
 .coupon-say:not(:empty) { margin-top: 10px; }
+/* Volledig or Pro (with WEB_PRO_URL): the choice shows that plan's prices, button and list. A browser without :has() shows both. */
+.pane { display: grid; gap: 14px; }
+.plans { display: grid; gap: 10px; min-width: 0; margin: 0 0 14px; padding: 0; border: 0; }
+.plans legend { margin-bottom: 10px; padding: 0; font: 700 1.3125rem/1.2 var(--font-display); }
+.plan { display: grid; grid-template-columns: 28px 40px minmax(0, 1fr); gap: 12px; align-items: center; min-height: 72px; padding: 10px 14px; border: 3px solid var(--control-line); border-radius: 14px; cursor: pointer; }
+.plan img { width: 40px; height: 40px; }
+.plan b { display: block; font: 700 1.1875rem/1.2 var(--font-display); }
+.plan small { color: var(--muted); font-size: 1rem; }
+.plan input { appearance: none; -webkit-appearance: none; display: grid; place-items: center; width: 28px; height: 28px; margin: 0; border: 3px solid var(--ink); border-radius: 50%; background: var(--surface); cursor: pointer; }
+.plan input:checked::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--on-violet); }
+.plan input:checked { background: var(--violet); border-color: var(--violet); }
+.plan:has(:checked) { border-color: var(--violet); }
+.plan:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+.plan input:focus-visible { outline: 0; }
+.sub:has(#plan-pro:checked) [data-plan="volledig"], .sub:not(:has(#plan-pro:checked)) [data-plan="pro"] { display: none; }

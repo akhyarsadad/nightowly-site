@@ -8,6 +8,10 @@
   var input = document.getElementById('coupon-in'), say = document.getElementById('coupon-say')
   var go = form.querySelector('button'), word = go.textContent
 
+  // abonnement/#pro opens with Pro picked.
+  var pro = document.getElementById('plan-pro')
+  if (pro && location.hash === '#pro') pro.checked = true
+
   function openFromLink() {
     if (location.hash !== '#coupon') return
     box.open = true
