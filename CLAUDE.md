@@ -15,7 +15,12 @@ Rules for every session in this repository.
 - `site/dutchy_pages.py` makes the landing page (`site/content/dutchy/landing.html` with its texts in English and Dutch),
   the blog, the RSS feed, and the parts every Dutchy page shares: `{{HEADER}}`, `{{FOOTER}}`, `{{SOON}}`,
   `{{STORES:medium}}`, `{{NEWSLETTER:where}}`. Change the header once, there.
-- Two switches at the top of that file: `APP_12` on when app 1.2.0 is in the stores (the coupon line); `IPHONE_LIVE` on when
+- `WEB_PRO_LINK` there (30 Dec 2026): Dutchy Pro's payment link, in place and off; `WEB_PRO` turns it on (`WEB_PRO_URL`) and `pro/` then sells Pro on the web. Never
+  without `APP_12`: app 1.2.0 is the first that never sells a second subscription. RevenueCat clicks: the app's `docs/SUBSCRIPTION-SETUP.md` Part H. `abonnement/` then lets people pick Volledig or Pro
+  (`#pro` opens with Pro picked). Pro costs 24.99, 47.48 and 89.96 for 3, 6 and 12 months on the web (the owner, 30 Dec 2026): `PRO_LENGTHS`, the terms
+  and the payment page together.
+- Four switches at the top of that file: `APP_12`, on since 1.2.0 is on Google Play (31 Dec 2026); `WEB_PRO` on after the test purchase of Part H (Pro sold on the web);
+  `CREATORS` on when a creator's code or link gives its price (the coupon line and field; until then no code works, so the site does not ask for one); `IPHONE_LIVE` on when
   Apple has approved the app and it is released (every App Store badge becomes a link, and "For Android phones now",
   `{{PHONES}}`, goes from the pages where people pay).
 - The phones show the app of version 1.2.0 already (the owner, 29 Dec 2026: "screenshots needs new"): `site/dutchy/img/v3/`,
@@ -36,10 +41,11 @@ Rules for every session in this repository.
   | Start free (hero, Free card, articles), `data-get` | the app: Google Play on Android; a window with a code to scan on a computer (`#scan`, the code opens `dutchy/?app`, which sends that phone to its store); on an iPhone the 'almost' window, later the App Store |
   | Get Volledig | `abonnement/`: paid on the web, opened in the app |
   | Choose 6 or 12 months (`.ways`, blue) | `abonnement/#lengths`, the lengths marked |
-  | Get Pro, Get Dutchy Pro (Pro part, Owly's characters) | `pro/` (`site/content/dutchy/pro.html`): what Pro is and how to buy it in the app; the web does not sell Pro yet |
+  | Get Pro, Get Dutchy Pro (Pro part, Owly's characters) | `pro/` (`site/content/dutchy/pro.html`): what Pro is and how to buy it in the app; the web sells Pro once `WEB_PRO` is on |
+  | Got a creator's name or coupon? (one line under the prices, `CREATORS`) | `abonnement/#coupon`: the field (`coupon.js`) opens the creator's page `c/?name`; it never names the lower price itself |
   | Give a gift (`.ways`, yellow; "make this prominent") | `cadeau/` |
-  A line under each price button says where people pay. When the web sells Pro, `pro/` gets the pay button. Name only prices people
-  can buy: Pro is sold per 3 months only. The prices stand on the landing page, `abonnement/`, `cadeau/` and `pro/`: change them together.
+  A line under each price button says where people pay. Name only prices people
+  can buy: in the app Pro is sold per 3 months only. The prices stand on the landing page, `abonnement/`, `cadeau/` and `pro/`: change them together.
 - The other Dutchy pages wear the same look (the owner, 29 Dec 2026: "other sub pages arent designed yet"): `site/dutchy/pages.css`,
   a band of one ink with a printed picture of what the page is about (`top-*.webp`, or Owly with the gift), what is for sale
   under the market stall (`.stall` > `.deal`), the steps as printed tiles (`step-*.webp`), questions as `.qa`. Privacy, terms and
@@ -73,7 +79,8 @@ The site follows the system light/dark setting, Dutchy's pages start light; colo
 ## About Dutchy
 
 Dutchy is the owner's Dutch course app (A1 to C2, built on the inburgering A2/B1 and Staatsexamen NT2 I/II exams),
-with Owly the owl as mascot. Free to start; Dutchy Volledig EUR 14.99 per 3 months, Dutchy Pro EUR 24.99. The app lives in `akhyarsadad/dutchy` (develop on a `claude/...` branch, merge to `main` by PR), whose `CLAUDE.md` holds the full
+with Owly the owl as mascot. The first unit is free ("Start free", never "A1 is free"; 29 Dec 2026); Dutchy Volledig EUR 14.99 per 3 months, Dutchy Pro EUR 24.99
+(EUR 9.99 for the first 3 months of Volledig only for a new subscriber with a coupon or through a creator's page, `site/dutchy/c/`; no other page names that amount, only the terms do). The app lives in `akhyarsadad/dutchy` (develop on a `claude/...` branch, merge to `main` by PR), whose `CLAUDE.md` holds the full
 product context. This site's Dutchy privacy and terms copy the app's `src/content/legal.ts`: change both together (the sections
 marked "(website)" exist only here).
 

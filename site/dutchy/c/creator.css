@@ -1,0 +1,6 @@
+/* A creator's page (site/dutchy/c/), on top of pages.css and abonnement.css. */
+.cr h1:focus { outline: none; }
+.cr [data-code] { overflow-wrap: anywhere; }
+.cr .block > * + * { margin-top: 22px; }
+.cr .block a:not([class]) { display: inline-block; padding-block: 10px; }
+@media (min-width: 760px) { .cr .tiles.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

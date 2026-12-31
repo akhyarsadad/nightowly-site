@@ -24,7 +24,7 @@
 <script src="{{ROOT}}assets/site.js"></script>
 <script src="{{D}}news.js" defer></script>
 
-<!-- What the Get Pro buttons open. Pro is sold in the app only, so the one button here is the app, and the steps say where Pro is. -->
+<!-- What the Get Pro buttons open. With WEB_PRO_URL (site/dutchy_pages.py) Pro is paid here; without it the one button is the app, and the steps say where Pro is. -->
 <main id="main" class="pg">
   <section class="top orange">
     <div class="wrap">
@@ -42,9 +42,16 @@
         <section class="deal-pay" aria-labelledby="pro-card-title">
           <h2 id="pro-card-title"><img src="{{D}}img/print/crown.webp" alt="" width="76" height="76">Dutchy Pro</h2>
           <p class="sub-price"><span class="sub-amount">[[€24.99||€&nbsp;24,99]]</span> <span class="sub-per">[[per 3 months||per 3 maanden]]</span></p>
+          <!--if webpro-->
+          {{PRO_LENGTHS}}
+          <p class="small">[[You pick the length on the payment page. It renews for the same length, and you can cancel any time.||De lengte kies je op de betaalpagina. Het wordt met dezelfde lengte verlengd en opzeggen kan altijd.]]</p>
+          {{WEB_PRO_FORM}}
+          <p class="small">{{PHONES}}</p>
+          <!--else-->
           <p class="sub-then">[[Renews every 3 months. You can cancel any time in the store of your phone.||Wordt elke 3 maanden verlengd. Opzeggen kan altijd in de store van je telefoon.]]</p>
           <a class="go" href="{{PLAY:pro}}" data-get>[[Get the app||Download de app]]</a>
           <p class="small">[[You buy Pro in the app. The app itself is free.||Pro koop je in de app. De app zelf is gratis.]] {{PHONES}}</p>
+          <!--end-->
         </section>
         <div class="deal-get">
           <h3>[[What you get||Dit krijg je]]</h3>
@@ -61,11 +68,20 @@
     </div>
     <section class="block">
       <h2>[[How to get Pro||Zo neem je Pro]]</h2>
+      <!--if webpro-->
+      <ol class="tiles three">
+        <li><img src="{{D}}img/print/step-pay.webp" alt="" width="468" height="312" loading="lazy"><h3>[[Pay||Betaal]]</h3><p>[[You need an email address, no account.||Je hebt een e-mailadres nodig, geen account.]]</p></li>
+        <li><img src="{{D}}img/print/step-app.webp" alt="" width="468" height="312" loading="lazy"><h3>[[Get the app||Download de app]]</h3><p>[[Skip this if you already have Dutchy.||Heb je Dutchy al? Sla dit over.]]</p></li>
+        <li><img src="{{D}}img/print/step-mail.webp" alt="" width="468" height="312" loading="lazy"><h3>[[Open the link in our e-mail||Open de link in onze e-mail]]</h3><p>[[On the phone with Dutchy. Pro is on at once.||Op de telefoon met Dutchy. Pro staat meteen aan.]]</p></li>
+      </ol>
+      {{STORES:pro}}
+      <!--else-->
       <ol class="tiles three">
         <li><img src="{{D}}img/print/step-app.webp" alt="" width="468" height="312" loading="lazy"><h3>[[Get the app||Download de app]]</h3><p>[[It is free, and you need no account.||Hij is gratis en je hebt geen account nodig.]]</p></li>
         <li><img src="{{D}}img/print/step-work.webp" alt="" width="468" height="312" loading="lazy"><h3>[[Open the work course||Open de werkcursus]]</h3><p>[[In Dutchy: <em>Leren</em> → <em>Zakelijk</em>.||In Dutchy: <em>Leren</em> → <em>Zakelijk</em>.]]</p></li>
         <li><img src="{{D}}img/print/step-crown.webp" alt="" width="468" height="312" loading="lazy"><h3>[[Choose Dutchy Pro||Kies Dutchy Pro]]</h3><p>[[You pay through the store of your phone, and Pro opens at once.||Je betaalt via de store van je telefoon en Pro gaat meteen open.]]</p></li>
       </ol>
+      <!--end-->
     </section>
     <section class="block trades">
       <h2>[[Pick your trade||Kies je vak]]</h2>
@@ -83,9 +99,11 @@
   </div>
   <div class="panel"><div class="wrap two">
     <section>
-      <h2>[[You already have Volledig?||Heb je Volledig al?]]</h2>
-      <p>[[In the app, open <em>Jij</em> → <em>Je abonnement</em> and tap <em>Get Dutchy Pro</em>. The store credits the part of Volledig you have not used yet.||Open in de app <em>Jij</em> → <em>Je abonnement</em> en tik op <em>Neem Dutchy Pro</em>. De store verrekent het deel van Volledig dat je nog niet hebt gebruikt.]]</p>
-      <p>[[Did you subscribe on this website? Then e-mail us first, so that you don't pay twice: <a href="mailto:hallo@nightowly.dev?subject=Dutchy%20Pro">hallo@nightowly.dev</a>.||Heb je Volledig op deze website genomen? Mail ons dan eerst, zodat je niet dubbel betaalt: <a href="mailto:hallo@nightowly.dev?subject=Dutchy%20Pro">hallo@nightowly.dev</a>.]]</p>
+      <h2 id="change">[[You already have Volledig?||Heb je Volledig al?]]</h2>
+      <p>[[From the store of your phone? In the app, open <em>Jij</em> → <em>Je abonnement</em> and tap <em>Get Dutchy Pro</em>. The store credits the part of Volledig you have not used yet.||Uit de store van je telefoon? Open in de app <em>Jij</em> → <em>Je abonnement</em> en tik op <em>Neem Dutchy Pro</em>. De store verrekent het deel van Volledig dat je nog niet hebt gebruikt.]]</p>
+      <!--if webpro--><p>[[Did you take Volledig on this website? Open the link in the e-mail with your receipt and switch to Dutchy Pro there. Pro starts at once, and the part of Volledig you have not used is taken off the price. Don't buy Pro with the button above: you would pay for both.||Heb je Volledig op deze website genomen? Open de link in de e-mail met je bon en stap daar over op Dutchy Pro. Pro gaat meteen in, en het deel van Volledig dat je nog niet hebt gebruikt gaat van de prijs af. Koop Pro niet met de knop hierboven: dan betaal je voor allebei.]]</p><!--end-->
+      <!--if proapp--><p>[[Did you take Volledig on this website? Stop it there first, with the link in the e-mail with your receipt. Then get Pro in the app, so that you never pay twice.||Heb je Volledig op deze website genomen? Stop het dan eerst daar, met de link in de e-mail met je bon. Neem daarna Pro in de app, zodat je nooit dubbel betaalt.]]</p><!--end-->
+      <!--if app12--><!--else--><p>[[Did you subscribe on this website? Then e-mail us first, so that you don't pay twice: <a href="mailto:hallo@nightowly.dev?subject=Dutchy%20Pro">hallo@nightowly.dev</a>.||Heb je Volledig op deze website genomen? Mail ons dan eerst, zodat je niet dubbel betaalt: <a href="mailto:hallo@nightowly.dev?subject=Dutchy%20Pro">hallo@nightowly.dev</a>.]]</p><!--end-->
     </section>
     <section>
       <h2>[[Good to know||Goed om te weten]]</h2>

@@ -146,7 +146,9 @@ async function look(browser, base, url, kind) {
   // Each price has its own next step (the owner, 29 Dec 2026): free is the app, Volledig is paid here, Pro and a gift have a page.
   if (/^\/dutchy\/(nl\/)?$/.test(url)) {
     const to = await p.evaluate(() => [...document.querySelectorAll('#plans a.go')].map((a) => a.getAttribute('href').replace(/\?.*/, '')))
-    const want = ['https://play.google.com/store/apps/details', 'abonnement/', 'pro/', 'abonnement/#lengths', 'cadeau/']
+    // On an iPhone, once Dutchy is in the App Store (then there is no window left), Start goes there.
+    const store = kind === 'iphone' && !(await p.locator('#soon').count()) ? 'https://apps.apple.com/app/id6843675459' : 'https://play.google.com/store/apps/details'
+    const want = [store, 'abonnement/', 'pro/', 'abonnement/#lengths', 'cadeau/']
     if (to.join() !== want.join()) bad.push('the price buttons go to ' + to.join(', '))
   }
   await c.close()

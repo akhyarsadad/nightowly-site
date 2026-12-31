@@ -16,21 +16,23 @@ Dutchy is een cursus Nederlands die op je eigen apparaat draait. Deze voorwaarde
 
 Dutchy is voor volwassenen (18 jaar en ouder).
 
-Een account is niet nodig: de hele app werkt zonder. Wil je dat wij een back-up van je voortgang bewaren, dan kun je inloggen met Google (of, op een iPhone, met Apple); dat is vrijwillig. Wij bewaren daarbij geen naam of e-mailadres van je, behalve als je op onze website een cadeaucode koopt (zie Cadeaucodes). Je account en de back-ups erbij verwijder je zelf in de app: Instellingen → Account → Account verwijderen. Wat we bewaren, staat in de privacyverklaring.
+Een account is niet nodig: de hele app werkt zonder. Wil je dat wij een back-up van je voortgang bewaren, dan kun je inloggen met Google (of, op een iPhone, met Apple); dat is vrijwillig. Wij bewaren daarbij geen naam of e-mailadres van je, behalve als je op onze website een cadeaucode koopt (zie Cadeaucodes) of je zelf aanmeldt voor onze mailinglijst. Je account en de back-ups erbij verwijder je zelf in de app: Instellingen → Account → Account verwijderen. Wat we bewaren, staat in de privacyverklaring.
 
 ## Wat gratis is
 
-Alle lessen en gesprekken van A1 zijn gratis, en het eerste hoofdstuk van het verhaal, samen met het woordenboek, de zinnengids, de grammaticanaslag, de uitspraakgids, de schrijfhulp en de niveautest. Die blijven gratis.
+De eerste unit van A1 is gratis, met alle lessen erin. Ook gratis zijn het eerste hoofdstuk van het verhaal, het woordenboek, de zinnengids, de grammaticanaslag, de uitspraakgids, de schrijfhulp en de niveautest. Die blijven gratis.
+
+Ben je met Dutchy begonnen toen heel A1 nog gratis was? Dan blijven alle lessen en gesprekken van A1 voor jou gratis. De app herkent dat aan je voortgang, ook als je die op een nieuwe telefoon terugzet uit een back-up.
 
 Er zitten geen advertenties in de app en er is geen versie met advertenties.
 
 ## Het abonnement
 
-Dutchy Volledig kost € 14,99 per drie maanden en geeft toegang tot A2 tot en met C2, de gespreksoefeningen boven A1, alle Spreken-onderwerpen met Owly (één per niveau is gratis), de oefenexamens en het hele verhaal. In andere landen geldt de prijs die de store daar toont.
+Dutchy Volledig kost € 14,99 per drie maanden en geeft toegang tot alle lessen van A1 tot en met C2, alle gespreksoefeningen, alle Spreken-onderwerpen met Owly (één per niveau is gratis), de oefenexamens en het hele verhaal. In andere landen geldt de prijs die de store daar toont.
 
-Dutchy Pro kost € 24,99 per drie maanden, waar het te koop is. Je krijgt alles van Dutchy Volledig en daarbij Dutchy Zakelijk: Nederlands voor je werk. Heb je al Dutchy Volledig, dan stap je over: Pro vervangt Volledig en het deel van Volledig dat je nog niet gebruikt hebt, wordt verrekend. Je betaalt nooit voor allebei. De korting voor je eerste drie maanden geldt alleen voor Dutchy Volledig.
+Dutchy Pro kost € 24,99 per drie maanden, waar het te koop is. Je krijgt alles van Dutchy Volledig en daarbij Dutchy Zakelijk: Nederlands voor je werk. Heb je al Dutchy Volledig, dan stap je over: Pro vervangt Volledig en het deel van Volledig dat je nog niet gebruikt hebt, wordt verrekend. Je betaalt nooit voor allebei. Nam je Volledig op een andere plek dan in de store van deze telefoon? Wijzig of stop het dan eerst daar. De app verkoopt je Pro pas als dat Volledig niet meer wordt verlengd. De korting voor je eerste drie maanden geldt alleen voor Dutchy Volledig.
 
-Neem je voor het eerst een abonnement, dan betaal je voor je eerste drie maanden € 9,99. Dat kan één keer per App Store- of Google Play-account. Daarna betaal je € 14,99 per drie maanden. Je betaalt de eerste keer meteen bij het afsluiten. Er is geen gratis proefperiode. Een promotiecode kan wel een gratis periode geven; wat een code geeft, zie je in de store voordat je hem inwisselt.
+Heb je een geldige coupon, van een creator of uit een e-mail van ons, en neem je voor het eerst een abonnement, dan betaal je voor je eerste drie maanden € 9,99. Dat kan één keer per App Store- of Google Play-account, zolang de coupon geldig is. Daarna betaal je € 14,99 per drie maanden. Zonder coupon betaal je vanaf het begin € 14,99. Wat je betaalt, zie je altijd voordat je bevestigt. Je betaalt de eerste keer meteen bij het afsluiten. Er is geen gratis proefperiode. Een promotiecode kan wel een gratis periode geven; wat een code geeft, zie je in de store voordat je hem inwisselt.
 
 Het abonnement verlengt automatisch met drie maanden, tenzij je minstens 24 uur voor het einde van de lopende periode opzegt. De betaling wordt binnen 24 uur voor de verlenging van je account afgeschreven.
 
@@ -66,16 +68,17 @@ Om de AI voor iedereen werkend en betaalbaar te houden, heeft onze server ook ee
 
 ## Webabonnement (website)
 
-Je kunt Dutchy Volledig ook afsluiten op nightowly.dev/dutchy/nl/abonnement/. Dit deel geldt voor dat abonnement; de rest van deze voorwaarden geldt ook.
+Je kunt Dutchy Volledig ook afsluiten op nightowly.dev/dutchy/nl/abonnement/ en, waar die pagina het verkoopt, Dutchy Pro op nightowly.dev/dutchy/nl/pro/. Wat hier over Volledig staat, geldt ook voor Pro. Dit deel geldt voor dat abonnement; de rest van deze voorwaarden geldt ook.
 
-- **Wat je koopt.** Dutchy Volledig, hetzelfde als in de app, als abonnement: € 14,99 per drie maanden, inclusief btw. De betaalpagina toont de prijs die je betaalt voordat je betaalt.
+- **Wat je koopt.** Dutchy Volledig, hetzelfde als in de app, als abonnement: € 14,99 per drie maanden, inclusief btw. Via de pagina van een creator met een open aanbieding betaalt een nieuwe abonnee € 9,99 voor de eerste drie maanden en daarna € 14,99.<!--if webpro--> Dutchy Pro kost € 24,99 per drie maanden, € 47,48 per zes maanden of € 89,96 per twaalf maanden, inclusief btw, en Volledig zit erin.<!--end--> De betaalpagina toont de prijs die je betaalt voordat je betaalt.
 - **Betaling.** Je betaalt op een beveiligde betaalpagina van RevenueCat, via Stripe. Je hebt een e-mailadres nodig, geen account.
-- **Verlengen.** Het abonnement verlengt automatisch met drie maanden, voor € 14,99, tot je opzegt. Verandert de prijs, dan hoor je dat voordat die ingaat en kun je daarvoor opzeggen.
+- **Verlengen.** Het abonnement verlengt automatisch met een even lange periode, voor dezelfde gewone prijs, tot je opzegt. Verandert de prijs, dan hoor je dat voordat die ingaat en kun je daarvoor opzeggen.
 - **Aanzetten in de app.** Na je betaling krijg je een e-mail met een link. Geopend op een telefoon met de Dutchy-app zet de link Volledig aan. Houd de link voor jezelf: hij zet Volledig aan op de telefoon die hem als eerste opent. Is de link verlopen, dan zegt de app dat en wordt er een nieuwe link naar hetzelfde e-mailadres gestuurd.
 - **Opzeggen.** Je kunt altijd opzeggen, met de link in de e-mail met je bon, of per e-mail aan hallo@nightowly.dev. Opzeggen stopt de volgende verlenging. Je houdt Volledig tot het einde van de periode die je hebt betaald. Het deel van een periode dat al is begonnen betalen we niet terug, tenzij de wet dat eist.
 - **Je herroepingsrecht.** Als consument mag je binnen 14 dagen zonder opgave van reden herroepen. Bij de aankoop vraag je ons om Volledig meteen beschikbaar te maken en bevestig je dat je herroepingsrecht eindigt zodra je de link in de app hebt geopend en Volledig gaat gebruiken. Tot dan kun je binnen die 14 dagen nog herroepen: mail hallo@nightowly.dev met het e-mailadres dat je gebruikte. We betalen het bedrag terug en de link werkt niet meer.
 - **Terugbetaling.** Een webabonnement is geen aankoop in een store: Google en Apple zijn er niet bij betrokken, en een terugbetaling loopt via ons, terug naar het betaalmiddel dat je gebruikte.
 - **Ander abonnement.** Een abonnement in Google Play of de App Store staat los hiervan. Het ene opzeggen zegt het andere niet op.
+- **Van Volledig naar Pro.** Nam je Volledig op deze website? Dan wijzig je het naar Pro met de link in de e-mail met je bon, waar de website Pro verkoopt. Pro gaat meteen in, je betaalt Pro direct, en het deel van Volledig dat je nog niet hebt gebruikt gaat van de prijs af.
 - **Wie verkoopt.** night owly, Kamer van Koophandel (KvK) 42238203.
 
 ## Wat je met de app mag doen
