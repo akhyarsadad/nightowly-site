@@ -1,12 +1,14 @@
 """Dutchy's own page parts, used by build.py: the shared header and footer, the landing page (one source for English
 and Dutch), the newsletter block and the blog. Nothing here is published as a file.
 
-Two switches, to flip when the world changes (then build, look, push):
-  APP_12        True once app version 1.2.0 is in the stores: the coupon line under the prices, and Dutchy Pro sold on the web (WEB_PRO_LINK).
+Four switches, to flip when the world changes (then build, look, push):
+  APP_12        True since app version 1.2.0 is in the stores (30 Dec 2026).
+  WEB_PRO       True once a test purchase through WEB_PRO_LINK opened Dutchy Pro in the app: Pro is then sold on the web too.
+  CREATORS      True once a creator's code or link works (CREATOR_CODES and the prices behind it): the coupon line and field.
   IPHONE_LIVE   True once Apple has released Dutchy: the App Store badge becomes a link and the 'soon' words go.
 Pro's payment link works only with APP_12: older apps sell a store Pro on top of a web Volledig, so the page must not send anybody
-into two subscriptions. DUTCHY_WEB_PRO_URL= (empty) builds 1.2.0 without Pro on the web.
-A build can try them without a change here: DUTCHY_APP_12=1 DUTCHY_IPHONE_LIVE=1 python site/build.py _site
+into two subscriptions.
+A build can try them without a change here: DUTCHY_WEB_PRO=1 DUTCHY_CREATORS=1 DUTCHY_IPHONE_LIVE=1 python site/build.py _site
 """
 
 import html
@@ -21,10 +23,12 @@ import markdown
 HERE = Path(__file__).resolve().parent
 CONTENT = HERE / "content" / "dutchy"
 
-APP_12 = os.environ.get("DUTCHY_APP_12", "") == "1" or False
+APP_12 = os.environ.get("DUTCHY_APP_12", "1") == "1"  # live on Google Play since 30 Dec 2026
 IPHONE_LIVE = os.environ.get("DUTCHY_IPHONE_LIVE", "") == "1" or False
 WEB_PRO_LINK = "https://pay.rev.cat/cigqiqiwoumwacio/"  # RevenueCat, offering web_pro (3, 6 and 12 months), the owner, 30 Dec 2026
-WEB_PRO_URL = os.environ.get("DUTCHY_WEB_PRO_URL", WEB_PRO_LINK if APP_12 else "")
+WEB_PRO = os.environ.get("DUTCHY_WEB_PRO", "") == "1" or False
+CREATORS = os.environ.get("DUTCHY_CREATORS", "") == "1" or False
+WEB_PRO_URL = os.environ.get("DUTCHY_WEB_PRO_URL", WEB_PRO_LINK if APP_12 and WEB_PRO else "")
 # Pro on the web for 6 and 12 months (the owner, 30 Dec 2026); 3 months is 24.99, as in the app. The same on the payment page.
 PRO_LENGTHS = [(6, "47.48", "7.91"), (12, "89.96", "7.50")]
 if WEB_PRO_URL and not APP_12:
@@ -255,7 +259,7 @@ def pick(text: str, lang: str) -> str:
 
 def switch(text: str) -> str:
     """<!--if NAME-->…<!--else-->…<!--end--> for the switches above; no block inside a block."""
-    flags = {"app12": APP_12, "iphone": IPHONE_LIVE, "webpro": bool(WEB_PRO_URL), "proapp": APP_12 and not WEB_PRO_URL}
+    flags = {"app12": APP_12, "iphone": IPHONE_LIVE, "webpro": bool(WEB_PRO_URL), "proapp": APP_12 and not WEB_PRO_URL, "creators": APP_12 and CREATORS}
 
     def part(m: re.Match) -> str:
         yes, _, no = m.group(2).partition("<!--else-->")

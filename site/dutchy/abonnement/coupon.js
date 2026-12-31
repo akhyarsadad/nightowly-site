@@ -4,13 +4,16 @@
 (function () {
   'use strict'
   var API = 'https://dutchy-ai.akhyarsadad.workers.dev/v1/creator?code='
-  var box = document.getElementById('coupon'), form = box.querySelector('form')
-  var input = document.getElementById('coupon-in'), say = document.getElementById('coupon-say')
-  var go = form.querySelector('button'), word = go.textContent
-
   // abonnement/#pro opens with Pro picked.
   var pro = document.getElementById('plan-pro')
   if (pro && location.hash === '#pro') pro.checked = true
+
+  // The field stands on the page only while creators have an offer (CREATORS in site/dutchy_pages.py).
+  var box = document.getElementById('coupon')
+  if (!box) return
+  var form = box.querySelector('form')
+  var input = document.getElementById('coupon-in'), say = document.getElementById('coupon-say')
+  var go = form.querySelector('button'), word = go.textContent
 
   function openFromLink() {
     if (location.hash !== '#coupon') return

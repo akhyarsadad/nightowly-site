@@ -322,7 +322,7 @@ def render(page: dict) -> str:
     depth = len(out.split("/"))
     root = "../" * depth
     text = (ROOT / page["source"]).read_text(encoding="utf-8")
-    text = link_bare_addresses(text)
+    text = link_bare_addresses(dutchy_pages.switch(text))
     body = markdown.markdown(
         text,
         extensions=["tables", "toc", "sane_lists"],
