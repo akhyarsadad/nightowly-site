@@ -240,11 +240,11 @@ def badges(folder: str, medium: str, lazy: bool = True) -> str:
 
 # ---------------------------------------------------------------- the landing page
 
-# The app of version 1.2.0, on the site since 29 Dec 2026 (the owner: "screenshots needs new"), before the stores have it.
+# The app of build 526461 (1.2.0 with the old Dutch tiles). The page's own drawings keep their houses (the owner, 1 Jan 2027).
 SHOTS = [
-    ("img/v3/{lang}-leren.webp", "The course: units with their lessons, one after the other", "De cursus: units met hun lessen, een voor een"),
-    ("img/v3/{lang}-vandaag.webp", "Today: a street with a house per task, and one Start button", "Vandaag: een straat met een huis per taak, en één Start-knop"),
-    ("img/v3/{lang}-examen.webp", "Exam: a stamp for each part, and the days you have left", "Examen: een postzegel per onderdeel, en de dagen die je nog hebt"),
+    ("img/v4/{lang}-leren.webp", "The course: units with their lessons, one after the other", "De cursus: units met hun lessen, een voor een"),
+    ("img/v4/{lang}-vandaag.webp", "Today: a wall with a tile per task, painted once the task is done, and one Start button", "Vandaag: een muur met een tegel per taak, beschilderd zodra de taak klaar is, en één Start-knop"),
+    ("img/v4/{lang}-examen.webp", "Exam: a stamp for each part, and the days you have left", "Examen: een postzegel per onderdeel, en de dagen die je nog hebt"),
 ]
 STARS = "".join(
     f'<i style="left:{x}%;top:{y}%;--i:{i}"></i>'
