@@ -1,12 +1,12 @@
 # Privacy Statement
 
-*Last updated: <!--if stats-->1 January 2027<!--else-->29 December 2026<!--end-->*
+*Last updated: 1 January 2027*
 
 ## The short version
 
 Dutchy has no adverts, needs no account (you can sign in with Google or Apple, for a backup), and does not track you across other apps or websites. Your progress, notes and word lists live on your own device. What the app sends: usage statistics including screen recordings with all text hidden, without your name, but only if you say yes (below; you can turn them off again in Settings at any time), the purchase check under Payments, a bare tally of the introduction screens (see Usage statistics), your user code to our server when you buy and on screens with AI, what you post on the feedback board and your answer to the thumbs question after a lesson (see Sending feedback), your phone’s speech recognition when that works online, your backup to our server if you sign in, and, only when you use AI and agreed to it, your answers to the AI service (see AI check and Owly).
 
-Buying a gift code and asking for our newsletter on our website are separate from the app: see Gift codes (website) and Newsletter (website).<!--if stats--> So are the visitor statistics of our website, which run only after your yes: see Visitor statistics (website).<!--end-->
+Buying a gift code, asking for our newsletter and playing the games on our website are separate from the app: see Gift codes (website), Newsletter (website) and Games (website).<!--if stats--> So are the visitor statistics of our website, which run only after your yes: see Visitor statistics (website).<!--end-->
 
 Two things deserve an honest explanation, and they are below: speech recognition does not always happen on your device, and the app sends usage statistics to PostHog.
 
@@ -171,6 +171,18 @@ Why, and on what basis (GDPR): your consent. You can take it back at any time wi
 
 How long: until you unsubscribe. Then we delete your address from the list right away. If you never press the button in our first email, we delete it by itself within 31 days.
 
+## Games (website)
+
+This is about the games on nightowly.dev/dutchy/games and their scoreboard. You play without a name, and then nothing is sent to us.
+
+If you put yourself on the scoreboard, everyone can see the name you type and your points. Use a nickname, not your full name. What we keep: that name, your best score per game, when you last played, and a scrambled form of a random code that your browser keeps (so that the name stays yours).
+
+Who handles it: **Cloudflare**, which runs our server, as under AI check and Owly. For one day our server also keeps a scrambled form of your network address, to stop abuse.
+
+Why, and on what basis (GDPR): your consent, which you give by pressing “Put me on the board”. You can take it back at any time: email us the name and we remove it. We may hide a name that is rude.
+
+How long: until you ask us to remove it, or until you have not played for a year.
+
 <!--if stats-->## Visitor statistics (website)
 
 This is about the Dutchy pages on nightowly.dev. It is separate from the app.
@@ -179,7 +191,7 @@ Only if you say yes in the bar at the bottom of the page do we use Google Analyt
 
 What Google Analytics then gets: which Dutchy pages you open and when, how far you scroll, which page or website you came from, the kind of device, browser and language, your country and city, and whether you press a button to a store, to a payment page or to the newsletter. Never what you type, such as your email address, and never your name or a gift code; the page that shows a gift code has no Google Analytics at all.
 
-The cookies: `_ga` and one whose name starts with `_ga_`. They hold a random number that recognises your browser on a next visit, for at most 13 months.
+The cookies: `_ga` and one whose name starts with `_ga_`. They hold a random number that recognises your browser on a next visit, for at most two years (some browsers delete them sooner).
 
 Who handles it: **Google** (Google Ireland Limited, Ireland; Google may process data in the United States) as our processor. Google says it uses the IP address of visitors from the EU only to work out a rough location and does not store it. We have turned off the advertising features. More from Google: https://support.google.com/analytics/answer/12017362
 

@@ -3,7 +3,8 @@ Called by dutchy_pages.write_all. Every question stands in the page itself (sear
 read them all); site/dutchy/practice/practice.js shows them one at a time.
 
 The data comes from the app (akhyarsadad/dutchy): level.json from src/engine/placement.ts, knm.json from the free KNM PDF,
-common-nouns.json from the top 1000, and dutchy/de-het/nouns.txt from the course and the word list (noun|d or h|English|plural)."""
+common-nouns.json from the top 1000, games.json (the nouns from the course of A1 to B1, the
+sentences made for the game) and dutchy/de-het/nouns.txt from the course and the word list (noun|d or h|English|plural)."""
 
 import html
 import json
@@ -52,6 +53,7 @@ def more(here: str) -> str:
 
 
 CARDS = [
+    ("games", "Dutch games", "De or het, and kick the verb. With a scoreboard.", "cover-games"),
     ("level-test", "Dutch level test", "A1 to C2, in about 5 minutes. With listening.", "cover-dutch-b1-exam"),
     ("knm-test", "KNM practice test", "16 questions in Dutch, explained in English.", "cover-knm-exam"),
     ("de-het", "De or het?", "Type a noun and see its article.", "cover-de-or-het"),
@@ -156,22 +158,101 @@ def de_het(play, D) -> tuple:
     return ("de-het", "De or het? Check any Dutch noun (free)", f"Type a Dutch or English noun and see if it takes de or het, with its meaning and plural. More than {count} nouns, free, no account. With five rules that help.", main, "cover-de-or-het", "The words de and het in a Dutch street")
 
 
+# The games: slug, name on the page, the scoreboard's name for it (worker/src/scores.ts in the app's repo), its line on the list.
+GAMES = [
+    ("de-het", "De or het?", "de-het", "Send each word through its own door."),
+    ("kick-the-verb", "Kick the verb", "kick", "Some words kick the verb to the end. Others don't."),
+]
+
+
+def game_list(play, D) -> tuple:
+    rows = "".join(f'<li><a class="gm-card" href="{f}/"><div class="gm-pic" data-gm="{g}"></div><div><h2>{t}</h2><p>{p}</p><span class="go">Play</span></div></a></li>' for f, t, g, p in GAMES)
+    main = f"""  <section class="wrap block pr-hub"><h1>Dutch games</h1>
+    <p class="lead">One minute each, in three levels. Get on the scoreboard. Free, and you don't need an account.</p>
+    <ul class="gm-list">{rows}</ul></section>
+  {more('games')}"""
+    return ("games", "Dutch games online: de or het, and word order (free)", "Free games for learning Dutch: choose de or het, and kick the verb to the end of the sentence. Three levels and a weekly scoreboard. No account needed.", main, "cover-games", "A green boot kicks the Dutch word ben, which refuses to move")
+
+
+def game_page(slug: str, lead: str, ask: str, medium: str, rest: str, play) -> str:
+    """One game: its start screen stands in the page, games.js plays it in the same place."""
+    _, name, key, _ = next(g for g in GAMES if g[0] == slug)
+    G = load("games")["kicks" if key == "kick" else "nouns"]
+    data = json.dumps(G, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    title = name if name.endswith("?") else name + "."
+    levels = "".join(f'<button type="button"><b>{l}</b>{p} points<br>an answer</button>' for l, p in (("A1", 10), ("A2", 20), ("B1", 30)))
+    return f"""  <section class="gm" id="game" data-game="{key}" data-title="{title}" data-privacy="../../privacy/#games-website" aria-label="{name}">
+    <div class="gm-start">
+      <div class="gm-pic" data-gm="{key}"></div>
+      <h1>{name}</h1><p class="lead">{lead}</p>
+      <div class="gm-levels" role="group" aria-label="Level">{levels}</div>
+      <button type="button" class="go gm-go">Play</button>
+      <p class="gm-mid"><button type="button" class="lk gm-see">See the scoreboard</button></p>
+      <noscript><p>The game needs JavaScript. The rules below work without it.</p></noscript>
+    </div>
+  </section>
+  <script type="application/json" id="game-data">{data}</script>
+  {rest}
+  <section class="wrap"><div class="gm-get"><p>{ask}</p><a class="go quiet" data-get href="{play(medium)}">Start free</a></div></section>
+  <section class="wrap block pr-more" aria-labelledby="more-h"><h2 id="more-h">Play and practise more</h2><ul>{"".join(f'<li><a class="lk" href="../{f}/">{t}</a></li>' for f, t, _, _ in GAMES if f != slug)}{"".join(f'<li><a class="lk" href="../../{f}/">{"De or het checker" if f == "de-het" else t}</a></li>' for f, t, _, _ in CARDS if f != "games")}</ul></section>"""
+
+
+def game_de_het(play, D) -> tuple:
+    rest = f"""<section class="panel" aria-labelledby="rules-h"><div class="wrap">
+    <h2 id="rules-h">How to guess right</h2>
+    <ul>
+      <li>Not sure? Say <b>de</b>: most nouns take it.</li>
+      <li>Small words with <b>-je</b> take <b>het</b>: <span lang="nl">het meisje</span>.</li>
+      <li>Words with <b>-heid</b>, <b>-teit</b> and <b>-tie</b> take <b>de</b>: <span lang="nl">de gezondheid</span>.</li>
+      <li>In a long word the last part decides: <span lang="nl">het huis, het ziekenhuis</span>.</li>
+    </ul>
+    <p><a href="../../de-het/">Look up any noun in the de or het checker</a></p>
+  </div></section>"""
+    main = game_page("de-het", "A word walks in. Which door is right? Three wrong and the round ends.", "In Dutchy you learn every noun with its article, and hear it.", "game_de_het", rest, play)
+    return ("games/de-het", "De or het game: play online with a scoreboard (free)", "Play de or het: ten Dutch nouns, two doors, three lives. Levels A1, A2 and B1, with the rule after each mistake and a weekly scoreboard. Free, no account.", main, "cover-de-het-game", "The Dutch word huis stands between a blue door, de, and a yellow door, het")
+
+
+def game_kick(play, D) -> tuple:
+    def rows(k):
+        seen, out = set(), []
+        for rows_ in load("games")["kicks"].values():
+            for pre, link, sub, verb, rest, kick, en in rows_:
+                if kick == k and link not in seen:
+                    seen.add(link)
+                    words = [pre, f"<b>{link}</b>", sub, rest, f"<b>{verb}</b>"] if kick else [pre, f"<b>{link}</b>", sub, f"<b>{verb}</b>", rest]
+                    out.append(f'<li><span lang="nl">{" ".join(w for w in words if w)}.</span> <small>{e(en)}</small></li>')
+        return "".join(out)
+    rest = f"""<section class="wrap block" aria-labelledby="rules-h">
+    <h2 id="rules-h">Which words kick the verb?</h2>
+    <div class="gm-table"><div><h3>These kick it to the end</h3><ul>{rows(1)}</ul></div><div><h3>These leave it alone</h3><ul>{rows(0)}</ul></div></div>
+    <p class="next-row"><a class="lk" href="../../blog/dutch-word-order/">Dutch word order, explained</a></p>
+  </section>"""
+    main = game_page("kick-the-verb", "“Omdat” kicks the verb to the end. “Want” doesn't. Kick it or leave it? Three wrong and the round ends.", "In Dutchy you practise word order in every unit, step by step.", "game_kick", rest, play)
+    return ("games/kick-the-verb", "Kick the verb: a Dutch word order game (free)", "Does the verb go to the end? Kick it or leave it after omdat, want, als, dat and more. Levels A1, A2 and B1, with a weekly scoreboard. Free, no account.", main, "cover-kick-the-verb", "A green boot kicks the Dutch word ben, which refuses to move")
+
+
 def hub(D) -> tuple:
     rows = "".join(f'<li class="read"><a href="../{f}/"><img src="{D}img/print/{img}.webp" alt="" width="1200" height="630"><h2>{t}</h2><p>{p}</p></a></li>' for f, t, p, img in CARDS)
     main = f"""  <section class="wrap block pr-hub"><h1>Free Dutch practice</h1>
     <p class="lead">Tests and tools for people who are learning Dutch. Free, and you don't need an account.</p>
     <ul class="reads all">{rows}</ul></section>"""
-    return ("practice", "Free Dutch practice: level test, KNM test, de or het", "Free Dutch practice online: find your level, try a KNM practice test explained in English, and check if a noun takes de or het. No account needed.", main, "cover-dutch-b1-exam", "A signpost at a fork in a cycle path: Inburgering one way, Staatsexamen the other")
+    return ("practice", "Free Dutch practice: level test, KNM test, games", "Free Dutch practice online: find your level, try a KNM practice test explained in English, and check if a noun takes de or het. No account needed.", main, "cover-dutch-b1-exam", "A signpost at a fork in a cycle path: Inburgering one way, Staatsexamen the other")
 
 
 def pages(page, crumbs, newsletter, play, seo_tags) -> dict:
     out = {}
-    for slug, title, description, main, image, alt in (hub("../"), level_test(play, "../"), knm_test(play, "../"), de_het(play, "../")):
+    quizzes = [hub("../"), level_test(play, "../"), knm_test(play, "../"), de_het(play, "../")]
+    games = [game_list(play, "../"), game_de_het(play, "../../"), game_kick(play, "../../")]
+    for slug, title, description, main, image, alt in quizzes + games:
         folder = f"dutchy/{slug}"
-        name = {"practice": "Free practice"}.get(slug) or next(t for f, t, _, _ in CARDS if f == slug)
-        trail = [("Dutchy", "dutchy/")] + ([] if slug == "practice" else [("Free practice", "dutchy/practice/")]) + [(name, folder + "/")]
-        ld = [{"@type": "WebPage" if slug == "practice" else "LearningResource", "name": title, "description": description, "url": "{{SITE_URL}}/" + folder + "/",
+        play_it = slug.startswith("games/")
+        name = {"practice": "Free practice"}.get(slug) or next(t for f, t, *_ in ([(f"games/{g[0]}", g[1]) for g in GAMES] + CARDS) if f == slug)
+        trail = [("Dutchy", "dutchy/")] + ([] if slug == "practice" else [("Free practice", "dutchy/practice/")]) + ([("Dutch games", "dutchy/games/")] if play_it else []) + [(name, folder + "/")]
+        ld = [{"@type": "WebPage" if slug in ("practice", "games") else ["Game", "LearningResource"] if play_it else "LearningResource", "name": title, "description": description, "url": "{{SITE_URL}}/" + folder + "/",
                "inLanguage": "en", "isAccessibleForFree": True, "publisher": {"@id": "{{SITE_URL}}/#organization"}}, crumbs(*trail)]
+        css, js = ("pages.css", "practice/practice.css"), "practice/practice.js"
+        if slug.startswith("games"):
+            css, js = css + ("games/games.css",), ("games/scenes.js",) + (("games/owly.js", "games/games.js") if play_it else ())
         out[folder] = page(folder, title, description, main + "\n  " + newsletter(folder, "practice"), ld, seo_tags, image=f"dutchy/img/print/{image}.jpg", alt=alt,
-                           css=("pages.css", "practice/practice.css"), cls="pg", js="practice/practice.js")
+                           css=css, cls="pg", js=js)
     return out

@@ -1,7 +1,8 @@
 /* Visitor statistics with Google Analytics, on every Dutchy page except the one with a gift code. Nothing is loaded from
    Google, and no cookie is set, before the visitor says yes in the bar (#stats, made by stats() in site/dutchy_pages.py).
-   The answer is kept in this browser; "Cookies" in the footer opens the bar again. No advertising features, and an
-   address goes out without what stands behind the ?, except the utm_ words of our own links. */
+   The answer is kept in this browser; "Cookies" in the footer opens the bar again. No advertising features.
+   Google's script takes the page's whole address, so never put anything private behind a ? on a page that has this bar: the
+   container starts by itself and a page_location of our own comes too late (seen with the real script, 1 Jan 2027). */
 (function () {
   'use strict'
   var KEY = 'dutchy-stats', d = document, bar = d.getElementById('stats'), id = bar.getAttribute('data-id')
@@ -10,16 +11,6 @@
 
   function gtag() { window.dataLayer.push(arguments) }
 
-  // ?s= (a payment), ?mila (a creator) and # stay here.
-  function clean(address) {
-    try {
-      var u = new URL(address), keep = new URLSearchParams()
-      if (u.origin !== location.origin) return u.origin + u.pathname
-      u.searchParams.forEach(function (v, k) { if (/^utm_[a-z_]+$/.test(k)) keep.append(k, v) })
-      return u.origin + u.pathname + (String(keep) ? '?' + keep : '')
-    } catch (e) { return '' }
-  }
-
   function start() {
     window['ga-disable-' + id] = false
     if (on) return
@@ -27,13 +18,7 @@
     window.dataLayer = window.dataLayer || []
     gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' })
     gtag('js', new Date())
-    var how = {
-      page_location: clean(location.href), page_referrer: d.referrer ? clean(d.referrer) : '',
-      allow_google_signals: false, allow_ad_personalization_signals: false,
-      cookie_expires: 395 * 24 * 3600, cookie_flags: 'SameSite=Lax;Secure'
-    }
-    gtag('set', how) // a newer Google container starts by itself and may not wait for 'config'
-    gtag('config', id, how)
+    gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false })
     var s = d.createElement('script')
     s.async = true
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id

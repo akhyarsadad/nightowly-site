@@ -177,7 +177,7 @@ server.listen(0, async () => {
     }
     await c.close()
   }
-  // Google Analytics: nothing from Google before a yes, a yes counts without what stands behind the ?, a no takes the cookies away.
+  // Google Analytics: nothing from Google before a yes, a no takes the cookies away.
   const withStats = pages.filter((u) => /id="stats"/.test(fs.readFileSync(path.join(ROOT, u, 'index.html'), 'utf8')))
   if (withStats.length) {
     for (const u of pages.filter((u) => u.startsWith('/dutchy/'))) if (withStats.includes(u) === /cadeau\/klaar/.test(u)) found.push(`${u}: ${withStats.includes(u) ? 'has the statistics beside a gift code' : 'has no cookie bar'}`)
@@ -185,7 +185,7 @@ server.listen(0, async () => {
       const c = await browser.newContext({ viewport: { width, height: 760 } }), p = await c.newPage(), google = [], say = (t) => found.push(`${u} (statistics, ${width}): ${t}`)
       p.on('pageerror', (e) => say('script error: ' + e.message))
       await p.route((x) => x.origin !== base, (r) => { if (/google/.test(r.request().url())) google.push(r.request().url()); return r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }) })
-      await p.goto(base + u + '?s=secret&utm_source=tiktok#x')
+      await p.goto(base + u + '?utm_source=tiktok')
       if (await p.locator('#stats').isVisible()) say('the bar stands over the first screen at once')
       await p.mouse.wheel(0, 300)
       await p.locator('#stats').waitFor({ timeout: 3000 }).catch(() => say('the bar does not come'))
@@ -197,7 +197,7 @@ server.listen(0, async () => {
       await p.waitForFunction(() => window.dataLayer, null, { timeout: 3000 }).catch(() => {})
       const sent = await p.evaluate(() => JSON.stringify((window.dataLayer || []).map((a) => [...a])))
       if (!google.some((x) => /gtag\/js\?id=G-/.test(x))) say('a yes does not load Google Analytics')
-      if (!/utm_source=tiktok/.test(sent) || /secret/.test(sent)) say('the address that goes out is wrong: ' + sent)
+      if (!/"default",\{"ad_storage":"denied","ad_user_data":"denied","ad_personalization":"denied"/.test(sent.slice(0, 120))) say('the advertising features are not off first: ' + sent)
       if (u !== '/dutchy/abonnement/') {
         await p.evaluate(() => { const a = document.querySelector('[data-get]'); a.addEventListener('click', (e) => e.preventDefault()); a.click() })
         if (!/"start_free",\{"placement":"hero"\}/.test(await p.evaluate(() => JSON.stringify(window.dataLayer.map((a) => [...a]))))) say('Start free is not counted')
