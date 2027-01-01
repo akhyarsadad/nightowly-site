@@ -88,6 +88,8 @@ h1, h2, h3 { font-weight: 700; }
 .site-footer :is(a, span) { color: #fff; }
 .site-footer nav a { justify-content: flex-start; }
 .site-footer nav a, .site-footer span a { text-decoration-color: rgb(255 255 255 / .6); }
+.site-footer nav button { min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: #fff; font: inherit; text-decoration: underline rgb(255 255 255 / .6); text-underline-offset: inherit; cursor: pointer; }
+.site-footer nav button[hidden] { display: none; }
 .site-footer :focus-visible { outline-color: #ffd257; }
 
 .nav a.nav-buy { font-weight: 700; }
@@ -150,6 +152,18 @@ button.lk { padding: 0; border: 0; background: none; font: inherit; font-weight:
 .soon form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: 22px; }
 .soon .x { min-height: 44px; }
 .scan img { display: block; width: 200px; height: 200px; margin: 18px 0 16px; }
+
+/* ---- may we count your visit? (stats.js) ---- */
+.stats { position: fixed; z-index: 30; inset: auto 12px calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; max-width: 760px; margin-inline: auto; padding: 14px 16px; border: 3px solid var(--print-ink); border-radius: 16px; background: var(--surface); color: var(--ink); font-size: 1rem; line-height: 1.4; }
+.stats[hidden] { display: none; }
+.stats p { flex: 1 1 300px; margin: 0; }
+.stats a { color: inherit; }
+.stats div { display: flex; flex: 1 0 200px; gap: 10px; }
+.stats button { flex: 1; min-height: 46px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 12px; background: transparent; color: var(--ink); font: 700 1.0625rem/1 var(--font-display); cursor: pointer; }
+.stats button:hover { background: var(--ink); color: var(--surface); }
+@media (min-width: 720px) { .stats div { flex: 0 0 210px; } }
+:root[data-theme="dark"] .stats { border-color: var(--control-line); }
+@media print { .stats { display: none; } }
 
 /* ---- the forms and small boxes on the other pages ---- */
 .button { justify-content: center; border-radius: 14px; font-family: var(--font-display); font-weight: 700; font-size: 1.1875rem; }

@@ -126,6 +126,7 @@
 @media (min-width: 900px) {
   .toc-s { display: none; }
   .toc-l { display: block; max-height: calc(100vh - 56px); overflow-y: auto; }
+  .toc-l a { padding-block: 4px; }
   .toc-l p { margin-bottom: 8px; font: 700 1.1875rem/1.2 var(--font-display); }
 }
 @media (max-width: 899px) { .toc-short { display: none; } }

@@ -8,7 +8,9 @@ Four switches, to flip when the world changes (then build, look, push):
   IPHONE_LIVE   True once Apple has released Dutchy: the App Store badge becomes a link and the 'soon' words go.
 Pro's payment link works only with APP_12: older apps sell a store Pro on top of a web Volledig, so the page must not send anybody
 into two subscriptions.
-A build can try them without a change here: DUTCHY_WEB_PRO=1 DUTCHY_CREATORS=1 DUTCHY_IPHONE_LIVE=1 python site/build.py _site
+  GA_ID         Google Analytics: the measurement ID (G-...) of the site's web stream. Empty: no statistics, no cookie bar and no
+                word about them in the privacy statement.
+A build can try them without a change here: DUTCHY_WEB_PRO=1 DUTCHY_CREATORS=1 DUTCHY_IPHONE_LIVE=1 DUTCHY_GA_ID=G-TEST123456 python site/build.py _site
 """
 
 import html
@@ -35,6 +37,10 @@ WEB_PRO_URL = os.environ.get("DUTCHY_WEB_PRO_URL", WEB_PRO_LINK if APP_12 and WE
 PRO_LENGTHS = [(6, "47.48", "7.91"), (12, "89.96", "7.50")]
 if WEB_PRO_URL and not APP_12:
     raise SystemExit("WEB_PRO_URL needs APP_12: app 1.2.0 is the first that never sells a second subscription")
+
+GA_ID = os.environ.get("DUTCHY_GA_ID", "G-L3EHN89KZN")  # public: it stands in every page (its container is GTM-W9ZX44W2; the owner, 1 Jan 2027)
+if GA_ID and not re.fullmatch(r"G-[A-Z0-9]{6,14}", GA_ID):
+    raise SystemExit(f"GA_ID must be a measurement ID like G-AB12CD34EF (got {GA_ID!r})")
 
 API = "https://dutchy-ai.akhyarsadad.workers.dev"
 APP_STORE = "https://apps.apple.com/app/id6843675459"
@@ -106,12 +112,40 @@ def header(folder: str) -> str:
 </header>"""
 
 
+# The question before any statistics: No and Yes weigh the same, as in the app. stats.js shows the bar and does the rest.
+STATS = {
+    "en": dict(label="Cookies", ask="May we count your visit? With your yes, Google Analytics sets cookies and shows us which pages help. No ads.", more="Read more",
+               link="#visitor-statistics-website", no="No", yes="Yes"),
+    "nl": dict(label="Cookies", ask="Mogen we je bezoek meetellen? Na je ja plaatst Google Analytics cookies en zien we welke pagina's helpen. Geen advertenties.", more="Lees meer",
+               link="#bezoekcijfers-website", no="Nee", yes="Ja"),
+}
+
+
+def stats(folder: str) -> str:
+    """The cookie bar and its script, under the footer. Not on the page that shows a gift code: that code is worth money, and no
+    other company's script runs beside it."""
+    if not GA_ID or folder.endswith("cadeau/klaar"):
+        return ""
+    lang = lang_of(folder)
+    t = STATS[lang]
+    privacy = up(folder, ("dutchy/nl" if lang == "nl" else "dutchy") + "/privacy") + t["link"]
+    return f"""
+<section class="stats" id="stats" data-id="{GA_ID}" aria-label="{t['label']}" hidden>
+  <p>{t['ask']} <a href="{privacy}">{t['more']}</a></p>
+  <div><button type="button" value="no">{t['no']}</button><button type="button" value="yes">{t['yes']}</button></div>
+</section>
+<script src="{up(folder, 'dutchy')}stats.js" defer></script>"""
+
+
 def footer(folder: str) -> str:
     lang = lang_of(folder)
     w, home = WORDS[lang], "dutchy/nl" if lang == "nl" else "dutchy"
     links = [(home + "/pro", "Dutchy Pro"), (home + "/privacy", w["privacy"]), (home + "/terms", w["terms"]), (home + "/support", w["support"]),
              (home + "/feedback", w["feedback"]), (home + "/cadeau", w["gift"]), ("dutchy/practice", w["practice"]), ("dutchy/knm-pdf", w["pdf"]), ("dutchy/blog", "Blog")]
     items = "\n".join(f'      <a href="{up(folder, f)}">{t}</a>' for f, t in links)
+    bar = stats(folder)
+    if bar:
+        items += f'\n      <button type="button" data-stats hidden>{STATS[lang]["label"]}</button>'
     return f"""<footer class="site-footer">
   <div class="wrap">
     <span>{w['by']} <a href="{up(folder, '')}" lang="en">night owly</a></span>
@@ -119,7 +153,7 @@ def footer(folder: str) -> str:
 {items}
     </nav>
   </div>
-</footer>"""
+</footer>{bar}"""
 
 
 # ---------------------------------------------------------------- the newsletter
@@ -262,7 +296,7 @@ def pick(text: str, lang: str) -> str:
 
 def switch(text: str) -> str:
     """<!--if NAME-->…<!--else-->…<!--end--> for the switches above; no block inside a block."""
-    flags = {"app12": APP_12, "iphone": IPHONE_LIVE, "webpro": bool(WEB_PRO_URL), "proapp": APP_12 and not WEB_PRO_URL, "creators": APP_12 and CREATORS}
+    flags = {"app12": APP_12, "iphone": IPHONE_LIVE, "webpro": bool(WEB_PRO_URL), "proapp": APP_12 and not WEB_PRO_URL, "creators": APP_12 and CREATORS, "stats": bool(GA_ID)}
 
     def part(m: re.Match) -> str:
         yes, _, no = m.group(2).partition("<!--else-->")

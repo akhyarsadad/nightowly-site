@@ -6,7 +6,7 @@
 
 Dutchy heeft geen advertenties, vraagt geen account (inloggen met Google of Apple kan, voor een back-up), en volgt je niet in andere apps of op andere websites. Je voortgang, je aantekeningen en je woordenlijsten staan op je eigen apparaat. Wat de app verstuurt: gebruiksstatistieken met schermopnames waarin alle tekst is afgeschermd, zonder je naam, maar alleen als je daar ja op zegt (hieronder; altijd weer uit te zetten in Instellingen), de aankoopcontrole onder Betalingen, een kale telling van de introductieschermen (zie Gebruiksstatistieken), je gebruikerscode naar onze server bij een aankoop en bij schermen met AI, wat je zelf op het feedbackbord plaatst en je antwoord op de duimvraag na een les (zie Feedback sturen), de spraakherkenning van je telefoon als die online werkt, je back-up naar onze server als je inlogt, en, alleen als je AI gebruikt en daar akkoord op gaf, je antwoorden naar de AI-dienst (zie AI-beoordeling en Owly).
 
-Een cadeaucode kopen, onze nieuwsbrief aanvragen en de spelletjes spelen op onze website staan los van de app: zie Cadeaucodes (website), Nieuwsbrief (website) en Spelletjes (website).
+Een cadeaucode kopen, onze nieuwsbrief aanvragen en de spelletjes spelen op onze website staan los van de app: zie Cadeaucodes (website), Nieuwsbrief (website) en Spelletjes (website).<!--if stats--> Dat geldt ook voor de bezoekcijfers van onze website, die alleen na je ja lopen: zie Bezoekcijfers (website).<!--end-->
 
 Twee dingen verdienen een eerlijke uitleg, en die staan hieronder: spraakherkenning gebeurt niet altijd op je toestel, en de app stuurt gebruiksstatistieken naar PostHog.
 
@@ -183,9 +183,25 @@ Waarom, en op welke grondslag (AVG): jouw toestemming, die je geeft met de knop 
 
 Hoe lang: tot je ons vraagt hem weg te halen, of tot je een jaar niet hebt gespeeld.
 
-## Cookies en tracking
+<!--if stats-->## Bezoekcijfers (website)
 
-Dutchy plaatst geen cookies en bevat geen advertentie- of trackingcode: niemand volgt je via Dutchy in andere apps of op andere websites. De gebruiksstatistieken hierboven bewaren, alleen na je ja, hun willekeurige installatienummer en hun wachtrij in de opslag van de app, alleen voor onze eigen cijfers. De lessen zitten in de app zelf; de app haalt ze niet van internet. Het netwerkverkeer is: de aankoopcontrole onder Betalingen (na een aankoop, herstel of wijziging van je abonnement gaat je gebruikerscode ook naar onze eigen server), de gebruiksstatistieken als die aan staan, de kale telling van de introductieschermen (zie Gebruiksstatistieken), het feedbackbord en de duimvraag na een les (zie Feedback sturen), de spraakherkenning van je telefoon als die online werkt, de AI-functies als je die gebruikt (met de stem van Owly, zie AI-beoordeling en Owly; een scherm met AI en de pagina Jij → AI-gebruik vragen onze server ook vooraf of de AI beschikbaar is en wat je nog mag gebruiken; daarbij gaat alleen je gebruikerscode mee, geen tekst van jou), het inloggen en je back-up als je inlogt, en de stemmen voor A2 tot en met C2 als je die downloadt (zie Voorlezen).
+Dit gaat over de pagina’s van Dutchy op nightowly.dev. Het staat los van de app.
+
+Alleen als je ja zegt in de balk onderaan de pagina, tellen we bezoeken met Google Analytics. Daarvoor, en na een nee, wordt er niets van Google geladen en geen cookie geplaatst.
+
+Wat Google Analytics dan krijgt: welke pagina’s van Dutchy je opent en wanneer, hoe ver je scrolt, van welke pagina of website je kwam, het soort apparaat, de browser en de taal, je land en stad, en of je op een knop naar een store, een betaalpagina of de nieuwsbrief drukt. Nooit wat je typt, zoals je e-mailadres, en nooit je naam of een cadeaucode; op de pagina die een cadeaucode toont, staat helemaal geen Google Analytics.
+
+De cookies: `_ga` en een waarvan de naam begint met `_ga_`. Er staat een willekeurig nummer in dat je browser bij een volgend bezoek herkent, hooguit twee jaar lang (sommige browsers wissen ze eerder).
+
+Wie het verwerkt: **Google** (Google Ireland Limited, Ierland; Google kan gegevens in de Verenigde Staten verwerken), als onze verwerker. Google zegt dat het het IP-adres van bezoekers uit de EU alleen gebruikt om een grove locatie te bepalen en het niet bewaart. De advertentiefuncties hebben we uitgezet. Meer bij Google: https://support.google.com/analytics/answer/12017362
+
+Hoe lang: gegevens over losse bezoeken blijven hooguit 14 maanden bewaard; daarna zijn er alleen nog totalen.
+
+Waarom, en op welke grondslag (AVG): om te zien welke pagina’s mensen helpen, met jouw toestemming (artikel 6 lid 1 onder a, en artikel 11.7a van de Telecommunicatiewet). Je trekt die net zo makkelijk in als je haar gaf: druk op Cookies onderaan een pagina van Dutchy en kies Nee. De cookies worden dan verwijderd en er wordt niets meer verstuurd. Je antwoord zelf blijft in je browser staan, zodat we het niet opnieuw vragen.
+
+<!--end-->## Cookies en tracking
+
+<!--if stats-->Dit deel gaat over de app; voor onze website: zie Bezoekcijfers (website). <!--end-->Dutchy plaatst geen cookies en bevat geen advertentie- of trackingcode: niemand volgt je via Dutchy in andere apps of op andere websites. De gebruiksstatistieken hierboven bewaren, alleen na je ja, hun willekeurige installatienummer en hun wachtrij in de opslag van de app, alleen voor onze eigen cijfers. De lessen zitten in de app zelf; de app haalt ze niet van internet. Het netwerkverkeer is: de aankoopcontrole onder Betalingen (na een aankoop, herstel of wijziging van je abonnement gaat je gebruikerscode ook naar onze eigen server), de gebruiksstatistieken als die aan staan, de kale telling van de introductieschermen (zie Gebruiksstatistieken), het feedbackbord en de duimvraag na een les (zie Feedback sturen), de spraakherkenning van je telefoon als die online werkt, de AI-functies als je die gebruikt (met de stem van Owly, zie AI-beoordeling en Owly; een scherm met AI en de pagina Jij → AI-gebruik vragen onze server ook vooraf of de AI beschikbaar is en wat je nog mag gebruiken; daarbij gaat alleen je gebruikerscode mee, geen tekst van jou), het inloggen en je back-up als je inlogt, en de stemmen voor A2 tot en met C2 als je die downloadt (zie Voorlezen).
 
 In plaats van een cookiemelding vraagt de app op het eerste scherm of je de statistieken wilt delen. Ja en nee wegen even zwaar; zonder ja wordt er niets opgeslagen of verstuurd.
 
