@@ -53,6 +53,10 @@ Rules for every session in this repository.
   page of Dutchy starts from these; test the gift's thank-you page with `?s=cs_test_...` and a mocked `/v1/gift/session`.
 - A blog post is one file in `site/content/dutchy/blog/`: front matter, then Markdown. Every fact about an exam, a price
   or a rule links to its source, with the day it was checked; no source, no claim. Never "real questions": practice questions.
+- Free practice pages (1 Jan 2027, to win searchers as rival StroopTaal does): `practice/` lists `level-test/`, `knm-test/` and `de-het/`, all made by
+  `site/practice_pages.py`; `site/dutchy/practice/practice.js` runs them, nothing is stored or sent. Their data comes from the app (named at the top of that
+  file): change it there first. Each Start button has its own `utm_medium` (`level_test`, `knm_test`, `de_het`) in Play Console. KNM amounts change every 1 January:
+  check `knm.json`, the KNM article and the PDF then. Every deploy also tells Bing (IndexNow) which pages there are.
 - The look: three inks (orange #e25c33, yellow #f8b829, Delft blue #2042a4) on cream #f8ecd4, printed with dots and grain;
   big flat areas; no gradients, no numbered circles, no thin line icons in pale circles. **Owly is never printed or
   redrawn.** `node tools/print/bake.cjs` prints the drawings of `tools/print/art.cjs` into `site/dutchy/img/print/`;

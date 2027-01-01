@@ -32,7 +32,7 @@ The questions are practical. Not *who was the first king*, but *you are ill, wha
 
 ## Ten questions to try
 
-We wrote these. They are practice questions, not questions from the exam. Read the Dutch, choose, then tap for the answer.
+We wrote these. They are practice questions, not questions from the exam. Want to click instead of read? Take the [free KNM practice test](../../knm-test/). Read the Dutch, choose, then tap for the answer.
 
 <details markdown="1"><summary><span lang="nl">Je bent ziek en kunt niet werken. Wat doe je?</span><span lang="nl">A. Je haalt eerst een briefje bij de huisarts.<br>B. Je meldt je ziek bij je werkgever.<br>C. Je doet niets als het één dag is.</span></summary>
 

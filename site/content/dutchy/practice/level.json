@@ -1,0 +1,290 @@
+{
+ "q": [
+  {
+   "level": "A1",
+   "q": "Waar ___ jij vandaan?",
+   "options": [
+    "kom",
+    "komt",
+    "komen"
+   ],
+   "answer": 0
+  },
+  {
+   "level": "A1",
+   "q": "___ huis is groot.",
+   "options": [
+    "De",
+    "Het",
+    "Een de"
+   ],
+   "answer": 1
+  },
+  {
+   "level": "A1",
+   "q": "Wat hoor je?",
+   "options": [
+    "Ik werk in Utrecht.",
+    "Ik wil naar Utrecht.",
+    "Ik woon in Utrecht."
+   ],
+   "answer": 2,
+   "audio": "Ik woon in Utrecht.",
+   "clip": "a1.mp3"
+  },
+  {
+   "level": "A1",
+   "q": "Hoe laat is \"half acht\"?",
+   "options": [
+    "7:30",
+    "8:00",
+    "8:30"
+   ],
+   "answer": 0
+  },
+  {
+   "level": "A1",
+   "q": "Ik heb ___ auto.",
+   "options": [
+    "geen een",
+    "geen",
+    "niet"
+   ],
+   "answer": 1
+  },
+  {
+   "level": "A2",
+   "q": "Ik heb gisteren hard ___.",
+   "options": [
+    "werkte",
+    "werken",
+    "gewerkt"
+   ],
+   "answer": 2
+  },
+  {
+   "level": "A2",
+   "q": "Zij ___ vanochtend naar Utrecht gegaan.",
+   "options": [
+    "is",
+    "heeft",
+    "was"
+   ],
+   "answer": 0
+  },
+  {
+   "level": "A2",
+   "q": "Hoe laat vertrekt de trein?",
+   "options": [
+    "9:45",
+    "9:15",
+    "8:45"
+   ],
+   "answer": 1,
+   "audio": "De trein vertrekt om kwart over negen.",
+   "clip": "a2.mp3"
+  },
+  {
+   "level": "A2",
+   "q": "Ik eet niets, ___ ik geen honger heb.",
+   "options": [
+    "dus",
+    "want",
+    "omdat"
+   ],
+   "answer": 2
+  },
+  {
+   "level": "A2",
+   "q": "Amsterdam is ___ dan Utrecht.",
+   "options": [
+    "duurder",
+    "het duurst",
+    "duur"
+   ],
+   "answer": 0
+  },
+  {
+   "level": "B1",
+   "q": "De nieuwe wet ___ in januari ingevoerd.",
+   "options": [
+    "is worden",
+    "wordt",
+    "heeft"
+   ],
+   "answer": 1
+  },
+  {
+   "level": "B1",
+   "q": "Ik weet niet ___ hij morgen komt.",
+   "options": [
+    "als",
+    "dat",
+    "of"
+   ],
+   "answer": 2
+  },
+  {
+   "level": "B1",
+   "q": "Wat is er aan de hand?",
+   "options": [
+    "Er rijden vanavond geen treinen tussen Utrecht en Amersfoort.",
+    "De treinen naar Amersfoort zijn vanavond vol.",
+    "Er rijden vanavond extra treinen."
+   ],
+   "answer": 0,
+   "audio": "Vanwege werkzaamheden rijden er vanavond geen treinen tussen Utrecht en Amersfoort.",
+   "clip": "b1.mp3"
+  },
+  {
+   "level": "B1",
+   "q": "Ik bel je om een afspraak ___.",
+   "options": [
+    "maken",
+    "te maken",
+    "gemaakt"
+   ],
+   "answer": 1
+  },
+  {
+   "level": "B1",
+   "q": "Als ik meer tijd ___, zou ik vaker sporten.",
+   "options": [
+    "heb",
+    "hebben",
+    "had"
+   ],
+   "answer": 2
+  },
+  {
+   "level": "B2",
+   "q": "\"Hij zou het geld hebben aangenomen\" betekent:",
+   "options": [
+    "Het wordt beweerd",
+    "Hij wilde het aannemen",
+    "Het is bewezen"
+   ],
+   "answer": 0
+  },
+  {
+   "level": "B2",
+   "q": "Welk woord past: \"Er is een sterke ___ tussen slaap en concentratie.\"",
+   "options": [
+    "samenstelling",
+    "samenhang",
+    "samenkomst"
+   ],
+   "answer": 1
+  },
+  {
+   "level": "B2",
+   "q": "Wat bedoelt de spreker?",
+   "options": [
+    "De cijfers zijn slecht.",
+    "De cijfers zijn beter dan verwacht, dus geen zorgen.",
+    "De cijfers lijken goed, maar we moeten oppassen."
+   ],
+   "answer": 2,
+   "audio": "Hoewel de cijfers er op het eerste gezicht gunstig uitzien, is enige voorzichtigheid geboden.",
+   "clip": "b2.mp3"
+  },
+  {
+   "level": "B2",
+   "q": "Het rapport, ___ conclusies veel stof deden opwaaien, werd ingetrokken.",
+   "options": [
+    "waarvan de",
+    "wiens",
+    "dat de"
+   ],
+   "answer": 0
+  },
+  {
+   "level": "B2",
+   "q": "Welk woord past: \"De gemeente heeft het besluit ___ na protesten van bewoners.\"",
+   "options": [
+    "hersteld",
+    "herroepen",
+    "herhaald"
+   ],
+   "answer": 1
+  },
+  {
+   "level": "C1",
+   "q": "\"Onverminderd het bepaalde in lid 2\" betekent:",
+   "options": [
+    "In plaats van lid 2",
+    "Behalve lid 2",
+    "Zonder afbreuk te doen aan lid 2"
+   ],
+   "answer": 2
+  },
+  {
+   "level": "C1",
+   "q": "Wat betekent \"de kool en de geit sparen\"?",
+   "options": [
+    "Beide partijen tevreden willen houden",
+    "Vegetarisch eten",
+    "Zuinig leven"
+   ],
+   "answer": 0
+  },
+  {
+   "level": "C1",
+   "q": "Wat betekent \"iets op de lange baan schuiven\"?",
+   "options": [
+    "Iets snel regelen",
+    "Iets uitstellen",
+    "Iets aan een ander overlaten"
+   ],
+   "answer": 1
+  },
+  {
+   "level": "C1",
+   "q": "\"De maatregel schiet zijn doel voorbij\" betekent:",
+   "options": [
+    "Hij is te laat ingevoerd",
+    "Hij werkt beter dan verwacht",
+    "Hij bereikt niet wat de bedoeling was"
+   ],
+   "answer": 2
+  },
+  {
+   "level": "C2",
+   "q": "Een collega zegt over iemand: \"Hij is in elk geval altijd op tijd.\" Dat impliceert:",
+   "options": [
+    "Dat er weinig anders te prijzen valt",
+    "Grote waardering",
+    "Dat hij te vroeg komt"
+   ],
+   "answer": 0
+  },
+  {
+   "level": "C2",
+   "q": "Wat drukt \"Dat is niet bepaald een succes te noemen\" uit?",
+   "options": [
+    "Het was een groot succes",
+    "Het was eerder een mislukking",
+    "Het succes is nog onzeker"
+   ],
+   "answer": 1
+  },
+  {
+   "level": "C2",
+   "q": "Welke zin is het meest formeel?",
+   "options": [
+    "Daar gaan we zo even voor zitten.",
+    "We gaan er snel mee aan de slag.",
+    "Wij zullen hier spoedig zorg voor dragen."
+   ],
+   "answer": 2
+  }
+ ],
+ "fail": {
+  "A1": 2,
+  "A2": 2,
+  "B1": 2,
+  "B2": 2,
+  "C1": 2,
+  "C2": 2
+ }
+}

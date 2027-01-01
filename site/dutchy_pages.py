@@ -20,6 +20,8 @@ from pathlib import Path
 
 import markdown
 
+import practice_pages
+
 HERE = Path(__file__).resolve().parent
 CONTENT = HERE / "content" / "dutchy"
 
@@ -50,14 +52,14 @@ THEME_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path
 WORDS = {
     "en": dict(how="How it works", prices="Prices", faq="FAQ", support="Support", other="Nederlands", other_lang="nl",
                dark="Switch to the dark theme", light="Switch to the light theme", by="Dutchy by", privacy="Privacy statement",
-               terms="Terms of use", feedback="Feedback", gift="Give a gift", pdf="Free KNM PDF", footer="Footer"),
+               terms="Terms of use", feedback="Feedback", gift="Give a gift", pdf="Free KNM PDF", practice="Free practice", footer="Footer"),
     "nl": dict(how="Zo werkt het", prices="Prijzen", faq="Vragen", support="Support", other="English", other_lang="en",
                dark="Schakel over naar het donkere thema", light="Schakel over naar het lichte thema", by="Dutchy van",
                privacy="Privacyverklaring", terms="Gebruiksvoorwaarden", feedback="Feedback", gift="Cadeau geven",
-               pdf="Gratis KNM-pdf", footer="Voettekst"),
+               pdf="Gratis KNM-pdf", practice="Gratis oefenen", footer="Voettekst"),
 }
 # English pages with no Dutch twin: the language switch goes to the Dutch home page.
-ONLY_EN = ("dutchy/knm-pdf", "dutchy/blog", "dutchy/c")
+ONLY_EN = ("dutchy/practice", "dutchy/level-test", "dutchy/knm-test", "dutchy/de-het", "dutchy/knm-pdf", "dutchy/blog", "dutchy/c")
 
 
 def up(folder: str, target: str) -> str:
@@ -93,6 +95,7 @@ def header(folder: str) -> str:
     <nav class="nav" aria-label="Dutchy" id="site-nav">
       <a href="{h}#how">{w['how']}</a>
       <a href="{h}#plans">{w['prices']}</a>
+      <a href="{up(folder, 'dutchy/practice')}"{here('dutchy/practice')}>{w['practice']}</a>
       <a href="{up(folder, 'dutchy/blog')}"{blog}>Blog</a>
       <a href="{h}#faq">{w['faq']}</a>
       <a href="{up(folder, home + '/support')}"{here(home + '/support')}>{w['support']}</a>
@@ -107,7 +110,7 @@ def footer(folder: str) -> str:
     lang = lang_of(folder)
     w, home = WORDS[lang], "dutchy/nl" if lang == "nl" else "dutchy"
     links = [(home + "/pro", "Dutchy Pro"), (home + "/privacy", w["privacy"]), (home + "/terms", w["terms"]), (home + "/support", w["support"]),
-             (home + "/feedback", w["feedback"]), (home + "/cadeau", w["gift"]), ("dutchy/knm-pdf", w["pdf"]), ("dutchy/blog", "Blog")]
+             (home + "/feedback", w["feedback"]), (home + "/cadeau", w["gift"]), ("dutchy/practice", w["practice"]), ("dutchy/knm-pdf", w["pdf"]), ("dutchy/blog", "Blog")]
     items = "\n".join(f'      <a href="{up(folder, f)}">{t}</a>' for f, t in links)
     return f"""<footer class="site-footer">
   <div class="wrap">
@@ -397,7 +400,7 @@ ARTICLE = """<!doctype html>
 <link rel="stylesheet" href="{root}assets/site.css">
 <link rel="stylesheet" href="{d}dutchy.css">
 <link rel="stylesheet" href="{d}news.css">
-<link rel="stylesheet" href="{d}blog/blog.css">
+{css}
 <link rel="alternate" type="application/rss+xml" title="Dutchy blog" href="{{{{SITE_URL}}}}/dutchy/blog/feed.xml">
 {seo}
 <script type="application/ld+json">
@@ -410,23 +413,24 @@ ARTICLE = """<!doctype html>
 {header}
 <script src="{root}assets/site.js"></script>
 
-<main id="main" class="bl">
+<main id="main" class="{cls}">
 {main}
 </main>
 
 {soon}
 {footer}
-<script src="{d}news.js" defer></script>
+<script src="{d}news.js" defer></script>{js}
 </body>
 </html>
 """
 
 
-def _page(folder: str, title: str, description: str, main: str, ld: list, seo_tags, image: str = "", alt: str = "", article: bool = False) -> str:
+def _page(folder: str, title: str, description: str, main: str, ld: list, seo_tags, image: str = "", alt: str = "", article: bool = False, css: tuple = ("blog/blog.css",), cls: str = "bl", js: str = "") -> str:
     d, root = up(folder, "dutchy"), up(folder, "")
     seo = seo_tags(folder, "en", title, description, None, image=image, image_alt=alt, article=article)
     return ARTICLE.format(
-        title=html.escape(title), description=html.escape(description, quote=True), d=d, root=root, seo=seo,
+        title=html.escape(title), description=html.escape(description, quote=True), d=d, root=root, seo=seo, cls=cls,
+        css="\n".join(f'<link rel="stylesheet" href="{d}{c}">' for c in css), js=f'\n<script src="{d}{js}" defer></script>' if js else "",
         ld=json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False, indent=1).replace("</", "<\\/"),
         header=header(folder), main=main, footer=footer(folder), soon=soon("en", folder),
     )
@@ -512,7 +516,7 @@ def blog_index(items: list[dict], seo_tags) -> str:
     <h1>Dutch, explained.</h1>
     <p class="lead">The exams, the grammar and the talking, in plain English. Every article names its sources and the day we checked them.</p>
     {cards(items, folder, 2).replace('class="reads"', 'class="reads all"', 1).replace(' loading="lazy"', '', 1)}
-    <p class="bl-pdf"><a class="lk" href="../knm-pdf/">Free PDF: 40 KNM practice questions, explained in English</a></p>
+    <p class="bl-pdf"><a class="lk" href="../practice/">Free practice: a level test, a KNM test and a de or het checker</a></p>
   </section>
   {newsletter(folder, 'blog')}"""
     ld = [
@@ -560,6 +564,7 @@ def write_all(out: Path, seo_tags, site_url: str) -> None:
     for name, sub in (("landing", ""), ("pro", "/pro")):
         pages["dutchy" + sub] = two_tongues(name, sub, "en", seo_tags)
         pages["dutchy/nl" + sub] = two_tongues(name, sub, "nl", seo_tags)
+    pages.update(practice_pages.pages(_page, crumbs, newsletter, play, seo_tags))
     for p in items:
         pages[f"dutchy/blog/{p['slug']}"] = blog_post(p, items, seo_tags)
         for ext in ("webp", "jpg"):

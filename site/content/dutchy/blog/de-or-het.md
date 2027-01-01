@@ -94,6 +94,8 @@ This also explains *het meisje* (the girl). The word is a small form, so it take
 
 {{app:Every word in Dutchy comes with de or het, and with a voice. You learn them together.}}
 
+Not in the list? [Check any noun here](../../de-het/).
+
 ## Why it matters more than it seems
 
 One mistake with *de* and *het* bothers nobody. People will understand you. But the article decides other words too:

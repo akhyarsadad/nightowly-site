@@ -1,0 +1,786 @@
+[
+ {
+  "nl": "Werk en inkomen",
+  "en": "Work and income",
+  "qs": [
+   {
+    "nl": "Je bent ziek en kunt niet werken. Wat doe je?",
+    "en": "You are ill and can’t work. What do you do?",
+    "o": [
+     "Je haalt eerst een briefje bij de huisarts.",
+     "Je meldt je ziek bij je werkgever.",
+     "Je doet niets als het één dag is."
+    ],
+    "a": 1,
+    "why": "Tell your employer straight away, following the rules at your work. A company doctor (bedrijfsarts), not your GP, judges whether you can work. Your employer usually keeps paying at least 70% of your wage.",
+    "src": [
+     [
+      "Juridisch Loket, “Ziekteverzuim”",
+      "https://www.juridischloket.nl/werk-en-inkomen/ziekte-en-zwangerschap/ziekteverzuim/"
+     ],
+     [
+      "Rijksoverheid, “Loon bij ziekte”",
+      "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/ziekteverzuim-van-het-werk/hoeveel-loon-krijg-ik-doorbetaald-als-ik-ziek-ben"
+     ]
+    ]
+   },
+   {
+    "nl": "Je verliest je baan. Het is niet jouw schuld. Waar vraag je WW aan?",
+    "en": "You lose your job through no fault of your own. Where do you apply for WW?",
+    "o": [
+     "Bij het UWV.",
+     "Bij de gemeente.",
+     "Bij de Belastingdienst."
+    ],
+    "a": 0,
+    "why": "WW is the temporary benefit for people who lose their job. You apply to UWV, at the latest one week after your first day without work. The gemeente handles a different benefit: bijstand.",
+    "src": [
+     [
+      "UWV, “WW aanvragen”",
+      "https://www.uwv.nl/nl/ww/ww-aanvragen"
+     ]
+    ]
+   },
+   {
+    "nl": "Wat staat er op je loonstrook?",
+    "en": "What is on your payslip?",
+    "o": [
+     "Alleen het bedrag dat je op je rekening krijgt.",
+     "De namen en lonen van je collega’s.",
+     "Je brutoloon, je nettoloon en wat ervan af gaat."
+    ],
+    "a": 2,
+    "why": "Bruto is your pay before tax. Netto is what you get in your bank account. The payslip shows what was taken off in between, such as wage tax.",
+    "src": [
+     [
+      "Rijksoverheid, “Wat staat er op mijn loonstrook?”",
+      "https://www.rijksoverheid.nl/onderwerpen/arbeidsovereenkomst-en-cao/vraag-en-antwoord/wat-staat-er-op-mijn-loonstrook"
+     ]
+    ]
+   },
+   {
+    "nl": "Je hebt een tijdelijk contract. Wat betekent dat?",
+    "en": "You have a temporary contract. What does that mean?",
+    "o": [
+     "Je krijgt minder loon dan je collega’s.",
+     "Het contract stopt op een afgesproken datum.",
+     "Je krijgt geen vakantiedagen."
+    ],
+    "a": 1,
+    "why": "The contract ends by itself on the agreed date, unless it is extended. Until then you have the same working conditions as colleagues with a permanent contract, including holiday days.",
+    "src": [
+     [
+      "Rijksoverheid, “Tijdelijk contract en vast contract”",
+      "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/arbeidsomstandigheden/wat-is-het-verschil-tussen-een-tijdelijk-contract-en-een-vast-contract"
+     ]
+    ]
+   },
+   {
+    "nl": "Wat doet een vakbond?",
+    "en": "What does a trade union do?",
+    "o": [
+     "Een vakbond komt op voor werknemers.",
+     "Een vakbond zoekt werk voor je.",
+     "Een vakbond regelt je belasting."
+    ],
+    "a": 0,
+    "why": "Unions speak up for workers. They make deals with employers about pay, working hours and holidays. Such a deal is called a cao.",
+    "src": [
+     [
+      "Rijksoverheid, “Wat is een cao?”",
+      "https://www.rijksoverheid.nl/onderwerpen/arbeidsovereenkomst-en-cao/vraag-en-antwoord/wat-is-een-cao"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "nl": "Omgangsvormen, waarden en normen",
+  "en": "Customs, values and norms",
+  "qs": [
+   {
+    "nl": "Je collega zegt: “Dit plan is niet goed.” Wat betekent dat meestal?",
+    "en": "Your colleague says: “This plan isn’t good.” What does that usually mean?",
+    "o": [
+     "Hij vindt je onaardig.",
+     "Je moet je excuses aanbieden.",
+     "Hij zegt iets over je plan, niet over jou."
+    ],
+    "a": 2,
+    "why": "Many people in the Netherlands say directly what they think. It is about the plan, not about you as a person. You can explain your idea or disagree.",
+    "src": [
+     [
+      "Official KNM exam goals, goal 2.1.2",
+      "https://zoek.officielebekendmakingen.nl/stcrt-2024-15802.html"
+     ]
+    ]
+   },
+   {
+    "nl": "Je gaat naar een verjaardag. Wie feliciteer je?",
+    "en": "You go to a birthday party. Who do you congratulate?",
+    "o": [
+     "Alleen de jarige.",
+     "De jarige, maar ook de familie en de gasten.",
+     "Alleen de ouders van de jarige."
+    ],
+    "a": 1,
+    "why": "You say “Gefeliciteerd!” to the birthday person, and also to the family and the other guests. It surprises many newcomers, but here it is normal.",
+    "src": [
+     [
+      "Leiden International Centre, “Dutch Birthdays”",
+      "https://www.leideninternationalcentre.nl/get-advice/blogs/surviving-and-enjoying-dutch-birthdays"
+     ],
+     [
+      "Exam goal 2.2.2",
+      "https://zoek.officielebekendmakingen.nl/stcrt-2024-15802.html"
+     ]
+    ]
+   },
+   {
+    "nl": "Je hebt een afspraak om 14.00 uur. Wanneer kom je?",
+    "en": "You have an appointment at 14.00. When do you arrive?",
+    "o": [
+     "Om 14.00 uur. Ben ik later? Dan bel ik even.",
+     "Rond 14.30 uur, dat is prima.",
+     "Een uur eerder, dat is beleefd."
+    ],
+    "a": 0,
+    "why": "Being on time matters to many people here. If you are late or can’t come, let the other person know in time.",
+    "src": [
+     [
+      "Official KNM exam goals, goal 2.1.3",
+      "https://zoek.officielebekendmakingen.nl/stcrt-2024-15802.html"
+     ]
+    ]
+   },
+   {
+    "nl": "Wat betekent zelfbeschikking?",
+    "en": "What does zelfbeschikking mean?",
+    "o": [
+     "Je familie beslist samen over je toekomst.",
+     "De overheid beslist over je werk en je geloof.",
+     "Je beslist zelf over je leven, je lichaam en je partner."
+    ],
+    "a": 2,
+    "why": "You make the big choices in your own life. This is the same for women and men. Forcing someone to marry is a crime, with up to 2 years in prison.",
+    "src": [
+     [
+      "Government.nl, “Tackling forced marriage”",
+      "https://www.government.nl/themes/justice-security-and-defence/forced-marriage/tackling-forced-marriage"
+     ],
+     [
+      "Exam goal 7.2.8",
+      "https://zoek.officielebekendmakingen.nl/stcrt-2024-15802.html"
+     ]
+    ]
+   },
+   {
+    "nl": "Twee mannen lopen hand in hand op straat. Wat klopt?",
+    "en": "Two men walk hand in hand in the street. What is true?",
+    "o": [
+     "Dat mag niet. Ze kunnen een boete krijgen.",
+     "Dat mag, net als bij een man en een vrouw.",
+     "Dat mag alleen thuis."
+    ],
+    "a": 1,
+    "why": "Same-sex couples have been able to marry here since 2001. Treating people badly because of who they love is discrimination, and that is against the law.",
+    "src": [
+     [
+      "Government.nl, “Equal rights for LGBTIQ+ people”",
+      "https://www.government.nl/topics/gender-equality/equal-rights-for-lgbtiq-people"
+     ],
+     [
+      "Exam goal 2.1.4",
+      "https://zoek.officielebekendmakingen.nl/stcrt-2024-15802.html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "nl": "Wonen",
+  "en": "Housing",
+  "qs": [
+   {
+    "nl": "Je gaat verhuizen. Wat moet je doen?",
+    "en": "You are moving house. What must you do?",
+    "o": [
+     "Niets, dat doet de verhuurder.",
+     "Je belt alleen de Belastingdienst.",
+     "Je geeft je nieuwe adres door aan de gemeente."
+    ],
+    "a": 2,
+    "why": "Tell the gemeente your new address. You can do it from 4 weeks before the move until 5 days after it. You don’t have to report the move to Dienst Toeslagen as well.",
+    "src": [
+     [
+      "Government.nl, “Change of address”",
+      "https://www.government.nl/documents/question-and-answer/how-do-i-inform-the-municipality-of-a-change-of-address"
+     ]
+    ]
+   },
+   {
+    "nl": "De verwarming in je huurhuis is kapot. Wie moet dat repareren?",
+    "en": "The heating in your rented home is broken. Who must repair it?",
+    "o": [
+     "De verhuurder.",
+     "Jij, want jij woont er.",
+     "De gemeente."
+    ],
+    "a": 0,
+    "why": "Bigger repairs, such as a broken heating system, are for the landlord. Small daily jobs are for you. Call the landlord and also report it in writing, so you have proof.",
+    "src": [
+     [
+      "Juridisch Loket, “Gebreken aan je huurwoning”",
+      "https://www.juridischloket.nl/wonen-en-buren/huurwoning/gebreken-huurwoning/"
+     ]
+    ]
+   },
+   {
+    "nl": "Wat is de Huurcommissie?",
+    "en": "What is the Huurcommissie?",
+    "o": [
+     "Een club van verhuurders die de huurprijs bepaalt.",
+     "Een organisatie die beslist bij problemen over de huur.",
+     "Een afdeling van de gemeente die huizen verdeelt."
+    ],
+    "a": 1,
+    "why": "Do you and your landlord disagree about the rent, repairs or service costs? The Huurcommissie looks at the case and gives a ruling. It is independent, so it is not on the landlord’s side or yours.",
+    "src": [
+     [
+      "Rijksoverheid, “Huurcommissie”",
+      "https://www.rijksoverheid.nl/contact/contactgids/huurcommissie"
+     ]
+    ]
+   },
+   {
+    "nl": "Wat doe je met je afval?",
+    "en": "What do you do with your rubbish?",
+    "o": [
+     "Ik doe alles in één zak.",
+     "Ik zet alles op straat wanneer ik wil.",
+     "Ik scheid papier, glas, gft, plastic en restafval."
+    ],
+    "a": 2,
+    "why": "Keep paper, glass, plastic and gft (food and garden waste) apart. The rules differ per gemeente, so check its website. For big items (grofvuil) you often make an appointment.",
+    "src": [
+     [
+      "Milieu Centraal, “Welk afval mag waar?”",
+      "https://www.milieucentraal.nl/minder-afval/afval-scheiden/welk-afval-waar/"
+     ],
+     [
+      "“Grofvuil”",
+      "https://www.milieucentraal.nl/minder-afval/afval-scheiden/grofvuil/"
+     ]
+    ]
+   },
+   {
+    "nl": "Wat is een sociale huurwoning?",
+    "en": "What is a sociale huurwoning?",
+    "o": [
+     "Een goedkope huurwoning, vaak van een woningcorporatie.",
+     "Een gratis huis van de gemeente.",
+     "Een huis dat je deelt met andere gezinnen."
+    ],
+    "a": 0,
+    "why": "Social housing has a lower rent and is for people with a lower income. Most of it belongs to a housing association (woningcorporatie). You have to register for it, so do that early.",
+    "src": [
+     [
+      "Rijksoverheid, “Sociale huurwoning”",
+      "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/huurwoning-zoeken/wanneer-kom-ik-in-aanmerking-voor-een-sociale-huurwoning"
+     ],
+     [
+      "Exam goal 3.1.3",
+      "https://zoek.officielebekendmakingen.nl/stcrt-2024-15802.html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "nl": "Gezondheid en gezondheidszorg",
+  "en": "Health and healthcare",
+  "qs": [
+   {
+    "nl": "Je hebt al een week keelpijn. Naar wie ga je eerst?",
+    "en": "You have had a sore throat for a week. Who do you see first?",
+    "o": [
+     "De specialist in het ziekenhuis.",
+     "De huisarts.",
+     "De spoedeisende hulp."
+    ],
+    "a": 1,
+    "why": "You start with your GP (huisarts). You can’t see a specialist in hospital without a referral (verwijzing) from the GP. The emergency department is for urgent cases.",
+    "src": [
+     [
+      "Thuisarts, “Role of the GP”",
+      "https://www.thuisarts.nl/dutch-healthcare/role-of-gp-in-netherlands"
+     ]
+    ]
+   },
+   {
+    "nl": "Moet je in Nederland een zorgverzekering hebben?",
+    "en": "Do you have to have health insurance in the Netherlands?",
+    "o": [
+     "Nee, dat kies je zelf.",
+     "Ja, maar pas na vijf jaar.",
+     "Ja, als je hier woont of werkt."
+    ],
+    "a": 2,
+    "why": "Almost everyone who lives or works here must take out a basisverzekering, within 4 months. If you are later, you can get a fine, and care you had before that is not paid back.",
+    "src": [
+     [
+      "Government.nl, “Health insurance”",
+      "https://www.government.nl/documents/question-and-answer/health-insurance/when-do-i-need-to-take-out-health-insurance-if-i-come-to-live-in-the-netherlands"
+     ]
+    ]
+   },
+   {
+    "nl": "Wat is het eigen risico?",
+    "en": "What is the eigen risico?",
+    "o": [
+     "Het bedrag dat je eerst zelf betaalt voor zorg.",
+     "Het bedrag dat je elke maand betaalt.",
+     "Een boete als je te laat betaalt."
+    ],
+    "a": 0,
+    "why": "In 2027 you pay the first €400 of most care yourself. In 2026 it was €385. Seeing your GP is not part of it, and children under 18 don’t pay it. The amount you pay every month is called the premie.",
+    "src": [
+     [
+      "Rijksoverheid, “Eigen risico zorgverzekering”",
+      "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/zorgverzekering/eigen-risico-zorgverzekering"
+     ]
+    ]
+   },
+   {
+    "nl": "Het is nacht. Je hebt snel een arts nodig, maar het is geen levensgevaar. Wie bel je?",
+    "en": "It is night. You need a doctor soon, but nobody’s life is in danger. Who do you call?",
+    "o": [
+     "112.",
+     "De huisartsenpost.",
+     "De apotheek."
+    ],
+    "a": 1,
+    "why": "In the evening, at night and at the weekend you call the out-of-hours GP: the huisartsenpost, also called spoedpost. You call 112 when someone’s life is in danger.",
+    "src": [
+     [
+      "Thuisarts, “In case of emergency”",
+      "https://www.thuisarts.nl/dutch-healthcare/in-case-of-emergency"
+     ]
+    ]
+   },
+   {
+    "nl": "Mag je arts aan je werkgever vertellen wat je hebt?",
+    "en": "May your doctor tell your employer what is wrong with you?",
+    "o": [
+     "Nee, een arts heeft beroepsgeheim.",
+     "Ja, als je werkgever erom vraagt.",
+     "Ja, als je een week ziek bent."
+    ],
+    "a": 0,
+    "why": "What you tell your doctor stays private. A doctor may share it only if you agree. The company doctor tells your employer what work you can do, not which illness you have.",
+    "src": [
+     [
+      "Juridisch Loket, “Ziekteverzuim”",
+      "https://www.juridischloket.nl/werk-en-inkomen/ziekte-en-zwangerschap/ziekteverzuim/"
+     ],
+     [
+      "Exam goal 4.1.1",
+      "https://zoek.officielebekendmakingen.nl/stcrt-2024-15802.html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "nl": "Geschiedenis en geografie",
+  "en": "History and geography",
+  "qs": [
+   {
+    "nl": "Wat doen we op 4 en 5 mei?",
+    "en": "What do we do on 4 and 5 May?",
+    "o": [
+     "We vieren de verjaardag van de koning.",
+     "We vieren het begin van het koninkrijk.",
+     "We herdenken de doden en vieren de vrijheid."
+    ],
+    "a": 2,
+    "why": "On 4 May the country remembers the victims of the Second World War and later wars. At 20.00 it is silent for two minutes. On 5 May (Bevrijdingsdag) we celebrate the liberation of 1945.",
+    "src": [
+     [
+      "4en5mei.nl",
+      "https://www.4en5mei.nl/"
+     ],
+     [
+      "Rijksoverheid, “Nationale herdenkingen”",
+      "https://www.rijksoverheid.nl/onderwerpen/tweede-wereldoorlog/nationale-herdenkingen"
+     ]
+    ]
+   },
+   {
+    "nl": "Wat was de Holocaust?",
+    "en": "What was the Holocaust?",
+    "o": [
+     "De honger in de winter van 1944.",
+     "De moord op zes miljoen Joden door nazi-Duitsland.",
+     "Een groep die tegen de Duitsers vocht."
+    ],
+    "a": 1,
+    "why": "Nazi Germany murdered nearly six million Jews in the Second World War. More than 100,000 of them came from the Netherlands. The Nazis also murdered Roma, Sinti, disabled people and others.",
+    "src": [
+     [
+      "Anne Frank House, “What is the Holocaust?”",
+      "https://www.annefrank.org/en/anne-frank/go-in-depth/what-is-the-holocaust/"
+     ]
+    ]
+   },
+   {
+    "nl": "Wat was de rol van Nederland in de slavernij?",
+    "en": "What was the role of the Netherlands in slavery?",
+    "o": [
+     "Nederland handelde in tot slaaf gemaakte mensen.",
+     "Nederland had geen rol in de slavernij.",
+     "Nederland stopte als eerste land met slavernij."
+    ],
+    "a": 0,
+    "why": "For 300 years people were taken from Africa, often by Dutch traders, and forced to work in Suriname and the Caribbean. Slavery was abolished in 1863. The government apologised on 19 December 2022.",
+    "src": [
+     [
+      "Rijksoverheid, “Slavernijverleden”",
+      "https://www.rijksoverheid.nl/themas/migratie-en-reizen/discriminatie-en-racisme/slavernijverleden/slavernijverleden-koninkrijk-der-nederlanden"
+     ],
+     [
+      "“Toespraak Rutte”",
+      "https://www.rijksoverheid.nl/documenten/2022/12/19/toespraak-minister-president-rutte-over-het-slavernijverleden"
+     ]
+    ]
+   },
+   {
+    "nl": "Welke landen horen bij het Koninkrijk der Nederlanden?",
+    "en": "Which countries belong to the Kingdom of the Netherlands?",
+    "o": [
+     "Nederland, Suriname en Indonesië.",
+     "Nederland, België en Luxemburg.",
+     "Nederland, Aruba, Curaçao en Sint Maarten."
+    ],
+    "a": 2,
+    "why": "The Kingdom has four countries. Bonaire, Sint Eustatius and Saba belong to it too, but they are not countries of their own. Suriname and Indonesia are independent.",
+    "src": [
+     [
+      "Rijksoverheid, “Waaruit bestaat het Koninkrijk?”",
+      "https://www.rijksoverheid.nl/onderwerpen/caribische-deel-van-het-koninkrijk/vraag-en-antwoord/waaruit-bestaat-het-koninkrijk-der-nederlanden"
+     ]
+    ]
+   },
+   {
+    "nl": "Wat gebeurde er in 1953?",
+    "en": "What happened in 1953?",
+    "o": [
+     "Er was een aardbeving in Groningen.",
+     "Er was een grote overstroming in het zuidwesten.",
+     "Er was een grote brand in Amsterdam."
+    ],
+    "a": 1,
+    "why": "The sea broke through the dikes in Zeeland, Zuid-Holland and Noord-Brabant. 1,836 people died. This is the Watersnoodramp. Afterwards the Deltawerken were built to protect the land.",
+    "src": [
+     [
+      "Rijkswaterstaat, “Watersnoodramp 1953”",
+      "https://www.rijkswaterstaat.nl/water/waterbeheer/bescherming-tegen-het-water/watersnoodramp-1953"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "nl": "Instanties",
+  "en": "Institutions",
+  "qs": [
+   {
+    "nl": "Waar vraag je huurtoeslag en zorgtoeslag aan?",
+    "en": "Where do you apply for rent and healthcare allowance?",
+    "o": [
+     "Bij de gemeente.",
+     "Bij het UWV.",
+     "Bij Dienst Toeslagen."
+    ],
+    "a": 2,
+    "why": "Dienst Toeslagen pays the allowances for rent, healthcare, childcare and children. The official exam goals still call it the Belastingdienst, so in the exam you may see that name.",
+    "src": [
+     [
+      "Dienst Toeslagen, “Hoe werken toeslagen?”",
+      "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/hoe_werken_toeslagen/hoe-werken-toeslagen"
+     ],
+     [
+      "Exam goal 6.3.3",
+      "https://zoek.officielebekendmakingen.nl/stcrt-2024-15802.html"
+     ]
+    ]
+   },
+   {
+    "nl": "Waarvoor ga je naar de IND?",
+    "en": "What do you go to the IND for?",
+    "o": [
+     "Voor je verblijfsvergunning.",
+     "Voor een nieuw paspoort.",
+     "Voor een uitkering."
+    ],
+    "a": 0,
+    "why": "The IND handles residence permits. It also checks requests to become Dutch. Are you Dutch and do you need a passport? Then you go to the gemeente.",
+    "src": [
+     [
+      "IND, “Naturalisation”",
+      "https://ind.nl/en/about-us/our-work-areas/naturalisation"
+     ],
+     [
+      "Government.nl, “Residence permit”",
+      "https://www.government.nl/topics/immigration-to-the-netherlands/question-and-answer/how-do-i-apply-for-a-residence-permit-for-the-netherlands"
+     ]
+    ]
+   },
+   {
+    "nl": "Wat is DigiD?",
+    "en": "What is DigiD?",
+    "o": [
+     "Een bank op internet.",
+     "Een manier om online in te loggen bij de overheid.",
+     "Een formulier voor de belasting."
+    ],
+    "a": 1,
+    "why": "With DigiD you prove online who you are. You use it for the gemeente, the ministries, your pension fund and your health insurer. Never give your DigiD to someone else.",
+    "src": [
+     [
+      "DigiD, “Wat is DigiD?”",
+      "https://www.digid.nl/wat-is-digid/"
+     ]
+    ]
+   },
+   {
+    "nl": "Je bent het niet eens met een besluit van de overheid. Wat kun je doen?",
+    "en": "You disagree with a government decision. What can you do?",
+    "o": [
+     "Niets, een besluit verandert nooit.",
+     "Meteen naar de rechter gaan.",
+     "Bezwaar maken, meestal binnen zes weken."
+    ],
+    "a": 2,
+    "why": "You write to the office that made the decision and say why you disagree. This is called bezwaar maken. You normally have 6 weeks. The letter with the decision tells you what to do.",
+    "src": [
+     [
+      "Rijksoverheid, “Bezwaar tegen beslissing overheid”",
+      "https://www.rijksoverheid.nl/onderwerpen/bezwaar-en-beroep/vraag-en-antwoord/bezwaar-tegen-beslissing-overheid"
+     ]
+    ]
+   },
+   {
+    "nl": "Je krijgt een e-mail met een link. Je moet je DigiD invullen. Wat doe je?",
+    "en": "You get an e-mail with a link. It asks for your DigiD. What do you do?",
+    "o": [
+     "Ik klik niet op de link.",
+     "Ik vul mijn DigiD in, want het logo klopt.",
+     "Ik bel het nummer in de e-mail."
+    ],
+    "a": 0,
+    "why": "This is phishing: a fake message. DigiD never puts a link or QR code in an e-mail, text message or letter, and never asks for your login details. Forward it to valse-email@digid.nl and delete it.",
+    "src": [
+     [
+      "DigiD, “Recognise a fake message”",
+      "https://www.digid.nl/en/security/recognise-fake-message"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "nl": "Staatsinrichting en rechtsstaat",
+  "en": "State and the rule of law",
+  "qs": [
+   {
+    "nl": "Wat voor land is Nederland?",
+    "en": "What kind of country is the Netherlands?",
+    "o": [
+     "Een republiek met een president.",
+     "Een koninkrijk met een gekozen parlement.",
+     "Een land waar de koning alles beslist."
+    ],
+    "a": 1,
+    "why": "The king is head of state, but his role is mainly ceremonial. The ministers are responsible and answer to parliament. In Dutch this is called a constitutionele monarchie.",
+    "src": [
+     [
+      "Koninklijk Huis, “Positie en rol van het staatshoofd”",
+      "https://www.koninklijkhuis.nl/leden-koninklijk-huis/koning-willem-alexander/positie-en-rol-van-het-staatshoofd"
+     ],
+     [
+      "Exam goal 7.1.1",
+      "https://zoek.officielebekendmakingen.nl/stcrt-2024-15802.html"
+     ]
+    ]
+   },
+   {
+    "nl": "Wie mag stemmen voor de Tweede Kamer?",
+    "en": "Who may vote for the Tweede Kamer?",
+    "o": [
+     "Iedereen die vijf jaar in Nederland woont.",
+     "Iedereen met een verblijfsvergunning.",
+     "Nederlanders van 18 jaar en ouder."
+    ],
+    "a": 2,
+    "why": "You must be Dutch and at least 18. Local elections are different. For the gemeenteraad (local council) EU citizens may vote too, and other residents after 5 years of legal stay.",
+    "src": [
+     [
+      "Kiesraad, “Tweede Kamer: kiesgerechtigdheid”",
+      "https://www.kiesraad.nl/verkiezingen/tweede-kamer/stemmen/kiesgerechtigdheid"
+     ],
+     [
+      "“Gemeenteraden”",
+      "https://www.kiesraad.nl/verkiezingen/gemeenteraden/stemmen/kiesgerechtigdheid"
+     ]
+    ]
+   },
+   {
+    "nl": "Wat staat in artikel 1 van de Grondwet?",
+    "en": "What does article 1 of the constitution say?",
+    "o": [
+     "Discriminatie mag niet.",
+     "Nederland heeft een koning.",
+     "School is gratis voor alle kinderen."
+    ],
+    "a": 0,
+    "why": "Article 1 says that people in the same situation must be treated the same. Discrimination is not allowed, for example because of religion, race, sex, disability or sexual orientation.",
+    "src": [
+     [
+      "De Nederlandse Grondwet, “In eenvoudig Nederlands”",
+      "https://www.denederlandsegrondwet.nl/in-eenvoudige-taal/hoofdstuk-1-eenvoudig-nederlands-grondrechten"
+     ]
+    ]
+   },
+   {
+    "nl": "Wat is vrijheid van meningsuiting?",
+    "en": "What is freedom of speech?",
+    "o": [
+     "Je mag alles zeggen, ook als je iemand bedreigt.",
+     "Je mag geen kritiek geven op de regering.",
+     "Je mag je mening geven, maar binnen de wet."
+    ],
+    "a": 2,
+    "why": "You may say and write what you think without asking first, also about the government. But there are limits: if your words break the law, a judge can punish you afterwards.",
+    "src": [
+     [
+      "De Nederlandse Grondwet, article 7",
+      "https://www.denederlandsegrondwet.nl/in-eenvoudige-taal/hoofdstuk-1-eenvoudig-nederlands-grondrechten"
+     ],
+     [
+      "Rijksoverheid, “Democratische rechtsstaat”",
+      "https://www.rijksoverheid.nl/themas/overheid-en-democratie/democratie/democratische-rechtsstaat-in-nederland"
+     ]
+    ]
+   },
+   {
+    "nl": "Een regel van een geloof is anders dan de wet. Wat gaat voor?",
+    "en": "A religious rule differs from the law. Which one comes first?",
+    "o": [
+     "De regel van het geloof.",
+     "De wet.",
+     "Dat is in elke gemeente anders."
+    ],
+    "a": 1,
+    "why": "You are free to choose and practise your religion. But the law stands above religion and tradition, for everyone.",
+    "src": [
+     [
+      "Official KNM exam goals, goal 7.2.3",
+      "https://zoek.officielebekendmakingen.nl/stcrt-2024-15802.html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "nl": "Onderwijs en opvoeding",
+  "en": "Education and upbringing",
+  "qs": [
+   {
+    "nl": "Vanaf welke leeftijd moet een kind naar school?",
+    "en": "From what age must a child go to school?",
+    "o": [
+     "Vanaf 4 jaar.",
+     "Vanaf 5 jaar.",
+     "Vanaf 6 jaar."
+    ],
+    "a": 1,
+    "why": "Most children start at 4, but it is compulsory (leerplicht) from the age of 5 until 16. After that, teenagers stay in school until 18 or until they have a diploma: havo, vwo or mbo level 2.",
+    "src": [
+     [
+      "Rijksoverheid, “Leerplicht en kwalificatieplicht”",
+      "https://www.rijksoverheid.nl/onderwerpen/leerplicht/leerplicht-en-kwalificatieplicht"
+     ]
+    ]
+   },
+   {
+    "nl": "De school heeft een ouderavond. Wat verwacht de school van je?",
+    "en": "The school has a parents’ evening. What does the school expect from you?",
+    "o": [
+     "Dat je komt en praat over je kind.",
+     "Dat je kind alleen komt.",
+     "Dat je komt, maar niets vraagt."
+    ],
+    "a": 0,
+    "why": "Schools expect parents to be involved. Teachers and parents talk regularly about how the child is doing. Asking questions is normal.",
+    "src": [
+     [
+      "Official KNM exam goals, goal 8.2.2",
+      "https://zoek.officielebekendmakingen.nl/stcrt-2024-15802.html"
+     ]
+    ]
+   },
+   {
+    "nl": "Mag je met je kind op vakantie buiten de schoolvakanties?",
+    "en": "May you take your child on holiday outside the school holidays?",
+    "o": [
+     "Ja, als je kind goede cijfers heeft.",
+     "Ja, één maand per jaar.",
+     "Nee, niet zonder toestemming van de school."
+    ],
+    "a": 2,
+    "why": "The head teacher can say yes only in special cases, for example when your job never lets you go in a school holiday. If you go without permission, you can get a fine.",
+    "src": [
+     [
+      "Rijksoverheid, “Leerplicht en schoolvakanties”",
+      "https://www.rijksoverheid.nl/themas/onderwijs/schoolvakanties/vraag-en-antwoord/leerplicht/leerplicht-schoolvakanties"
+     ]
+    ]
+   },
+   {
+    "nl": "Wat gebeurt er aan het eind van de basisschool?",
+    "en": "What happens at the end of primary school?",
+    "o": [
+     "Je kind gaat werken bij een bedrijf.",
+     "Je kind krijgt een schooladvies en maakt een toets.",
+     "De gemeente kiest een school voor je kind."
+    ],
+    "a": 1,
+    "why": "The school advises which level of secondary school fits: vmbo, havo or vwo. Your child also takes the doorstroomtoets. If the test result is higher, the school normally raises its advice.",
+    "src": [
+     [
+      "Rijksoverheid, “Schooladvies en doorstroomtoets”",
+      "https://www.rijksoverheid.nl/themas/onderwijs/schooladvies-en-doorstroomtoets-basisschool/toelating-voortgezet-onderwijs-gebaseerd-op-definitief-schooladvies"
+     ]
+    ]
+   },
+   {
+    "nl": "Wat is mbo?",
+    "en": "What is mbo?",
+    "o": [
+     "Een opleiding voor een beroep.",
+     "Een studie aan de universiteit.",
+     "Een school voor kinderen van 4 tot 12 jaar."
+    ],
+    "a": 0,
+    "why": "Mbo is middelbaar beroepsonderwijs. You learn an occupation, such as mechanic or nursing assistant, and part of it is practical training. There are 4 levels. After level 4 you can go on to hbo.",
+    "src": [
+     [
+      "Government.nl, “Secondary vocational education (MBO)”",
+      "https://www.government.nl/themes/education/secondary-vocational-education-mbo-and-tertiary-higher-education/secondary-vocational-education-mbo"
+     ]
+    ]
+   }
+  ]
+ }
+]

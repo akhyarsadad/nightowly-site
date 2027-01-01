@@ -9,6 +9,8 @@ next: dutch-b1-exam dutch-people-switch-to-english dutch-word-order
 ---
 > **In short.** At the pace of a university course you need about 160 to 190 hours for A2, 320 to 385 for B1 and 480 to 575 for B2. With 45 minutes a day that is about 7 to 8 months to A2 and 14 to 17 months to B1. If English or German is your first language, you will often be quicker. If you never learned to read in your own language, it takes much longer.
 
+Not sure where you are now? The [free level test](../../level-test/) takes about 5 minutes.
+
 ## Where these numbers come from
 
 Many articles give one number and no source. We wanted one you can check, so we took a course with a public timetable.
