@@ -59,7 +59,7 @@ WORDS = {
                pdf="Gratis KNM-pdf", practice="Gratis oefenen", footer="Voettekst"),
 }
 # English pages with no Dutch twin: the language switch goes to the Dutch home page.
-ONLY_EN = ("dutchy/practice", "dutchy/level-test", "dutchy/knm-test", "dutchy/de-het", "dutchy/knm-pdf", "dutchy/blog", "dutchy/c")
+ONLY_EN = ("dutchy/practice", "dutchy/level-test", "dutchy/knm-test", "dutchy/de-het", "dutchy/games", "dutchy/knm-pdf", "dutchy/blog", "dutchy/c")
 
 
 def up(folder: str, target: str) -> str:
@@ -425,12 +425,12 @@ ARTICLE = """<!doctype html>
 """
 
 
-def _page(folder: str, title: str, description: str, main: str, ld: list, seo_tags, image: str = "", alt: str = "", article: bool = False, css: tuple = ("blog/blog.css",), cls: str = "bl", js: str = "") -> str:
+def _page(folder: str, title: str, description: str, main: str, ld: list, seo_tags, image: str = "", alt: str = "", article: bool = False, css: tuple = ("blog/blog.css",), cls: str = "bl", js="") -> str:
     d, root = up(folder, "dutchy"), up(folder, "")
     seo = seo_tags(folder, "en", title, description, None, image=image, image_alt=alt, article=article)
     return ARTICLE.format(
         title=html.escape(title), description=html.escape(description, quote=True), d=d, root=root, seo=seo, cls=cls,
-        css="\n".join(f'<link rel="stylesheet" href="{d}{c}">' for c in css), js=f'\n<script src="{d}{js}" defer></script>' if js else "",
+        css="\n".join(f'<link rel="stylesheet" href="{d}{c}">' for c in css), js="".join(f'\n<script src="{d}{j}" defer></script>' for j in ([js] if isinstance(js, str) else js) if j),
         ld=json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False, indent=1).replace("</", "<\\/"),
         header=header(folder), main=main, footer=footer(folder), soon=soon("en", folder),
     )
@@ -516,7 +516,7 @@ def blog_index(items: list[dict], seo_tags) -> str:
     <h1>Dutch, explained.</h1>
     <p class="lead">The exams, the grammar and the talking, in plain English. Every article names its sources and the day we checked them.</p>
     {cards(items, folder, 2).replace('class="reads"', 'class="reads all"', 1).replace(' loading="lazy"', '', 1)}
-    <p class="bl-pdf"><a class="lk" href="../practice/">Free practice: a level test, a KNM test and a de or het checker</a></p>
+    <p class="bl-pdf"><a class="lk" href="../practice/">Free practice: games, a level test, a KNM test and a de or het checker</a></p>
   </section>
   {newsletter(folder, 'blog')}"""
     ld = [

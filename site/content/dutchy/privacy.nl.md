@@ -1,12 +1,12 @@
 # Privacyverklaring
 
-*Laatst bijgewerkt: 29 december 2026*
+*Laatst bijgewerkt: 1 januari 2027*
 
 ## De korte versie
 
 Dutchy heeft geen advertenties, vraagt geen account (inloggen met Google of Apple kan, voor een back-up), en volgt je niet in andere apps of op andere websites. Je voortgang, je aantekeningen en je woordenlijsten staan op je eigen apparaat. Wat de app verstuurt: gebruiksstatistieken met schermopnames waarin alle tekst is afgeschermd, zonder je naam, maar alleen als je daar ja op zegt (hieronder; altijd weer uit te zetten in Instellingen), de aankoopcontrole onder Betalingen, een kale telling van de introductieschermen (zie Gebruiksstatistieken), je gebruikerscode naar onze server bij een aankoop en bij schermen met AI, wat je zelf op het feedbackbord plaatst en je antwoord op de duimvraag na een les (zie Feedback sturen), de spraakherkenning van je telefoon als die online werkt, je back-up naar onze server als je inlogt, en, alleen als je AI gebruikt en daar akkoord op gaf, je antwoorden naar de AI-dienst (zie AI-beoordeling en Owly).
 
-Een cadeaucode kopen en onze nieuwsbrief aanvragen op onze website staan los van de app: zie Cadeaucodes (website) en Nieuwsbrief (website).
+Een cadeaucode kopen, onze nieuwsbrief aanvragen en de spelletjes spelen op onze website staan los van de app: zie Cadeaucodes (website), Nieuwsbrief (website) en Spelletjes (website).
 
 Twee dingen verdienen een eerlijke uitleg, en die staan hieronder: spraakherkenning gebeurt niet altijd op je toestel, en de app stuurt gebruiksstatistieken naar PostHog.
 
@@ -170,6 +170,18 @@ We gebruiken je adres alleen om je deze nieuwsbrief te sturen: hooguit twee keer
 Waarom, en op welke grondslag (AVG): jouw toestemming. Die trek je op elk moment in met de link onderaan elke mail, of door ons te mailen.
 
 Hoe lang: tot je je uitschrijft. Dan verwijderen we je adres meteen van de lijst. Druk je nooit op de knop in onze eerste mail, dan verwijderen we het vanzelf binnen 31 dagen.
+
+## Spelletjes (website)
+
+Dit gaat over de spelletjes op nightowly.dev/dutchy/games en hun scorebord. Spelen kan zonder naam, en dan gaat er niets naar ons.
+
+Zet je jezelf op het scorebord, dan ziet iedereen de naam die je typt en je punten. Gebruik een bijnaam, niet je volledige naam. Wat we bewaren: die naam, je beste score per spel, wanneer je het laatst speelde, en een versleutelde vorm van een willekeurige code die je browser bewaart (zo blijft de naam van jou).
+
+Wie het verwerkt: **Cloudflare**, dat onze server draait, zoals onder AI-beoordeling en Owly. Onze server bewaart ook een dag lang een versleutelde vorm van je netwerkadres, tegen misbruik.
+
+Waarom, en op welke grondslag (AVG): jouw toestemming, die je geeft met de knop “Put me on the board”. Die trek je op elk moment in: mail ons de naam en we halen hem weg. Een grove naam kunnen we verbergen.
+
+Hoe lang: tot je ons vraagt hem weg te halen, of tot je een jaar niet hebt gespeeld.
 
 ## Cookies en tracking
 
