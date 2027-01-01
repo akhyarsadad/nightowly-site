@@ -52,3 +52,14 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      # Tells Bing and the other IndexNow search engines which pages there are (public addresses only; the key is public by
+      # design, site/d3f5c1b87a9e4f02b6c8e17d5a403f9c.txt). Google has no such door: it reads the sitemap.
+      - name: Tell the search engines
+        continue-on-error: true
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          site="${SITE_URL%/}"; site="https://${site#*://}"
+          curl -fsS "$site/sitemap.xml" | grep -o '<loc>[^<]*' | cut -c6- | jq -R . | jq -s --arg h "${site#https://}" --arg k d3f5c1b87a9e4f02b6c8e17d5a403f9c \
+            '{host: $h, key: $k, keyLocation: ("https://" + $h + "/" + $k + ".txt"), urlList: .}' > urls.json
+          curl -sS -o /dev/null -w 'IndexNow: %{http_code}\n' -H 'content-type: application/json; charset=utf-8' --data @urls.json https://api.indexnow.org/indexnow
