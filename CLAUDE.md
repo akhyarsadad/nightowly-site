@@ -23,10 +23,13 @@ Rules for every session in this repository.
   `CREATORS` on when a creator's code or link gives its price (the coupon line and field; until then no code works, so the site does not ask for one); `IPHONE_LIVE` on when
   Apple has approved the app and it is released (every App Store badge becomes a link, and "For Android phones now",
   `{{PHONES}}`, goes from the pages where people pay).
-- The phones show the app of version 1.2.0 already (the owner, 29 Dec 2026: "screenshots needs new"): `site/dutchy/img/v3/`,
-  taken from the app's PR 446. Take them again from the released app: `AUDIT_DPR=2 npm run audit -- --state <id> --viewport
-  390x844 --theme light --shots DIR` in the app's repo, seeds `a1Mid` (/leren/pad), `planPath` (/) and `exHalf` (/practice),
-  with `+en` for the English page, 585 px wide.
+- The phones show the app as it is in Google Play: `site/dutchy/img/v4/`, taken from build 526461 (main 34a8cbda, 1 Jan 2027), the first with
+  old Dutch tiles. **The page's own drawings keep their canal houses** (the owner, 1 Jan 2027: "the landing page can have the house"); only the
+  phones have tiles, and the day's four tasks (`img/tiles/`, the app's `tile-art.ts`, bare until tapped). Words that say what the app does name
+  the tiles, never lights in houses (his "yes", 1 Jan 2027). Take them again when the app's look changes, and publish them only once that build is live: `AUDIT_DPR=2 npm run
+  audit -- --state <id> --viewport 390x844 --theme light --shots DIR` in the app's repo, seeds `a1Mid` (/leren/pad), `planPath` with
+  today's metrics `{ 'drill-reading': 1, examPart: 1, lessons: 1 }` (/, so that two tiles are painted) and `exHalf` (/practice), with `+en` for
+  the English page, 585 px wide. A new set gets a new folder name, so that nobody sees an old picture from their cache.
 - Both store badges, the App Store first, stand under the Start button on the landing page's first screen, at its end and on
   the KNM PDF page (the owner, 29 Dec 2026: "add platstore and appstore like before"): `badges()`, `{{STORES:medium}}`.
 - A picture shows what its heading says (the owner, 29 Dec 2026: "Dutch for your job but owly with character image?"): the Pro

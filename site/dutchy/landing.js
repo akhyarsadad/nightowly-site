@@ -1,5 +1,5 @@
-/* Dutchy's landing page: stop and start the moving pictures, rest them when they are off the screen, light the
-   street of the day, and tell an iPhone visitor that the app is not in their store yet. */
+/* Dutchy's landing page: stop and start the moving pictures, rest them when they are off the screen, paint the
+   tiles of the day, and tell an iPhone visitor that the app is not in their store yet. */
 (function () {
   'use strict'
   var d = document, root = d.documentElement
@@ -31,7 +31,7 @@
     pause.addEventListener('click', function () { setStill(!still) })
   }
 
-  // The day: a house per task. It plays by itself until somebody taps a task.
+  // The day: a tile and a house per task. It plays by itself until somebody taps a task.
   var st = d.querySelector('.day-st'), tasks = [].slice.call(d.querySelectorAll('.tasks button')), line = d.querySelector('.day-end')
   if (st && tasks.length) {
     var houses = [].slice.call(st.querySelectorAll('.hs')), lit = [0, 0, 0, 0], mine = false
@@ -48,7 +48,7 @@
     }
     tasks.forEach(function (b, i) {
       b.addEventListener('click', function () {
-        // The first tap ends the show; if the street was already lit, it starts again with this house.
+        // The first tap ends the show; if this tile was already painted, the day starts again with it.
         if (!mine) { mine = true; line.setAttribute('aria-live', 'polite'); if (lit[i]) lit = [0, 0, 0, 0] }
         lit[i] = lit[i] ? 0 : 1
         show()
