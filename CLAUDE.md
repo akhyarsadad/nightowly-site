@@ -25,7 +25,8 @@ Rules for every session in this repository.
   `{{PHONES}}`, goes from the pages where people pay).
 - The phones show the app as it is in Google Play: `site/dutchy/img/v4/`, taken from build 526461 (main 34a8cbda, 1 Jan 2027), the first with
   old Dutch tiles. **The page's own drawings keep their canal houses** (the owner, 1 Jan 2027: "the landing page can have the house"); only the
-  phones have tiles. Take them again when the app's look changes, and publish them only once that build is live: `AUDIT_DPR=2 npm run
+  phones have tiles, and the day's four tasks (`img/tiles/`, the app's `tile-art.ts`, bare until tapped). Words that say what the app does name
+  the tiles, never lights in houses (his "yes", 1 Jan 2027). Take them again when the app's look changes, and publish them only once that build is live: `AUDIT_DPR=2 npm run
   audit -- --state <id> --viewport 390x844 --theme light --shots DIR` in the app's repo, seeds `a1Mid` (/leren/pad), `planPath` with
   today's metrics `{ 'drill-reading': 1, examPart: 1, lessons: 1 }` (/, so that two tiles are painted) and `exHalf` (/practice), with `+en` for
   the English page, 585 px wide. A new set gets a new folder name, so that nobody sees an old picture from their cache.

@@ -115,11 +115,11 @@
     <button class="pause" type="button" hidden data-pause="[[Pause||Pauze]]" data-play="[[Play||Speel af]]" data-pause-label="[[Pause the moving pictures||Zet de bewegende beelden stil]]" data-play-label="[[Play the moving pictures||Laat de beelden weer bewegen]]">[[Pause||Pauze]]</button>
   </div>
 
-  <!-- The day: four tasks, four houses -->
+  <!-- The day: four tasks, and the app's own tile of each (img/tiles/): bare, painted once the task is done. The drawn street keeps its houses, and their lights go on with the tiles. -->
   <section id="how" aria-labelledby="how-h">
     <div class="wrap">
-      <h2 id="how-h">[[Your day is a street.||Je dag is een straat.]]</h2>
-      <p class="say">[[Finish a task and the lights go on in a house. When the whole street is lit, you're done for the day.||Taak klaar? Dan gaat in een huis het licht aan. Brandt overal licht, dan ben je klaar voor vandaag.]]</p>
+      <h2 id="how-h">[[Paint your day, tile by tile.||Kleur je dag, tegel voor tegel.]]</h2>
+      <p class="say">[[Every task has its own old Dutch tile. Finish the task and the tile gets its colours. When they are all painted, you're done for the day.||Elke taak heeft een eigen oud-Hollandse tegel. Taak klaar? Dan krijgt de tegel kleur. Zijn ze allemaal beschilderd, dan ben je klaar voor vandaag.]]</p>
       <div class="day">
         <div class="stage day-st" data-scene data-n="0" aria-hidden="true">
           <div class="stars">{{STARS}}</div>
@@ -137,12 +137,12 @@
         </div>
         <div>
           <ul class="tasks">
-            <li><button type="button"><span class="sign" lang="nl">Bakkerij</span><span><b>[[Learn new words||Leer nieuwe woorden]]</b><small lang="nl">het brood, de taart, vers</small></span></button></li>
-            <li><button type="button"><span class="sign" lang="nl">Station</span><span><b>[[Listen||Luister]]</b><small>[[Which platform did they say?||Welk spoor noemen ze?]]</small></span></button></li>
-            <li><button type="button"><span class="sign" lang="nl">Huisarts</span><span><b>[[Speak||Spreek]]</b><small>[[Tell the doctor what hurts||Vertel de dokter wat pijn doet]]</small></span></button></li>
-            <li><button type="button"><span class="sign" lang="nl">Café</span><span><b>[[Write||Schrijf]]</b><small>[[Ask a friend to come along||Vraag een vriend mee]]</small></span></button></li>
+            <li><button type="button"><span class="tile"><img src="{{D}}img/tiles/tulips-bare.svg" alt="" width="60" height="60" loading="lazy"><img src="{{D}}img/tiles/tulips.svg" alt="" width="60" height="60" loading="lazy"></span><span><b>[[Learn new words||Leer nieuwe woorden]]</b><small lang="nl">het brood, de taart, vers</small></span></button></li>
+            <li><button type="button"><span class="tile"><img src="{{D}}img/tiles/radio-bare.svg" alt="" width="60" height="60" loading="lazy"><img src="{{D}}img/tiles/radio.svg" alt="" width="60" height="60" loading="lazy"></span><span><b>[[Listen||Luister]]</b><small>[[Which platform did they say?||Welk spoor noemen ze?]]</small></span></button></li>
+            <li><button type="button"><span class="tile"><img src="{{D}}img/tiles/horn-bare.svg" alt="" width="60" height="60" loading="lazy"><img src="{{D}}img/tiles/horn.svg" alt="" width="60" height="60" loading="lazy"></span><span><b>[[Speak||Spreek]]</b><small>[[Tell the doctor what hurts||Vertel de dokter wat pijn doet]]</small></span></button></li>
+            <li><button type="button"><span class="tile"><img src="{{D}}img/tiles/paper-bare.svg" alt="" width="60" height="60" loading="lazy"><img src="{{D}}img/tiles/paper.svg" alt="" width="60" height="60" loading="lazy"></span><span><b>[[Write||Schrijf]]</b><small>[[Ask a friend to come along||Vraag een vriend mee]]</small></span></button></li>
           </ul>
-          <p class="day-end" aria-live="polite" data-t0="[[Tap a task to light its house.||Tik op een taak en het licht gaat aan.]]" data-t1="[[One house lit.||In één huis brandt licht.]]" data-t2="[[Halfway down the street.||Halverwege de straat.]]" data-t3="[[One more to go.||Nog eentje.]]" data-t4="[[All lit. See you tomorrow!||Klaar voor vandaag. Tot morgen!]]">[[Tap a task to light its house.||Tik op een taak en het licht gaat aan.]]</p>
+          <p class="day-end" aria-live="polite" data-t0="[[Tap a task to paint its tile.||Tik op een taak en de tegel krijgt kleur.]]" data-t1="[[One tile painted.||Eén tegel beschilderd.]]" data-t2="[[Halfway there.||Je bent op de helft.]]" data-t3="[[One more to go.||Nog eentje.]]" data-t4="[[All painted. See you tomorrow!||Klaar voor vandaag. Tot morgen!]]">[[Tap a task to paint its tile.||Tik op een taak en de tegel krijgt kleur.]]</p>
         </div>
       </div>
     </div>
@@ -438,7 +438,7 @@
   <section class="end" id="get" aria-labelledby="end-h">
     <div class="stage end-st" data-scene>
       <div class="wrap end-copy">
-        <h2 id="end-h">[[Light your first house tonight.||Doe vanavond het eerste licht aan.]]</h2>
+        <h2 id="end-h">[[Paint your first tile tonight.||Beschilder vanavond je eerste tegel.]]</h2>
         {{STORES:end}}
         <p class="qr">{{QR}}<span>[[Scan it with your phone||Scan met je telefoon]]</span></p>
       </div>

@@ -97,14 +97,17 @@
 .day-st[data-n="4"] .owl { display: none; }
 .day-st[data-n="4"] .owl.zz { display: block; }
 .tasks { list-style: none; margin: 0; padding: 0; }
-.tasks button { display: grid; grid-template-columns: 7.6em 1fr; align-items: center; gap: 2px 18px; width: 100%; min-height: 76px; padding: 12px 0; border: 0; border-bottom: 2px solid var(--line); background: none; color: var(--ink); font: inherit; text-align: start; cursor: pointer; }
+.tasks button { display: grid; grid-template-columns: 60px 1fr; align-items: center; gap: 2px 18px; width: 100%; min-height: 76px; padding: 12px 0; border: 0; border-bottom: 2px solid var(--line); background: none; color: var(--ink); font: inherit; text-align: start; cursor: pointer; }
 .tasks li:first-child button { border-top: 2px solid var(--line); }
-.sign { justify-self: stretch; padding: .42em .5em .46em; background: var(--print-ink); color: #fff8ea; font: 700 .9375rem/1 var(--font-display); letter-spacing: .04em; text-align: center; text-transform: uppercase; }
-.tasks [aria-pressed="true"] .sign, .tasks .done .sign { background: var(--print-yellow); color: var(--print-ink); }
+.tile { position: relative; display: block; width: 60px; height: 60px; }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tile img + img { clip-path: inset(0 100% 0 0); transition: clip-path .5s ease-out; }
+.tasks [aria-pressed="true"] .tile img + img { clip-path: inset(0); }
+@media (prefers-reduced-motion: reduce) { .tile img + img { transition: none; } }
 .tasks b { display: block; font: 700 1.25rem/1.15 var(--font-display); }
 .tasks small { display: block; margin-top: 3px; font-size: 1rem; color: var(--muted); }
 .day-end { min-height: 3em; margin-top: 16px; font-weight: 600; }
-@media (max-width: 519px) { .day-st { --u: .44px; margin-inline: -4px; } .tasks button { grid-template-columns: 6.4em 1fr; gap: 2px 14px; } .sign { font-size: .8125rem; } }
+@media (max-width: 519px) { .day-st { --u: .44px; margin-inline: -4px; } }
 @media (min-width: 520px) and (max-width: 899px) { .day-st { --u: .62px; } }
 @media (min-width: 900px) { .day { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: 48px; } .day-st { --u: clamp(.66px, .062vw, .84px); } }
 
@@ -328,6 +331,8 @@
 /* ---- the last street, at night ---- */
 .lp .end { --sky: #2b2947; padding: 0; color: #fff; }
 .end-st { --u: clamp(.62px, 100vw / 1440, 1.2px); height: calc(660 * var(--u) + 190px); }
+@media (min-width: 900px) and (hover: hover) { .end-st { height: calc(660 * var(--u) + 265px); } }
+@media (min-width: 900px) and (max-width: 1199px) and (hover: hover) { .end-st { height: calc(660 * var(--u) + 320px); } }
 .end-copy { position: relative; z-index: 3; padding-top: clamp(48px, 7vw, 84px); text-align: center; }
 .end-copy h2 { font-size: clamp(2.6rem, 1.7rem + 4vw, 4.8rem); }
 .end-copy .stores { justify-content: center; }
@@ -342,8 +347,6 @@
 :root[data-theme="dark"] .hero-st :is(.moon, .stars) { display: block; }
 :root[data-theme="dark"] .far { opacity: .3; }
 :root[data-theme="dark"] .hero-st .lampje { background-position: 100% 0; }
-:root[data-theme="dark"] .tasks .sign { box-shadow: inset 0 0 0 2px var(--control-line); }
-:root[data-theme="dark"] .tasks .done .sign { box-shadow: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .lp *, .lp *::before, .lp *::after { animation: none !important; }
