@@ -27,11 +27,13 @@
     window.dataLayer = window.dataLayer || []
     gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' })
     gtag('js', new Date())
-    gtag('config', id, {
+    var how = {
       page_location: clean(location.href), page_referrer: d.referrer ? clean(d.referrer) : '',
       allow_google_signals: false, allow_ad_personalization_signals: false,
       cookie_expires: 395 * 24 * 3600, cookie_flags: 'SameSite=Lax;Secure'
-    })
+    }
+    gtag('set', how) // a newer Google container starts by itself and may not wait for 'config'
+    gtag('config', id, how)
     var s = d.createElement('script')
     s.async = true
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id

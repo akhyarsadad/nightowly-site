@@ -38,7 +38,7 @@ PRO_LENGTHS = [(6, "47.48", "7.91"), (12, "89.96", "7.50")]
 if WEB_PRO_URL and not APP_12:
     raise SystemExit("WEB_PRO_URL needs APP_12: app 1.2.0 is the first that never sells a second subscription")
 
-GA_ID = os.environ.get("DUTCHY_GA_ID", "")  # public: it stands in every page
+GA_ID = os.environ.get("DUTCHY_GA_ID", "G-L3EHN89KZN")  # public: it stands in every page (its container is GTM-W9ZX44W2; the owner, 1 Jan 2027)
 if GA_ID and not re.fullmatch(r"G-[A-Z0-9]{6,14}", GA_ID):
     raise SystemExit(f"GA_ID must be a measurement ID like G-AB12CD34EF (got {GA_ID!r})")
 
