@@ -1,12 +1,12 @@
 # Privacy Statement
 
-*Last updated: 29 December 2026*
+*Last updated: <!--if stats-->1 January 2027<!--else-->29 December 2026<!--end-->*
 
 ## The short version
 
 Dutchy has no adverts, needs no account (you can sign in with Google or Apple, for a backup), and does not track you across other apps or websites. Your progress, notes and word lists live on your own device. What the app sends: usage statistics including screen recordings with all text hidden, without your name, but only if you say yes (below; you can turn them off again in Settings at any time), the purchase check under Payments, a bare tally of the introduction screens (see Usage statistics), your user code to our server when you buy and on screens with AI, what you post on the feedback board and your answer to the thumbs question after a lesson (see Sending feedback), your phone’s speech recognition when that works online, your backup to our server if you sign in, and, only when you use AI and agreed to it, your answers to the AI service (see AI check and Owly).
 
-Buying a gift code and asking for our newsletter on our website are separate from the app: see Gift codes (website) and Newsletter (website).
+Buying a gift code and asking for our newsletter on our website are separate from the app: see Gift codes (website) and Newsletter (website).<!--if stats--> So are the visitor statistics of our website, which run only after your yes: see Visitor statistics (website).<!--end-->
 
 Two things deserve an honest explanation, and they are below: speech recognition does not always happen on your device, and the app sends usage statistics to PostHog.
 
@@ -171,9 +171,25 @@ Why, and on what basis (GDPR): your consent. You can take it back at any time wi
 
 How long: until you unsubscribe. Then we delete your address from the list right away. If you never press the button in our first email, we delete it by itself within 31 days.
 
-## Cookies and tracking
+<!--if stats-->## Visitor statistics (website)
 
-Dutchy sets no cookies and contains no advertising or tracking code: nobody follows you through Dutchy across other apps or websites. The usage statistics above keep, only after your yes, their random install number and their queue in the app’s storage, only for our own figures. The lessons are inside the app itself; it does not fetch them from the internet. The network traffic is: the purchase check under Payments (after a purchase, a restore or a change to your subscription, your user code also goes to our own server), the usage statistics when they are on, the bare tally of the introduction screens (see Usage statistics), the feedback board and the thumbs question after a lesson (see Sending feedback), your phone’s speech recognition when that works online, the AI features when you use them (with Owly’s voice, see AI check and Owly; a screen with AI and the Jij → AI-gebruik page also ask our server beforehand whether the AI is available and what you may still use; that sends only your user code, none of your text), signing in and your backup if you sign in, and the voices for A2 to C2 if you download them (see Text to speech).
+This is about the Dutchy pages on nightowly.dev. It is separate from the app.
+
+Only if you say yes in the bar at the bottom of the page do we use Google Analytics to count visits. Before that, and after a no, nothing is loaded from Google and no cookie is set.
+
+What Google Analytics then gets: which Dutchy pages you open and when, how far you scroll, which page or website you came from, the kind of device, browser and language, your country and city, and whether you press a button to a store, to a payment page or to the newsletter. Never what you type, such as your email address, and never your name or a gift code; the page that shows a gift code has no Google Analytics at all.
+
+The cookies: `_ga` and one whose name starts with `_ga_`. They hold a random number that recognises your browser on a next visit, for at most 13 months.
+
+Who handles it: **Google** (Google Ireland Limited, Ireland; Google may process data in the United States) as our processor. Google says it uses the IP address of visitors from the EU only to work out a rough location and does not store it. We have turned off the advertising features. More from Google: https://support.google.com/analytics/answer/12017362
+
+How long: details of single visits are kept for at most 14 months; after that only totals remain.
+
+Why, and on what basis (GDPR): to see which pages help people, with your consent (Article 6(1)(a), and Article 11.7a of the Dutch Telecommunications Act). You take it back as easily as you gave it: press Cookies at the bottom of any Dutchy page and choose No. The cookies are then deleted and nothing more is sent. Your answer itself is kept in your browser, so that we do not ask again.
+
+<!--end-->## Cookies and tracking
+
+<!--if stats-->This part is about the app; for our website, see Visitor statistics (website). <!--end-->Dutchy sets no cookies and contains no advertising or tracking code: nobody follows you through Dutchy across other apps or websites. The usage statistics above keep, only after your yes, their random install number and their queue in the app’s storage, only for our own figures. The lessons are inside the app itself; it does not fetch them from the internet. The network traffic is: the purchase check under Payments (after a purchase, a restore or a change to your subscription, your user code also goes to our own server), the usage statistics when they are on, the bare tally of the introduction screens (see Usage statistics), the feedback board and the thumbs question after a lesson (see Sending feedback), your phone’s speech recognition when that works online, the AI features when you use them (with Owly’s voice, see AI check and Owly; a screen with AI and the Jij → AI-gebruik page also ask our server beforehand whether the AI is available and what you may still use; that sends only your user code, none of your text), signing in and your backup if you sign in, and the voices for A2 to C2 if you download them (see Text to speech).
 
 Instead of a cookie banner, the app asks on its first screen whether you want to share the statistics. Yes and no carry equal weight; without a yes nothing is stored or sent.
 

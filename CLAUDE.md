@@ -57,6 +57,10 @@ Rules for every session in this repository.
   `site/practice_pages.py`; `site/dutchy/practice/practice.js` runs them, nothing is stored or sent. Their data comes from the app (named at the top of that
   file): change it there first. Each Start button has its own `utm_medium` (`level_test`, `knm_test`, `de_het`) in Play Console. KNM amounts change every 1 January:
   check `knm.json`, the KNM article and the PDF then. Every deploy also tells Bing (IndexNow) which pages there are.
+- Google Analytics (the owner, 1 Jan 2027: "Add google analytic also to the web"): `GA_ID` in `site/dutchy_pages.py` is the switch. Dutchy's pages only, and
+  only after a yes in the cookie bar (`stats()`, `site/dutchy/stats.js`; No and Yes weigh the same, as in the app); never on the page with a gift code; no
+  advertising features. Own events: `start_free` and `store_click` (with `placement`), `begin_checkout`, `newsletter_form`. The privacy statement's part
+  "Visitor statistics (website)" goes on with the same switch: change both together. Try it: `DUTCHY_GA_ID=G-TEST123456 python site/build.py _site`.
 - The look: three inks (orange #e25c33, yellow #f8b829, Delft blue #2042a4) on cream #f8ecd4, printed with dots and grain;
   big flat areas; no gradients, no numbered circles, no thin line icons in pale circles. **Owly is never printed or
   redrawn.** `node tools/print/bake.cjs` prints the drawings of `tools/print/art.cjs` into `site/dutchy/img/print/`;

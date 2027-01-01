@@ -1,7 +1,7 @@
 /* Opens every page of a build in a browser, from 320 to 1280 px: node tools/check-pages.cjs _site
    Fails on a script error, a file that does not load, a page that runs off the edge, text that is cut, spills out of its box
    or lies over other text (questions and the menu open, and with text at 125 %), a store badge or a Start button that
-   does nothing (also as an iPhone and an Android phone), a price button with the wrong next step, and a newsletter block whose picture covers its text. Needs Playwright. */
+   does nothing (also as an iPhone and an Android phone), a price button with the wrong next step, a newsletter block whose picture covers its text, and statistics before a yes. Needs Playwright. */
 const { chromium } = require('playwright')
 const fs = require('fs'), http = require('http'), path = require('path')
 const ROOT = path.resolve(process.argv[2] || '_site')
@@ -77,6 +77,7 @@ const WIDTH = { desktop: 1280, phone: 360, iphone: 360, 'big text': 360, small: 
 async function look(browser, base, url, kind) {
   const bad = []
   const c = await browser.newContext({ viewport: { width: WIDTH[kind], height: WIDTH[kind] < 700 ? 760 : 800 }, userAgent: kind === 'iphone' ? IPHONE : undefined, reducedMotion: kind === 'phone' ? 'no-preference' : 'reduce' })
+  await c.addInitScript(() => { try { localStorage.setItem('dutchy-stats', 'no') } catch (e) {} }) // the cookie bar has its own check, below
   const p = await c.newPage()
   // Another server (the feedback board, the mailing list) is not part of the build.
   await p.route((u) => u.origin !== base, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: SERVER }))
@@ -175,6 +176,43 @@ server.listen(0, async () => {
       if (!/play\.google\.com.*medium%3Dhero/.test(gone[1])) found.push(`${u} (android): Start free does not open Google Play`)
     }
     await c.close()
+  }
+  // Google Analytics: nothing from Google before a yes, a yes counts without what stands behind the ?, a no takes the cookies away.
+  const withStats = pages.filter((u) => /id="stats"/.test(fs.readFileSync(path.join(ROOT, u, 'index.html'), 'utf8')))
+  if (withStats.length) {
+    for (const u of pages.filter((u) => u.startsWith('/dutchy/'))) if (withStats.includes(u) === /cadeau\/klaar/.test(u)) found.push(`${u}: ${withStats.includes(u) ? 'has the statistics beside a gift code' : 'has no cookie bar'}`)
+    for (const u of ['/dutchy/', '/dutchy/nl/', '/dutchy/abonnement/']) for (const width of [320, 360, 1280]) {
+      const c = await browser.newContext({ viewport: { width, height: 760 } }), p = await c.newPage(), google = [], say = (t) => found.push(`${u} (statistics, ${width}): ${t}`)
+      p.on('pageerror', (e) => say('script error: ' + e.message))
+      await p.route((x) => x.origin !== base, (r) => { if (/google/.test(r.request().url())) google.push(r.request().url()); return r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }) })
+      await p.goto(base + u + '?s=secret&utm_source=tiktok#x')
+      if (await p.locator('#stats').isVisible()) say('the bar stands over the first screen at once')
+      await p.mouse.wheel(0, 300)
+      await p.locator('#stats').waitFor({ timeout: 3000 }).catch(() => say('the bar does not come'))
+      const box = await p.evaluate(() => { const b = document.getElementById('stats'), r = b.getBoundingClientRect(), [n, y] = [...b.querySelectorAll('button')].map((x) => x.getBoundingClientRect()); return { in: r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight && b.scrollWidth <= b.clientWidth, tall: r.height, same: Math.abs(n.width - y.width) < 1 && n.height === y.height && n.height >= 44 } })
+      if (!box.in || box.tall > 260) say('the bar does not fit: ' + JSON.stringify(box))
+      if (!box.same) say('No and Yes are not the same size')
+      if (google.length || await p.evaluate(() => !!window.dataLayer)) say('Google is asked before a yes')
+      await p.locator('#stats button[value="yes"]').click()
+      await p.waitForFunction(() => window.dataLayer, null, { timeout: 3000 }).catch(() => {})
+      const sent = await p.evaluate(() => JSON.stringify((window.dataLayer || []).map((a) => [...a])))
+      if (!google.some((x) => /gtag\/js\?id=G-/.test(x))) say('a yes does not load Google Analytics')
+      if (!/utm_source=tiktok/.test(sent) || /secret/.test(sent)) say('the address that goes out is wrong: ' + sent)
+      if (u !== '/dutchy/abonnement/') {
+        await p.evaluate(() => { const a = document.querySelector('[data-get]'); a.addEventListener('click', (e) => e.preventDefault()); a.click() })
+        if (!/"start_free",\{"placement":"hero"\}/.test(await p.evaluate(() => JSON.stringify(window.dataLayer.map((a) => [...a]))))) say('Start free is not counted')
+      }
+      await p.evaluate(() => { document.cookie = '_ga=1;path=/'; const s = document.querySelector('dialog[open]'); if (s) s.close('no') })
+      await p.locator('[data-stats]').click()
+      await p.locator('#stats button[value="no"]').click()
+      if (/_ga/.test(await p.evaluate(() => document.cookie))) say('a no leaves the cookies')
+      google.length = 0
+      await p.goto(base + u)
+      await p.mouse.wheel(0, 300)
+      await p.waitForTimeout(300)
+      if (google.length || await p.locator('#stats').isVisible()) say('a no is not remembered')
+      await c.close()
+    }
   }
   await browser.close()
   server.close()
