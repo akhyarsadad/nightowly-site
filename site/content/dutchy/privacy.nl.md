@@ -173,7 +173,7 @@ Hoe lang: tot je je uitschrijft. Dan verwijderen we je adres meteen van de lijst
 
 ## Spelletjes (website)
 
-Dit gaat over de spelletjes op nightowly.dev/dutchy/games en hun scorebord. Spelen kan zonder naam, en dan gaat er niets naar ons.
+Dit gaat over de spelletjes op nightowly.dev/dutchy/games en hun scorebord. Spelen kan zonder naam, en dan bewaren we niets over je. Om je het scorebord te laten zien, vraagt je browser het op bij onze server als de pagina opent.
 
 Zet je jezelf op het scorebord, dan ziet iedereen de naam die je typt en je punten. Gebruik een bijnaam, niet je volledige naam. Wat we bewaren: die naam, je beste score per spel, wanneer je het laatst speelde, en een versleutelde vorm van een willekeurige code die je browser bewaart (zo blijft de naam van jou).
 

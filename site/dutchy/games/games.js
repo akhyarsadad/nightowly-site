@@ -37,7 +37,6 @@ const paint = () => levels.forEach((b, i) => b.setAttribute('aria-pressed', i ==
 levels.forEach((b, i) => { b.onclick = () => { level = i; paint() } })
 paint()
 start.querySelector('.gm-go').onclick = () => round()
-start.querySelector('.gm-see').onclick = () => board()
 
 function show(html) {
   play.innerHTML = html
@@ -152,9 +151,12 @@ async function kick(it, mark) {
 
 const BAR = `<div class="gm-bar"><button type="button" class="gm-x" aria-label="Back to the start of the game">${CROSS}</button></div>`
 const SAY = { name_length: 'Use 2 to 16 letters.', name_signs: 'Only letters, numbers and spaces, and no address or phone number.', name_blocked: 'Please choose another name.', name_taken: 'Somebody already plays with this name. Choose another one.', daily_limit: 'That was a lot of scores for one day. Try again tomorrow.' }
+function end(s, text) {
+  const o = OWLY[!s.lives ? 'oops' : s.ok === ROUND ? 'cheer' : 'happy']
+  return `<div class="gm-end ${s.lives ? '' : 'out'}"><svg viewBox="${o.vb}" aria-hidden="true">${o.h}</svg><div><p class="big">${s.points}</p><h2>${text}</h2></div></div>`
+}
 function finish(s) {
-  const perfect = s.ok === ROUND, mood = !s.lives ? 'oops' : perfect ? 'cheer' : 'happy'
-  show(`${BAR}<div class="gm-end ${s.lives ? '' : 'out'}"><svg viewBox="${OWLY[mood].vb}" aria-hidden="true">${OWLY[mood].h}</svg><div><p class="big">${s.points}</p><h2>${!s.lives ? 'Out of lives' : perfect ? 'Not one wrong' : `${s.ok} of ${ROUND} right`}</h2></div></div>
+  show(`${BAR}${end(s, !s.lives ? 'Out of lives' : s.ok === ROUND ? 'Not one wrong' : `${s.ok} of ${ROUND} right`)}
   ${s.points ? `<form class="gm-form" novalidate><label for="gm-name">Name on the scoreboard</label><input id="gm-name" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Stroopwafel7" value="${esc(mem.get('name', ''))}" aria-describedby="gm-hint">
   <div class="news-trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
   <p class="gm-hint" id="gm-hint" role="status">Everyone can see it, so a nickname is best. <a href="${app.dataset.privacy}">Privacy</a></p><button class="go" type="submit">Put me on the board</button></form><p class="gm-mid"><button type="button" class="lk gm-again">Play again</button></p>`
@@ -175,36 +177,42 @@ function finish(s) {
     if (run !== me) return
     if (!d?.ok || !d.week) return no(SAY[d?.error] || 'The scoreboard does not answer. Try again in a minute.')
     mem.set('name', name)
-    board(d, s.points)
+    onBoard(s, d)
   }
 }
 
-async function board(d, points) {
-  const me = ++run
-  show(`${BAR}<h2>Scoreboard</h2><p class="gm-sub">${TITLE} The best score of each player.</p>
-  <div class="gm-seg"><button type="button">This week</button><button type="button">All time</button></div><div class="gm-rows" role="status"><p class="gm-hint">One moment.</p></div>
-  <p class="gm-mid"><button type="button" class="go gm-again">Play${points ? ' again' : ''}</button>${points ? '<button type="button" class="lk gm-share">Share my score</button>' : ''}</p>`)
-  $('.gm-again').onclick = () => points ? round() : home()
+// On the board: the round's last screen, and the board beside it (under it on a phone) with this player in yellow.
+function onBoard(s, d) {
+  run++
+  show(`${BAR}${end(s, `You’re number ${d.week.rank || 1} this week`)}<p class="gm-mid"><button type="button" class="go gm-again">Play again</button><button type="button" class="lk gm-share">Share my score</button></p>`)
+  $('.gm-again').onclick = () => round()
   const share = $('.gm-share')
-  if (share) share.onclick = () => {
-    const text = `I have ${points} points in ${TITLE} Can you beat me?`, url = location.origin + location.pathname
+  share.onclick = () => {
+    const text = `I have ${s.points} points in ${TITLE} Can you beat me?`, url = location.origin + location.pathname
     if (navigator.share) navigator.share({ text, url }).catch(() => {})
     else navigator.clipboard?.writeText(text + ' ' + url).then(() => { share.textContent = 'Copied'; setTimeout(() => { share.textContent = 'Share my score' }, 2000) }, () => {})
   }
-  const tabs = all('.gm-seg button')
-  const draw = (i) => {
-    const b = i ? d.all : d.week, row = (r, n) => `<li${r.me ? ' class="me"' : ''}><i>${n}</i><span>${esc(r.name)}</span><b>${Number(r.points)}</b></li>`
-    tabs.forEach((t, j) => t.setAttribute('aria-pressed', i === j))
-    $('.gm-rows').innerHTML = b.top.length ? `<ol>${b.top.map((r, n) => row(r, n + 1)).join('')}${b.rank > b.top.length ? row({ me: 1, name: mem.get('name', 'You'), points: b.points }, b.rank) : ''}</ol>` : `<p class="gm-empty">${i ? 'Nobody' : 'Nobody this week'} yet. The first place is free.</p>`
-  }
-  tabs.forEach((t, i) => { t.onclick = () => d && draw(i) })
-  tabs[0].setAttribute('aria-pressed', true); tabs[1].setAttribute('aria-pressed', false)
-  if (!d) {
-    const player = mem.get('player', '')
-    try { d = await (await fetch(`${API}?game=${game}${player ? '&player=' + player : ''}`)).json() } catch {}
-    if (run !== me) return
-    if (!d?.ok || !d.week) { d = null; $('.gm-rows').innerHTML = '<p class="gm-empty">The scoreboard does not answer. Try again in a minute.</p>'; return }
-  }
-  draw(0)
+  scores = d; draw(0)
 }
+
+// The scoreboard stands in the page beside the game, all the time (the owner, 2 Jan 2027: "put scoreboard beside the game itself").
+const side = document.getElementById('board'), rows = $('.gm-rows', side), tabs = all('.gm-seg button', side)
+let scores = null
+function draw(i) {
+  const b = i ? scores.all : scores.week, row = (r, n) => `<li${r.me ? ' class="me"' : ''}><i>${n}</i><span>${esc(r.name)}</span><b>${Number(r.points)}</b></li>`
+  tabs.forEach((t, j) => t.setAttribute('aria-pressed', i === j))
+  rows.innerHTML = b.top.length ? `<ol>${b.top.map((r, n) => row(r, n + 1)).join('')}${b.rank > b.top.length ? row({ me: 1, name: mem.get('name', 'You'), points: b.points }, b.rank) : ''}</ol>` : `<p class="gm-empty">Nobody is here yet${i ? '' : ' this week'}, so the first place is free. Play a round and take it.</p>`
+}
+tabs.forEach((t, i) => { t.onclick = () => scores && draw(i) })
+async function load() {
+  rows.innerHTML = '<p class="gm-empty">One moment.</p>'
+  const player = mem.get('player', '')
+  let d
+  try { d = await (await fetch(`${API}?game=${game}${player ? '&player=' + player : ''}`)).json() } catch {}
+  if (scores) return // somebody's own score came in first
+  if (d?.ok && d.week) { scores = d; return draw(0) }
+  rows.innerHTML = '<p class="gm-empty">The scoreboard isn’t loading right now. You can play, and try again in a minute.</p><button type="button" class="lk">Try again</button>'
+  $('button', rows).onclick = load
+}
+load()
 }
