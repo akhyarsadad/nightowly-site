@@ -65,7 +65,7 @@ WORDS = {
                pdf="Gratis KNM-pdf", practice="Gratis oefenen", footer="Voettekst"),
 }
 # English pages with no Dutch twin: the language switch goes to the Dutch home page.
-ONLY_EN = ("dutchy/practice", "dutchy/level-test", "dutchy/knm-test", "dutchy/de-het", "dutchy/games", "dutchy/knm-pdf", "dutchy/blog", "dutchy/c")
+ONLY_EN = ("dutchy/practice", "dutchy/level-test", "dutchy/knm-test", "dutchy/a2-reading-test", "dutchy/a2-listening-test", "dutchy/de-het", "dutchy/games", "dutchy/knm-pdf", "dutchy/blog", "dutchy/c") + tuple(f"dutchy/{l}/" for l in practice_pages.LANGS)
 
 
 def up(folder: str, target: str) -> str:
@@ -459,15 +459,21 @@ ARTICLE = """<!doctype html>
 """
 
 
-def _page(folder: str, title: str, description: str, main: str, ld: list, seo_tags, image: str = "", alt: str = "", article: bool = False, css: tuple = ("blog/blog.css",), cls: str = "bl", js="") -> str:
+def _page(folder: str, title: str, description: str, main: str, ld: list, seo_tags, image: str = "", alt: str = "", article: bool = False, css: tuple = ("blog/blog.css",), cls: str = "bl", js="", alts: dict | None = None, lang: str = "en", rtl: bool = False) -> str:
     d, root = up(folder, "dutchy"), up(folder, "")
-    seo = seo_tags(folder, "en", title, description, None, image=image, image_alt=alt, article=article)
-    return ARTICLE.format(
+    seo = seo_tags(folder, lang, title, description, None, image=image, image_alt=alt, article=article, alts=alts)
+    text = ARTICLE.format(
         title=html.escape(title), description=html.escape(description, quote=True), d=d, root=root, seo=seo, cls=cls,
         css="\n".join(f'<link rel="stylesheet" href="{d}{c}">' for c in css), js="".join(f'\n<script src="{d}{j}" defer></script>' for j in ([js] if isinstance(js, str) else js) if j),
         ld=json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False, indent=1).replace("</", "<\\/"),
         header=header(folder), main=main, footer=footer(folder), soon=soon("en", folder),
     )
+    if lang != "en":  # only the main part is translated: the rest says that it is English
+        text = text.replace('<html lang="en">', f'<html lang="{lang}">', 1).replace('<a class="skip"', '<a lang="en" class="skip"', 1)
+        text = re.sub(r'<(header|footer|dialog|section class="stats")(?=[ >])', r'<\1 lang="en"', text)
+        if rtl:
+            text = text.replace('<main id="main"', '<main dir="rtl" id="main"', 1)
+    return text
 
 
 def crumbs(*items: tuple[str, str]) -> dict:

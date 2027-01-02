@@ -36,6 +36,40 @@
 .res-list li { padding-block: 10px; border-top: 2px solid var(--line); }
 .res-list small { display: block; color: var(--muted); font-size: 1rem; }
 
+/* a text or a recording with its questions */
+.js .set:not(.on) { display: none; }
+.set + .set { margin-top: 56px; }
+.js .set { margin-top: 0; }
+.set-q { margin-top: 26px; }
+.text { padding: 22px 22px 24px; border: 2px solid var(--control-line); border-radius: 14px; background: var(--surface); }
+.pg .text p + p { margin-top: 12px; }
+.pg .text .text-t { font: 700 1.3125rem/1.2 var(--font-display); }
+.pg .intro { font-size: 1.125rem; }
+.said { margin-top: 18px; }
+.said[hidden] { display: none; }
+.said summary { min-height: 44px; padding-block: 10px; font-weight: 600; cursor: pointer; }
+.pg .said p { margin-top: 6px; }
+.pg .why .ask { margin-bottom: 8px; font-weight: 600; }
+@media (min-width: 900px) {
+  .quiz.read-it { max-width: 1120px; }
+  .read-it .set { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .read-it .set-q { margin-top: 0; }
+  .js.read-it .next-row { width: calc(50% - 24px); margin-inline-start: auto; }
+}
+
+/* the other languages */
+.tongues { display: flex; flex-wrap: wrap; gap: 0 22px; padding-top: 12px; }
+.tongues > * { display: inline-flex; align-items: center; min-height: 44px; }
+.tongues a { color: inherit; text-underline-offset: 5px; }
+[dir=rtl] h1, [dir=rtl] h2, [dir=rtl] .res-big { letter-spacing: 0; }
+[dir=rtl] [lang=nl], [dir=rtl] .gap { direction: ltr; unicode-bidi: isolate; }
+[dir=rtl] .q h2, [dir=rtl] .opts, [dir=rtl] .text, [dir=rtl] .said div, [dir=rtl] .res-list li { text-align: left; }
+[dir=rtl] .opts { direction: ltr; }
+[dir=rtl] .res-big { direction: ltr; text-align: right; }
+[dir=rtl] .mark { direction: rtl; unicode-bidi: isolate; text-align: left; }
+
+@media (max-width: 519px) { .top h1:lang(pl) { font-size: 1.5625rem; } } /* niderlandzkiego is one long word */
+
 /* de or het */
 .dh label { display: block; margin-bottom: 8px; font-weight: 600; }
 .dh-row { display: flex; gap: 12px; }

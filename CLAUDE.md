@@ -57,6 +57,11 @@ Rules for every session in this repository.
   `site/practice_pages.py`; `site/dutchy/practice/practice.js` runs them, nothing is stored or sent. Their data comes from the app (named at the top of that
   file): change it there first. Each Start button has its own `utm_medium` (`level_test`, `knm_test`, `de_het`) in Play Console. KNM amounts change every 1 January:
   check `knm.json`, the KNM article and the PDF then. Every deploy also tells Bing (IndexNow) which pages there are.
+- The A2 tests and other languages (2 Jan 2027, the owner: "go"): `a2-reading-test/` and `a2-listening-test/` are a part of one of the app's eight A2 papers,
+  made by `tools/practice_a2.py` (Dutch: change it in the app first). `practice/`, `level-test/`, both A2 tests and `knm-test/` also stand in Turkish, Arabic and
+  Polish (`dutchy/tr/`, `ar/`, `pl/`): every English text there goes through `t()`, its translations are in `site/content/dutchy/practice/i18n/`, and the build stops when one
+  is missing. So a changed English text needs its three translations at once. Made by Claude; no native speaker has read them yet. A new language: `LANGS`, its file, `OG_LOCALE`.
+  Sources in Play Console: `a2_reading`, `a2_listening`, with the language as the campaign.
 - Google Analytics (the owner, 1 Jan 2027: "Add google analytic also to the web"): `GA_ID` in `site/dutchy_pages.py` is the switch. Dutchy's pages only, and
   only after a yes in the cookie bar (`stats()`, `site/dutchy/stats.js`; No and Yes weigh the same, as in the app); never on the page with a gift code; no
   advertising features. Own events: `start_free` and `store_click` (with `placement`), `begin_checkout`, `newsletter_form`. The ID the owner was given, `GTM-W9ZX44W2`, is the container of `G-L3EHN89KZN`. Google gets a page's whole address: nothing private behind a `?` there. The privacy statement's part
