@@ -72,6 +72,9 @@ Rules for every session in this repository.
   app's Worker (`worker/src/scores.ts`); the owner hides a name on `/v1/board/admin`. Ten more ideas are drawn on the trial page of that day.
   Both store badges stand right under each game, its score and its scoreboard, and on the list (`get_app`; the owner, 2 Jan 2027); they go away while a round is played, and the cookie bar waits too (it lay over the buttons). Sources: `games`, `game_de_het`, `game_kick`.
   The scoreboard stands beside the game all the time, also while a round is played (`#board`; the owner, 2 Jan 2027: "put scoreboard beside the game itself"); under it on a phone.
+  A round (the owner, 2 Jan 2027): Play asks for the name first ("the name ask after klik start"; it is checked at once, `check: true`, and remembered), then one minute and three lives
+  ("game give time 1 minute"), as many words as you can; no delay after a mistake ("there delay if answered wrong. fix this"): under half a second, the right answers stand on the last screen. The score goes on the board by itself.
+  The Worker's `GAMES` caps the answers a minute can hold (100 and 80).
 - Dutchy's own accounts stand in every Dutchy footer (`SOCIAL` in `site/dutchy_pages.py`; the owner, 2 Jan 2027). The owner's YouTube channel is personal: not there.
 - Never blunt (the owner, 2 Jan 2027: "stop this bluntness moving forward"): every text a visitor reads is warm and kind, says what is in it for them and puts worries to rest, with true
   facts only. That goes for small print, errors and buttons too ("No, thanks", not "No").

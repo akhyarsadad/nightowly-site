@@ -344,8 +344,8 @@ def game_de_het(badges) -> tuple:
     </ul>
     <p><a href="../../de-het/">Look up any noun in the de or het checker</a></p>
   </div></section>"""
-    main = game_page("de-het", "A word walks in. Which door is right? Three wrong and the round ends.", "Want more words like these? In Dutchy you learn each noun together with its de or het, and you hear how it sounds. It's free to start.", "game_de_het", rest, badges)
-    return ("games/de-het", "De or het game: play online with a scoreboard (free)", "Play de or het: ten Dutch nouns, two doors, three lives. Levels A1, A2 and B1, with the rule after each mistake and a weekly scoreboard. Free, no account.", main, "cover-de-het-game", "The Dutch word huis stands between a blue door, de, and a yellow door, het")
+    main = game_page("de-het", "A word walks in. Which door is right? You have one minute and three lives.", "Want more words like these? In Dutchy you learn each noun together with its de or het, and you hear how it sounds. It's free to start.", "game_de_het", rest, badges)
+    return ("games/de-het", "De or het game: play online with a scoreboard (free)", "Play de or het: two doors, one minute, three lives. Levels A1, A2 and B1, with the right answers after the round and a weekly scoreboard. Free, no account.", main, "cover-de-het-game", "The Dutch word huis stands between a blue door, de, and a yellow door, het")
 
 
 def game_kick(badges) -> tuple:
@@ -363,7 +363,7 @@ def game_kick(badges) -> tuple:
     <div class="gm-table"><div><h3>These kick it to the end</h3><ul>{rows(1)}</ul></div><div><h3>These leave it alone</h3><ul>{rows(0)}</ul></div></div>
     <p class="next-row"><a class="lk" href="../../blog/dutch-word-order/">Dutch word order, explained</a></p>
   </section>"""
-    main = game_page("kick-the-verb", "“Omdat” kicks the verb to the end. “Want” doesn't. Kick it or leave it? Three wrong and the round ends.", "Want to get better at this? In Dutchy you practise word order in every unit, a little at a time. It's free to start.", "game_kick", rest, badges)
+    main = game_page("kick-the-verb", "“Omdat” kicks the verb to the end. “Want” doesn't. Kick it or leave it? You have one minute and three lives.", "Want to get better at this? In Dutchy you practise word order in every unit, a little at a time. It's free to start.", "game_kick", rest, badges)
     return ("games/kick-the-verb", "Kick the verb: a Dutch word order game (free)", "Does the verb go to the end? Kick it or leave it after omdat, want, als, dat and more. Levels A1, A2 and B1, with a weekly scoreboard. Free, no account.", main, "cover-kick-the-verb", "A green boot kicks the Dutch word ben, which refuses to move")
 
 

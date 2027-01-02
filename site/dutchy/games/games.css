@@ -71,7 +71,7 @@
 .sent .end { width: 52px; height: 42px; border: 3px dashed var(--print-ink); border-radius: 12px; opacity: .65; }
 .boot { position: absolute; z-index: 4; width: 92px; opacity: 0; pointer-events: none; }
 .pg .eng { margin-top: 28px; }
-.gm-why { min-height: 92px; padding-top: 14px; line-height: 1.4; }
+.gm-why { min-height: 92px; padding-block: 14px 10px; line-height: 1.4; }
 .gm-why b { display: block; font: 700 1.3rem/1.3 var(--font-display); }
 .gm-why.ok b { color: #17594a; }
 .gm-why.bad b, .err { color: #a02d15; }
@@ -120,6 +120,13 @@
 .gm-table small { display: block; color: var(--muted); font-size: 1rem; }
 @media (min-width: 900px) { .gm-table { grid-template-columns: 1fr 1fr; gap: 64px; } }
 @media (prefers-reduced-motion: reduce) { .leaf, .track i { transition: none; } }
+.gm-bar .track i { width: 100%; transition: width .2s linear; }
+.sec { min-width: 1.5em; text-align: center; font: 700 1.6rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.sec.low { color: #a02d15; }
+:root[data-theme="dark"] .sec.low { color: #ffb39e; }
+.pg .gm-rank { margin-top: 16px; font-weight: 600; }
+.gm-rank:empty { display: none; }
+.pg .gm-hint:empty { display: none; }
 /* The app, right under the game, the score and the scoreboard; away while a round is played. */
 .gm-app { width: min(600px, 100%); margin-inline: auto; padding: 0 16px 44px; }
 .gm:has(.gm-field) ~ .gm-app { display: none; }
@@ -138,3 +145,5 @@ body:has(.gm-field) .stats { display: none; }
   .gm-duo > .gm, .gm-duo > .gm-app { grid-column: 1; }
   .gm-duo > .gm-board { grid-column: 2; grid-row: 1 / 3; position: sticky; top: 0; padding: 34px 0 36px; }
 }
+/* The game changes height between its screens: the page stays at its top, not at the scoreboard under it. */
+html:has(.gm-duo) { overflow-anchor: none; }

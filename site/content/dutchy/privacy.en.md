@@ -175,11 +175,11 @@ How long: until you unsubscribe. Then we delete your address from the list right
 
 This is about the games on nightowly.dev/dutchy/games and their scoreboard. You can play without a name, and then we keep nothing about you. To show you the scoreboard, your browser asks our server for it when the page opens.
 
-If you put yourself on the scoreboard, everyone can see the name you type and your points. Use a nickname, not your full name. What we keep: that name, your best score per game, when you last played, and a scrambled form of a random code that your browser keeps (so that the name stays yours).
+The game asks for a name before the round. If you give one, your score goes on the scoreboard after the round, where everyone can see that name and your points. Use a nickname, not your full name. What we keep: that name, your best score per game, when you last played, and a scrambled form of a random code that your browser keeps (so that the name stays yours).
 
 Who handles it: **Cloudflare**, which runs our server, as under AI check and Owly. For one day our server also keeps a scrambled form of your network address, to stop abuse.
 
-Why, and on what basis (GDPR): your consent, which you give by pressing “Put me on the board”. You can take it back at any time: email us the name and we remove it. We may hide a name that is rude.
+Why, and on what basis (GDPR): your consent, which you give by typing a name and pressing “Play with this name” or “Put me on the board”. You can take it back at any time: email us the name and we remove it. We may hide a name that is rude.
 
 How long: until you ask us to remove it, or until you have not played for a year.
 

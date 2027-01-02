@@ -175,11 +175,11 @@ Hoe lang: tot je je uitschrijft. Dan verwijderen we je adres meteen van de lijst
 
 Dit gaat over de spelletjes op nightowly.dev/dutchy/games en hun scorebord. Spelen kan zonder naam, en dan bewaren we niets over je. Om je het scorebord te laten zien, vraagt je browser het op bij onze server als de pagina opent.
 
-Zet je jezelf op het scorebord, dan ziet iedereen de naam die je typt en je punten. Gebruik een bijnaam, niet je volledige naam. Wat we bewaren: die naam, je beste score per spel, wanneer je het laatst speelde, en een versleutelde vorm van een willekeurige code die je browser bewaart (zo blijft de naam van jou).
+Voor de ronde vraagt het spel om een naam. Vul je er een in, dan komt je score na de ronde op het scorebord, waar iedereen die naam en je punten ziet. Gebruik een bijnaam, niet je volledige naam. Wat we bewaren: die naam, je beste score per spel, wanneer je het laatst speelde, en een versleutelde vorm van een willekeurige code die je browser bewaart (zo blijft de naam van jou).
 
 Wie het verwerkt: **Cloudflare**, dat onze server draait, zoals onder AI-beoordeling en Owly. Onze server bewaart ook een dag lang een versleutelde vorm van je netwerkadres, tegen misbruik.
 
-Waarom, en op welke grondslag (AVG): jouw toestemming, die je geeft met de knop “Put me on the board”. Die trek je op elk moment in: mail ons de naam en we halen hem weg. Een grove naam kunnen we verbergen.
+Waarom, en op welke grondslag (AVG): jouw toestemming, die je geeft door een naam in te vullen en op “Play with this name” of “Put me on the board” te drukken. Die trek je op elk moment in: mail ons de naam en we halen hem weg. Een grove naam kunnen we verbergen.
 
 Hoe lang: tot je ons vraagt hem weg te halen, of tot je een jaar niet hebt gespeeld.
 
