@@ -70,6 +70,8 @@ Rules for every session in this repository.
   `site/practice_pages.py`, played by `site/dutchy/games/games.js`. A word is alive and refuses a wrong answer (the owner: "if the word doesn't want to be kick then wrong"). The questions:
   `site/content/dutchy/practice/games.json`; a kicked sentence never has a part with a preposition that may also stay behind the verb ("omdat zij werkt in Utrecht" is Dutch too). The scoreboard is the
   app's Worker (`worker/src/scores.ts`); the owner hides a name on `/v1/board/admin`. Ten more ideas are drawn on the trial page of that day.
+  Both store badges stand right under each game, its score and its scoreboard, and on the list (`get_app`; the owner, 2 Jan 2027); they go away while a round is played, and the cookie bar waits too (it lay over the buttons). Sources: `games`, `game_de_het`, `game_kick`.
+- Dutchy's own accounts stand in every Dutchy footer (`SOCIAL` in `site/dutchy_pages.py`; the owner, 2 Jan 2027). The owner's YouTube channel is personal: not there.
 - Never blunt (the owner, 2 Jan 2027: "stop this bluntness moving forward"): every text a visitor reads is warm and kind, says what is in it for them and puts worries to rest, with true
   facts only. That goes for small print, errors and buttons too ("No, thanks", not "No").
   And plain: no slogans, no "…, never …" lines (the owner: "its also so ai").
