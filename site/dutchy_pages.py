@@ -114,10 +114,10 @@ def header(folder: str) -> str:
 
 # The question before any statistics: No and Yes weigh the same, as in the app. stats.js shows the bar and does the rest.
 STATS = {
-    "en": dict(label="Cookies", ask="May we count your visit? With your yes, Google Analytics sets cookies and shows us which pages help. No ads.", more="Read more",
-               link="#visitor-statistics-website", no="No", yes="Yes"),
-    "nl": dict(label="Cookies", ask="Mogen we je bezoek meetellen? Na je ja plaatst Google Analytics cookies en zien we welke pagina's helpen. Geen advertenties.", more="Lees meer",
-               link="#bezoekcijfers-website", no="Nee", yes="Ja"),
+    "en": dict(label="Cookies", ask="Will you help us make Dutchy better? With a yes, Google Analytics cookies show us which pages are useful. No ads, and never your name or what you type. With a no, everything works just the same.", more="Read more",
+               link="#visitor-statistics-website", no="No, thanks", yes="Yes, sure"),
+    "nl": dict(label="Cookies", ask="Help je ons om Dutchy beter te maken? Met een ja laten cookies van Google Analytics ons zien welke pagina's handig zijn. Geen reclame, en nooit je naam of wat je typt. Met een nee werkt alles precies hetzelfde.", more="Lees meer",
+               link="#bezoekcijfers-website", no="Nee, bedankt", yes="Ja, prima"),
 }
 
 
