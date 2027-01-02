@@ -63,7 +63,7 @@ Rules for every session in this repository.
   is missing. So a changed English text needs its three translations at once. Made by Claude; no native speaker has read them yet. A new language: `LANGS`, its file, `OG_LOCALE`.
   Sources in Play Console: `a2_reading`, `a2_listening`, with the language as the campaign.
 - Google Analytics (the owner, 1 Jan 2027: "Add google analytic also to the web"): `GA_ID` in `site/dutchy_pages.py` is the switch. Dutchy's pages only, and
-  only after a yes in the cookie bar (`stats()`, `site/dutchy/stats.js`; No and Yes weigh the same, as in the app; a warm tone, the owner, 2 Jan 2027: "the text is too blunt", "make it that its not hamful": say what is not collected, only what is true); never on the page with a gift code; no
+  only after a yes in the cookie bar (`stats()`, `site/dutchy/stats.js`; No and Yes weigh the same, as in the app; the text in the bar is the owner's own, 2 Jan 2027: "the website is asking for cookie"; the why stands behind its link); never on the page with a gift code; no
   advertising features. Own events: `start_free` and `store_click` (with `placement`), `begin_checkout`, `newsletter_form`. The ID the owner was given, `GTM-W9ZX44W2`, is the container of `G-L3EHN89KZN`. Google gets a page's whole address: nothing private behind a `?` there. The privacy statement's part
   "Visitor statistics (website)" goes on with the same switch: change both together. Try it: `DUTCHY_GA_ID=G-TEST123456 python site/build.py _site`.
 - Games (1 Jan 2027, the owner: "various games about dutch ... with scoreboard", "Put it in the web"): `games/` lists `games/de-het/` and `games/kick-the-verb/`, made by
@@ -72,6 +72,7 @@ Rules for every session in this repository.
   app's Worker (`worker/src/scores.ts`); the owner hides a name on `/v1/board/admin`. Ten more ideas are drawn on the trial page of that day.
 - Never blunt (the owner, 2 Jan 2027: "stop this bluntness moving forward"): every text a visitor reads is warm and kind, says what is in it for them and puts worries to rest, with true
   facts only. That goes for small print, errors and buttons too ("No, thanks", not "No").
+  And plain: no slogans, no "…, never …" lines (the owner: "its also so ai").
 - The look: three inks (orange #e25c33, yellow #f8b829, Delft blue #2042a4) on cream #f8ecd4, printed with dots and grain;
   big flat areas; no gradients, no numbered circles, no thin line icons in pale circles. **Owly is never printed or
   redrawn.** `node tools/print/bake.cjs` prints the drawings of `tools/print/art.cjs` into `site/dutchy/img/print/`;
