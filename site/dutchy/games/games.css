@@ -113,13 +113,19 @@
 .gm-rows b { font: 700 1.25rem/1 var(--font-display); }
 .gm-rows .me { border-color: transparent; border-radius: 14px; background: var(--print-yellow); color: var(--print-ink); }
 .pg .gm-empty { padding: 24px 0; }
-.gm-get { display: grid; gap: 12px; margin-top: 26px; padding: 20px; border-radius: 18px; background: var(--sky); color: var(--on-sky); }
-.gm-get .go { width: 100%; }
-.gm-get .go.quiet { box-shadow: inset 0 0 0 2px var(--on-sky); color: var(--on-sky); }
 .gm-table { display: grid; gap: 30px; margin-top: 26px; }
 .gm-table ul { margin: 10px 0 0; padding: 0; list-style: none; }
 .gm-table li { padding-block: 10px; border-top: 2px solid var(--line); }
 .gm-table small { display: block; color: var(--muted); font-size: 1rem; }
 @media (min-width: 900px) { .gm-table { grid-template-columns: 1fr 1fr; gap: 64px; } }
 @media (prefers-reduced-motion: reduce) { .leaf, .track i { transition: none; } }
-.gm-get { margin-bottom: 30px; }
+/* The app, right under the game, the score and the scoreboard; away while a round is played. */
+.gm-app { width: min(600px, 100%); margin-inline: auto; padding: 0 16px 44px; }
+.gm:has(.gm-field) ~ .gm-app { display: none; }
+.gm-get { padding: 20px; border-radius: 18px; background: var(--sky); color: var(--on-sky); }
+.gm-get h2 { font-size: 1.6rem; }
+.gm-get p { margin-top: 6px; }
+.gm-get .stores { margin-top: 16px; }
+@media (max-width: 420px) { .gm-get .stores { gap: 10px; } .gm-get .stores a, .gm-get .stores button { align-items: center; } .gm-get .stores img { height: 42px; } }
+/* The cookie bar would lie over "Kick it!" and the doors: it waits until the round is over. */
+body:has(.gm-field) .stats { display: none; }

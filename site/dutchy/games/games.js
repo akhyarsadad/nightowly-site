@@ -5,7 +5,7 @@
 const API = 'https://dutchy-ai.akhyarsadad.workers.dev/v1/scores'
 const LEVELS = ['A1', 'A2', 'B1'], ROUND = 10, LIVES = 3
 const app = document.getElementById('game'), start = app.querySelector('.gm-start'), game = app.dataset.game
-const DATA = JSON.parse(document.getElementById('game-data').textContent), TITLE = app.dataset.title, GO = document.querySelector('.gm-get')
+const DATA = JSON.parse(document.getElementById('game-data').textContent), TITLE = app.dataset.title
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
@@ -184,10 +184,7 @@ async function board(d, points) {
   show(`${BAR}<h2>Scoreboard</h2><p class="gm-sub">${TITLE} The best score of each player.</p>
   <div class="gm-seg"><button type="button">This week</button><button type="button">All time</button></div><div class="gm-rows" role="status"><p class="gm-hint">One moment.</p></div>
   <p class="gm-mid"><button type="button" class="go gm-again">Play${points ? ' again' : ''}</button>${points ? '<button type="button" class="lk gm-share">Share my score</button>' : ''}</p>`)
-  const box = GO.cloneNode(true); box.hidden = false; play.append(box)
   $('.gm-again').onclick = () => points ? round() : home()
-  // The cloned button needs the page's own way to the app (a window with a code on a computer): the first one has it.
-  $('a', box).addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); GO.querySelector('a').click() })
   const share = $('.gm-share')
   if (share) share.onclick = () => {
     const text = `I have ${points} points in ${TITLE} Can you beat me?`, url = location.origin + location.pathname

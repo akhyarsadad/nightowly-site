@@ -288,16 +288,23 @@ GAMES = [
 ]
 
 
-def game_list(play, D) -> tuple:
+def get_app(text: str, stores: str) -> str:
+    """Both store badges right under the game (the owner, 2 Jan 2027: a download button for each platform under the games).
+    It stands under the score and the scoreboard too, and waits while a round is played (games.css)."""
+    return f'<section class="gm-app" aria-labelledby="app-h"><div class="gm-get"><h2 id="app-h">Get the Dutchy app</h2><p>{text}</p>{stores}</div></section>'
+
+
+def game_list(badges) -> tuple:
     rows = "".join(f'<li><a class="gm-card" href="{f}/"><div class="gm-pic" data-gm="{g}"></div><div><h2>{t}</h2><p>{p}</p><span class="go">Play</span></div></a></li>' for f, t, g, p in GAMES)
     main = f"""  <section class="wrap block pr-hub"><h1>Dutch games</h1>
     <p class="lead">One minute each, in three levels. Get on the scoreboard. Free, and you don't need an account.</p>
     <ul class="gm-list">{rows}</ul></section>
+  {get_app("Want to learn more Dutch? Dutchy takes you from your first words to your exam, and it's free to start.", badges("dutchy/games", "games"))}
   {more('games')}"""
     return ("games", "Dutch games online: de or het, and word order (free)", "Free games for learning Dutch: choose de or het, and kick the verb to the end of the sentence. Three levels and a weekly scoreboard. No account needed.", main, "cover-games", "A green boot kicks the Dutch word ben, which refuses to move")
 
 
-def game_page(slug: str, lead: str, ask: str, medium: str, rest: str, play) -> str:
+def game_page(slug: str, lead: str, ask: str, medium: str, rest: str, badges) -> str:
     """One game: its start screen stands in the page, games.js plays it in the same place."""
     _, name, key, _ = next(g for g in GAMES if g[0] == slug)
     G = load("games")["kicks" if key == "kick" else "nouns"]
@@ -315,12 +322,12 @@ def game_page(slug: str, lead: str, ask: str, medium: str, rest: str, play) -> s
     </div>
   </section>
   <script type="application/json" id="game-data">{data}</script>
+  {get_app(ask, badges(f"dutchy/games/{slug}", medium))}
   {rest}
-  <section class="wrap"><div class="gm-get"><p>{ask}</p><a class="go quiet" data-get href="{play(medium)}">Start free</a></div></section>
   <section class="wrap block pr-more" aria-labelledby="more-h"><h2 id="more-h">Play and practise more</h2><ul>{"".join(f'<li><a class="lk" href="../{f}/">{t}</a></li>' for f, t, _, _ in GAMES if f != slug)}{"".join(f'<li><a class="lk" href="../../{f}/">{"De or het checker" if f == "de-het" else t}</a></li>' for f, t, _, _ in CARDS if f != "games")}</ul></section>"""
 
 
-def game_de_het(play, D) -> tuple:
+def game_de_het(badges) -> tuple:
     rest = f"""<section class="panel" aria-labelledby="rules-h"><div class="wrap">
     <h2 id="rules-h">How to guess right</h2>
     <ul>
@@ -331,11 +338,11 @@ def game_de_het(play, D) -> tuple:
     </ul>
     <p><a href="../../de-het/">Look up any noun in the de or het checker</a></p>
   </div></section>"""
-    main = game_page("de-het", "A word walks in. Which door is right? Three wrong and the round ends.", "In Dutchy you learn every noun with its article, and hear it.", "game_de_het", rest, play)
+    main = game_page("de-het", "A word walks in. Which door is right? Three wrong and the round ends.", "Want more words like these? In Dutchy you learn each noun together with its de or het, and you hear how it sounds. It's free to start.", "game_de_het", rest, badges)
     return ("games/de-het", "De or het game: play online with a scoreboard (free)", "Play de or het: ten Dutch nouns, two doors, three lives. Levels A1, A2 and B1, with the rule after each mistake and a weekly scoreboard. Free, no account.", main, "cover-de-het-game", "The Dutch word huis stands between a blue door, de, and a yellow door, het")
 
 
-def game_kick(play, D) -> tuple:
+def game_kick(badges) -> tuple:
     def rows(k):
         seen, out = set(), []
         for rows_ in load("games")["kicks"].values():
@@ -350,7 +357,7 @@ def game_kick(play, D) -> tuple:
     <div class="gm-table"><div><h3>These kick it to the end</h3><ul>{rows(1)}</ul></div><div><h3>These leave it alone</h3><ul>{rows(0)}</ul></div></div>
     <p class="next-row"><a class="lk" href="../../blog/dutch-word-order/">Dutch word order, explained</a></p>
   </section>"""
-    main = game_page("kick-the-verb", "“Omdat” kicks the verb to the end. “Want” doesn't. Kick it or leave it? Three wrong and the round ends.", "In Dutchy you practise word order in every unit, step by step.", "game_kick", rest, play)
+    main = game_page("kick-the-verb", "“Omdat” kicks the verb to the end. “Want” doesn't. Kick it or leave it? Three wrong and the round ends.", "Want to get better at this? In Dutchy you practise word order in every unit, a little at a time. It's free to start.", "game_kick", rest, badges)
     return ("games/kick-the-verb", "Kick the verb: a Dutch word order game (free)", "Does the verb go to the end? Kick it or leave it after omdat, want, als, dat and more. Levels A1, A2 and B1, with a weekly scoreboard. Free, no account.", main, "cover-kick-the-verb", "A green boot kicks the Dutch word ben, which refuses to move")
 
 
@@ -364,10 +371,10 @@ def hub(D) -> tuple:
     return ("practice", "Free Dutch practice: level test, A2 tests, KNM", "Free Dutch practice online: find your level, try A2 reading and listening, and take a KNM practice test with explained answers. No account needed.", main, "cover-dutch-b1-exam", "A signpost at a fork in a cycle path: Inburgering one way, Staatsexamen the other")
 
 
-def pages(page, crumbs, newsletter, play, seo_tags) -> dict:
+def pages(page, crumbs, newsletter, play, seo_tags, badges) -> dict:
     out = {}
     tests = lambda D: [hub(D), level_test(play, D), reading_test(play, D), listening_test(play, D), knm_test(play, D)]
-    games = [game_list(play, "../"), game_de_het(play, "../../"), game_kick(play, "../../")]
+    games = [game_list(badges), game_de_het(badges), game_kick(badges)]
     for slug, title, description, main, image, alt in tests("../") + [de_het(play, "../")] + games:
         folder = f"dutchy/{slug}"
         play_it = slug.startswith("games/")
