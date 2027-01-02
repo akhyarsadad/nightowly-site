@@ -173,7 +173,7 @@ How long: until you unsubscribe. Then we delete your address from the list right
 
 ## Games (website)
 
-This is about the games on nightowly.dev/dutchy/games and their scoreboard. You play without a name, and then nothing is sent to us.
+This is about the games on nightowly.dev/dutchy/games and their scoreboard. You can play without a name, and then we keep nothing about you. To show you the scoreboard, your browser asks our server for it when the page opens.
 
 If you put yourself on the scoreboard, everyone can see the name you type and your points. Use a nickname, not your full name. What we keep: that name, your best score per game, when you last played, and a scrambled form of a random code that your browser keeps (so that the name stays yours).
 

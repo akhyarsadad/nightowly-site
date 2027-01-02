@@ -39,6 +39,7 @@
 .gm-field { position: relative; display: flex; flex-direction: column; flex: 1; margin-inline: -16px; overflow: hidden; color: var(--print-ink); background: var(--paper); }
 .gm-field.kicks { justify-content: center; min-height: 290px; padding: 58px 18px 46px; background: var(--print-yellow) url(../img/print/ink-yellow.webp) 0 0 / 300px; }
 @media (min-width: 640px) { .gm-field { margin-inline: 0; border-radius: 20px; } }
+@media (min-width: 640px) { .gm-play:has(.gm-field) { min-height: min(100svh - 30px, 820px); } } /* 30px: the room above the game, so that the buttons stay in sight */
 .tok { position: relative; display: inline-block; padding: 7px 15px 9px; border-radius: 12px; background: var(--print-orange); font: 700 1.7rem/1.1 var(--font-display); white-space: nowrap; }
 .tok .eyes { position: absolute; left: 50%; top: -15px; width: 38px; height: 21px; margin-left: -19px; }
 .tok .feet { position: absolute; left: 50%; bottom: -11px; width: 44px; height: 13px; margin-left: -22px; }
@@ -104,7 +105,7 @@
 .gm-sub { margin-top: 6px !important; }
 .gm-seg { display: flex; gap: 10px; margin-top: 18px; }
 .gm-seg button { flex: 1; min-height: 50px; border: 2px solid var(--control-line); border-radius: 12px; background: var(--surface); color: var(--ink); font: 600 1rem/1.2 var(--font-body); cursor: pointer; }
-.gm-rows { min-height: 120px; margin-top: 14px; }
+.gm-rows { min-height: 110px; margin-top: 14px; }
 .gm-rows ol { margin: 0; padding: 0; list-style: none; }
 .gm-rows li { display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 6px 12px; border-top: 2px solid var(--line); }
 .gm-rows i { display: grid; place-items: center; flex: none; width: 34px; height: 34px; margin-left: -6px; font: 700 1.2rem/1 var(--font-display); }
@@ -129,3 +130,11 @@
 @media (max-width: 420px) { .gm-get .stores { gap: 10px; } .gm-get .stores a, .gm-get .stores button { align-items: center; } .gm-get .stores img { height: 42px; } }
 /* The cookie bar would lie over "Kick it!" and the doors: it waits until the round is over. */
 body:has(.gm-field) .stats { display: none; }
+/* The scoreboard: beside the game on a computer, and it stays in sight; right under the game on a phone. */
+.gm-board { width: min(600px, 100%); margin-inline: auto; padding: 0 16px 36px; }
+.gm-board h2 { font-size: 1.9rem; }
+@media (min-width: 960px) {
+  .gm-duo { display: grid; grid-template-columns: 600px 340px; grid-template-rows: auto 1fr; justify-content: center; align-items: start; column-gap: 28px; }
+  .gm-duo > .gm, .gm-duo > .gm-app { grid-column: 1; }
+  .gm-duo > .gm-board { grid-column: 2; grid-row: 1 / 3; position: sticky; top: 0; padding: 34px 0 36px; }
+}

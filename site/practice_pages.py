@@ -311,18 +311,24 @@ def game_page(slug: str, lead: str, ask: str, medium: str, rest: str, badges) ->
     data = json.dumps(G, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     title = name if name.endswith("?") else name + "."
     levels = "".join(f'<button type="button"><b>{l}</b>{p} points<br>an answer</button>' for l, p in (("A1", 10), ("A2", 20), ("B1", 30)))
-    return f"""  <section class="gm" id="game" data-game="{key}" data-title="{title}" data-privacy="../../privacy/#games-website" aria-label="{name}">
+    return f"""  <div class="gm-duo">
+  <section class="gm" id="game" data-game="{key}" data-title="{title}" data-privacy="../../privacy/#games-website" aria-label="{name}">
     <div class="gm-start">
       <div class="gm-pic" data-gm="{key}"></div>
       <h1>{name}</h1><p class="lead">{lead}</p>
       <div class="gm-levels" role="group" aria-label="Level">{levels}</div>
       <button type="button" class="go gm-go">Play</button>
-      <p class="gm-mid"><button type="button" class="lk gm-see">See the scoreboard</button></p>
       <noscript><p>The game needs JavaScript. The rules below work without it.</p></noscript>
     </div>
   </section>
-  <script type="application/json" id="game-data">{data}</script>
+  <section class="gm-board" id="board" aria-labelledby="board-h">
+    <h2 id="board-h">Scoreboard</h2><p class="gm-sub">The best score of each player.</p>
+    <div class="gm-seg" role="group" aria-label="Which scores"><button type="button" aria-pressed="true">This week</button><button type="button" aria-pressed="false">All time</button></div>
+    <div class="gm-rows" role="status"></div>
+  </section>
   {get_app(ask, badges(f"dutchy/games/{slug}", medium))}
+  </div>
+  <script type="application/json" id="game-data">{data}</script>
   {rest}
   <section class="wrap block pr-more" aria-labelledby="more-h"><h2 id="more-h">Play and practise more</h2><ul>{"".join(f'<li><a class="lk" href="../{f}/">{t}</a></li>' for f, t, _, _ in GAMES if f != slug)}{"".join(f'<li><a class="lk" href="../../{f}/">{"De or het checker" if f == "de-het" else t}</a></li>' for f, t, _, _ in CARDS if f != "games")}</ul></section>"""
 
