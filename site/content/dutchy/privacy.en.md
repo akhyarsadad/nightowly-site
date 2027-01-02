@@ -187,9 +187,9 @@ How long: until you ask us to remove it, or until you have not played for a year
 
 This is about the Dutchy pages on nightowly.dev. It is separate from the app.
 
-We would like to know which pages help people, so that we can make them better. That is why we ask whether you want to join in with Google Analytics, in the bar at the bottom of the page. It is entirely up to you: the website works just the same with a no. Nothing is loaded from Google, and no cookie is set, until you say yes.
+We would like to know which pages help people, so that we can make them better. That is why we ask whether you want to join in with Google Analytics, in the bar at the bottom of the page. The website works the same if you would rather not. Nothing is loaded from Google, and no cookie is set, until you say yes.
 
-If you say yes, this is what Google Analytics receives: which Dutchy pages you open and when, how far you scroll, which page or website you came from, the kind of device, browser and language, your country and city, and whether you press a button to a store, to a payment page or to the newsletter. Your name, your email address and anything else you type stay out of it. The page that shows a gift code has no Google Analytics at all, so your code stays between you and us.
+If you say yes, this is what Google Analytics receives: which Dutchy pages you open and when, how far you scroll, which page or website you came from, the kind of device, browser and language, your country and city, and whether you press a button to a store, to a payment page or to the newsletter. Your name, your email address and anything else you type stay out of it. The page that shows a gift code has no Google Analytics.
 
 It uses two cookies: `_ga` and one whose name starts with `_ga_`. They hold a random number, so that your browser is recognised on a next visit, for at most two years (some browsers delete them sooner).
 
@@ -197,7 +197,7 @@ Who handles it: **Google** (Google Ireland Limited, Ireland; Google may process 
 
 How long: details of single visits are kept for at most 14 months; after that only totals remain.
 
-Why, and on what basis (GDPR): to see which pages help people, with your consent (Article 6(1)(a), and Article 11.7a of the Dutch Telecommunications Act). Changed your mind? That is fine, and as easy as saying yes: press Cookies at the bottom of any Dutchy page and choose “No, thanks”. We then delete the cookies and send nothing more. Your browser remembers your answer, so we do not have to ask you again.
+Why, and on what basis (GDPR): to see which pages help people, with your consent (Article 6(1)(a), and Article 11.7a of the Dutch Telecommunications Act). If you change your mind, press Cookies at the bottom of any Dutchy page and choose “No, thanks”. We then delete the cookies and send nothing more. Your browser remembers your answer, so we do not have to ask you again.
 
 <!--end-->## Cookies and tracking
 
