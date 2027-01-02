@@ -1,0 +1,312 @@
+[
+ {
+  "intro": "Je hoort een gesprek tussen twee buren.",
+  "clip": "1.mp3",
+  "lines": [
+   [
+    "Vrouw",
+    "Hallo buurman, ik ga morgen naar de kringloopwinkel. Moet u ook iets wegbrengen?"
+   ],
+   [
+    "Man",
+    "Ja, graag! Ik heb nog een doos met boeken en een oude lamp."
+   ],
+   [
+    "Vrouw",
+    "Zet ze maar vanavond bij mijn deur."
+   ]
+  ],
+  "qs": [
+   {
+    "nl": "Waar gaat de vrouw morgen naartoe?",
+    "en": "Where is the woman going tomorrow?",
+    "o": [
+     "Naar de bibliotheek in de stad.",
+     "Naar de kringloopwinkel.",
+     "Naar de vuilstort."
+    ],
+    "a": 1,
+    "why": "She says: “ik ga morgen naar de kringloopwinkel”. That is a second-hand shop."
+   },
+   {
+    "nl": "Wat moet de buurman doen?",
+    "en": "What must the neighbour do?",
+    "o": [
+     "Morgen met haar meegaan naar de winkel.",
+     "Een nieuwe doos voor de boeken kopen.",
+     "Zijn spullen bij haar deur zetten."
+    ],
+    "a": 2,
+    "why": "“Zet ze maar vanavond bij mijn deur”: put them at my door tonight."
+   }
+  ]
+ },
+ {
+  "intro": "Je hoort een bericht in de sporthal.",
+  "clip": "2.mp3",
+  "lines": [
+   [
+    "Vrouw",
+    "Beste ouders, de wedstrijden van vandaag duren langer dan gepland. De laatste wedstrijd begint niet om vier uur, maar om half vijf. De kantine blijft langer open."
+   ]
+  ],
+  "qs": [
+   {
+    "nl": "Hoe laat begint de laatste wedstrijd?",
+    "en": "What time does the last match start?",
+    "o": [
+     "Om vier uur.",
+     "Om half vier.",
+     "Om half vijf."
+    ],
+    "a": 2,
+    "why": "“Niet om vier uur, maar om half vijf.” Half vijf is 4.30, halfway to five."
+   }
+  ]
+ },
+ {
+  "intro": "Je hoort een gesprek op school.",
+  "clip": "3.mp3",
+  "lines": [
+   [
+    "Man",
+    "Goedemorgen, mevrouw Peters. Mijn zoon is zijn gymtas vergeten. Mag ik hem in de klas brengen?"
+   ],
+   [
+    "Vrouw",
+    "Leg hem maar bij de conciërge. Hij brengt hem naar de klas."
+   ]
+  ],
+  "qs": [
+   {
+    "nl": "Waar laat de vader de gymtas?",
+    "en": "Where does the father leave the gym bag?",
+    "o": [
+     "In de klas.",
+     "In de gymzaal.",
+     "Bij de conciërge."
+    ],
+    "a": 2,
+    "why": "He wants to take it to the classroom, but she says: “Leg hem maar bij de conciërge”, the caretaker."
+   }
+  ]
+ },
+ {
+  "intro": "Je hoort een bericht op een voicemail.",
+  "clip": "4.mp3",
+  "lines": [
+   [
+    "Vrouw",
+    "Hallo, met Gemma van het uitzendbureau. Ik heb een baan voor u gevonden, in een magazijn in Venlo. U begint maandag om zeven uur. Wilt u mij vandaag nog terugbellen?"
+   ]
+  ],
+  "qs": [
+   {
+    "nl": "Waar is de baan?",
+    "en": "Where is the job?",
+    "o": [
+     "In een winkel.",
+     "Bij het uitzendbureau.",
+     "In een magazijn."
+    ],
+    "a": 2,
+    "why": "The job is “in een magazijn in Venlo”. A magazijn is a warehouse. The employment agency is the one calling."
+   },
+   {
+    "nl": "Wat moet de luisteraar vandaag doen?",
+    "en": "What must the listener do today?",
+    "o": [
+     "Naar Venlo gaan.",
+     "Terugbellen.",
+     "Om zeven uur beginnen."
+    ],
+    "a": 1,
+    "why": "“Wilt u mij vandaag nog terugbellen?” means: would you call me back today? The work starts on Monday."
+   }
+  ]
+ },
+ {
+  "intro": "Je hoort een gesprek in een meubelwinkel.",
+  "clip": "5.mp3",
+  "lines": [
+   [
+    "Man",
+    "Deze bank vind ik mooi. Kan hij bezorgd worden?"
+   ],
+   [
+    "Vrouw",
+    "Ja, bezorgen kost veertig euro. Hij is over drie weken bij u."
+   ],
+   [
+    "Man",
+    "Drie weken? Dat is lang. Heeft u hem ook in het magazijn?"
+   ],
+   [
+    "Vrouw",
+    "Nee, sorry."
+   ]
+  ],
+  "qs": [
+   {
+    "nl": "Wat kost het bezorgen?",
+    "en": "What does delivery cost?",
+    "o": [
+     "Veertig euro.",
+     "Niets.",
+     "Dertig euro."
+    ],
+    "a": 0,
+    "why": "“Bezorgen kost veertig euro.” Veertig is 40."
+   },
+   {
+    "nl": "Wat vindt de man van de levertijd?",
+    "en": "What does the man think of the delivery time?",
+    "o": [
+     "Hij vindt het snel.",
+     "Hij vindt het goed.",
+     "Hij vindt het lang."
+    ],
+    "a": 2,
+    "why": "He says: “Drie weken? Dat is lang.” He thinks it is long."
+   }
+  ]
+ },
+ {
+  "intro": "Je hoort het weerbericht.",
+  "clip": "6.mp3",
+  "lines": [
+   [
+    "Man",
+    "Vannacht gaat het vriezen. Morgenochtend kan het glad zijn, dus pas op in het verkeer. In de loop van de dag wordt het zonnig, met een temperatuur van vier graden."
+   ]
+  ],
+  "qs": [
+   {
+    "nl": "Waarom moet je morgenochtend oppassen?",
+    "en": "Why must you be careful tomorrow morning?",
+    "o": [
+     "Het gaat hard regenen.",
+     "Het kan glad zijn.",
+     "Er is veel mist."
+    ],
+    "a": 1,
+    "why": "It will freeze tonight, so the roads can be slippery: “glad”. It has nothing to do with being happy."
+   }
+  ]
+ },
+ {
+  "intro": "Je hoort een gesprek bij de apotheek.",
+  "clip": "7.mp3",
+  "lines": [
+   [
+    "Man",
+    "Ik kom mijn medicijnen ophalen. Mijn naam is Van Dam."
+   ],
+   [
+    "Vrouw",
+    "Uw geboortedatum alstublieft?"
+   ],
+   [
+    "Man",
+    "Twaalf mei negentienvijfenzestig."
+   ],
+   [
+    "Vrouw",
+    "Uw medicijnen zijn er nog niet. Morgen na twaalf uur kunt u ze halen."
+   ]
+  ],
+  "qs": [
+   {
+    "nl": "Waarom krijgt de man zijn medicijnen niet?",
+    "en": "Why doesn’t the man get his medicine?",
+    "o": [
+     "Hij heeft geen recept.",
+     "Hij weet zijn geboortedatum niet.",
+     "Ze zijn er nog niet."
+    ],
+    "a": 2,
+    "why": "“Uw medicijnen zijn er nog niet”: they aren’t there yet."
+   },
+   {
+    "nl": "Wanneer kan de man terugkomen?",
+    "en": "When can the man come back?",
+    "o": [
+     "Morgenmiddag.",
+     "Morgenochtend.",
+     "Vanmiddag."
+    ],
+    "a": 0,
+    "why": "“Morgen na twaalf uur” is tomorrow after twelve, so tomorrow afternoon."
+   }
+  ]
+ },
+ {
+  "intro": "Je hoort een bericht op de radio.",
+  "clip": "8.mp3",
+  "lines": [
+   [
+    "Man",
+    "Vanaf maandag is de Maasbrug in Venlo vier weken dicht voor auto's. Fietsers en voetgangers kunnen er wel over. Automobilisten moeten omrijden via de snelweg."
+   ]
+  ],
+  "qs": [
+   {
+    "nl": "Wie kunnen vanaf maandag niet over de brug?",
+    "en": "Who can’t cross the bridge from Monday?",
+    "o": [
+     "Auto's.",
+     "Fietsers.",
+     "Voetgangers."
+    ],
+    "a": 0,
+    "why": "The bridge is “dicht voor auto’s”, closed to cars. Cyclists and pedestrians can still cross."
+   }
+  ]
+ },
+ {
+  "intro": "Je hoort een gesprek bij de bibliotheek.",
+  "clip": "9.mp3",
+  "lines": [
+   [
+    "Vrouw",
+    "Ik wil dit boek lenen, maar mijn pas werkt niet."
+   ],
+   [
+    "Man",
+    "Uw abonnement is verlopen. U moet eerst betalen."
+   ],
+   [
+    "Vrouw",
+    "Hoeveel is het?"
+   ],
+   [
+    "Man",
+    "Vijfendertig euro voor een jaar."
+   ]
+  ],
+  "qs": [
+   {
+    "nl": "Waarom werkt de pas niet?",
+    "en": "Why doesn’t the card work?",
+    "o": [
+     "Het abonnement is verlopen.",
+     "De pas is kapot.",
+     "De vrouw heeft te veel boeken."
+    ],
+    "a": 0,
+    "why": "“Uw abonnement is verlopen”: your membership has run out."
+   },
+   {
+    "nl": "Wat kost een abonnement?",
+    "en": "What does a membership cost?",
+    "o": [
+     "Vijfendertig euro per jaar.",
+     "Vijfendertig euro per maand.",
+     "Vijftien euro per jaar."
+    ],
+    "a": 0,
+    "why": "“Vijfendertig euro voor een jaar.” Vijfendertig is 35: in Dutch the five comes before the thirty."
+   }
+  ]
+ }
+]

@@ -65,7 +65,7 @@ Most results come within eight weeks. For speaking and writing at A2, count on a
 
 ## Four weeks of practice
 
-You don't need a new book for this. DUO has free practice exams for every part: three for writing, speaking and listening, four for reading, two for KNM.
+You don't need a new book for this. DUO has free practice exams for every part: three for writing, speaking and listening, four for reading, two for KNM. Want to warm up first? Try our short [A2 reading test](../../a2-reading-test/) and [A2 listening test](../../a2-listening-test/), with every answer explained.
 
 **Week 1. Find your weak part.** Do one official practice exam per part, with a clock. Write down which part felt worst.
 

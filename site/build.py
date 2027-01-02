@@ -226,11 +226,11 @@ OG_IMAGE_ALT = {
     "en": "Dutchy, a Dutch course app from A1 to C2, with exam practice for inburgering, NT2 and KNM.",
     "nl": "Dutchy, een cursus Nederlands van A1 tot C2, met oefenexamens voor inburgering, NT2 en KNM.",
 }
-OG_LOCALE = {"en": "en_US", "nl": "nl_NL"}
+OG_LOCALE = {"en": "en_US", "nl": "nl_NL", "tr": "tr_TR", "ar": "ar_AR", "pl": "pl_PL"}
 
 
 def seo_tags(path: str, lang: str, title: str, description: str, alt: str | None = None,
-             image: str = "", image_alt: str = "", article: bool = False) -> str:
+             image: str = "", image_alt: str = "", article: bool = False, alts: dict | None = None) -> str:
     """The <head> lines that matter to search engines and share previews, for a Dutchy page.
     {{SITE_URL}} is filled in by main()."""
     url = lambda p: "{{SITE_URL}}/" + (p.strip("/") + "/" if p.strip("/") else "")
@@ -243,8 +243,11 @@ def seo_tags(path: str, lang: str, title: str, description: str, alt: str | None
             f'<link rel="alternate" hreflang="nl" href="{url(nl)}">',
             f'<link rel="alternate" hreflang="x-default" href="{url(en)}">',
         ]
+    if alts:  # the same page in more languages (practice_pages.py)
+        lines += [f'<link rel="alternate" hreflang="{l}" href="{url(p)}">' for l, p in alts.items()]
+        lines.append(f'<link rel="alternate" hreflang="x-default" href="{url(alts["en"])}">')
     other = "nl" if lang == "en" else "en"
-    picture, picture_alt = image or OG_IMAGE, image_alt or OG_IMAGE_ALT[lang]
+    picture, picture_alt = image or OG_IMAGE, image_alt or OG_IMAGE_ALT.get(lang, OG_IMAGE_ALT["en"])
     lines += [
         f'<meta property="og:type" content="{"article" if article else "website"}">',
         '<meta property="og:site_name" content="Dutchy by night owly">',

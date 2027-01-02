@@ -1,0 +1,211 @@
+[
+ {
+  "title": "Gezocht: kamer voor een student",
+  "text": [
+   "Ik ben Lucas, 20 jaar, en ik studeer verpleegkunde. Vanaf september zoek ik een kamer in Nijmegen of in een dorp in de buurt.",
+   "Ik kan maximaal € 450 per maand betalen, met gas en licht erbij. Een eigen keuken hoeft niet. Ik heb wel graag een plek voor mijn fiets.",
+   "Ik rook niet en ik ben rustig. In het weekend ben ik vaak bij mijn ouders in Arnhem.",
+   "Heeft u een kamer? Mail naar lucas.student@voorbeeld.nl."
+  ],
+  "qs": [
+   {
+    "nl": "Wat studeert Lucas?",
+    "en": "What does Lucas study?",
+    "o": [
+     "Verpleegkunde.",
+     "Geneeskunde.",
+     "Techniek."
+    ],
+    "a": 0,
+    "why": "He writes: “ik studeer verpleegkunde”. Verpleegkunde is nursing. Geneeskunde is medicine."
+   },
+   {
+    "nl": "Wat vindt Lucas belangrijk?",
+    "en": "What is important to Lucas?",
+    "o": [
+     "Een eigen keuken.",
+     "Een plek voor zijn fiets.",
+     "Een kamer in het centrum."
+    ],
+    "a": 1,
+    "why": "A kitchen of his own “hoeft niet” (isn’t needed). But he would like “een plek voor mijn fiets”, a place for his bike."
+   },
+   {
+    "nl": "Waar is Lucas vaak in het weekend?",
+    "en": "Where is Lucas often at the weekend?",
+    "o": [
+     "In Nijmegen.",
+     "Op zijn kamer.",
+     "In Arnhem."
+    ],
+    "a": 2,
+    "why": "He is often with his parents (ouders), and they live in Arnhem. He is looking for a room in Nijmegen."
+   }
+  ]
+ },
+ {
+  "title": "Uw aanvraag voor een gehandicaptenparkeerkaart",
+  "text": [
+   "Geachte mevrouw De Jong,",
+   "Wij hebben uw aanvraag voor een gehandicaptenparkeerkaart ontvangen. Voordat wij een besluit nemen, moet u eerst naar een arts van de GGD. Deze arts onderzoekt hoe ver u kunt lopen.",
+   "Uw afspraak is op woensdag 9 oktober om 14.20 uur bij de GGD, Westerkade 10. Neem uw identiteitsbewijs en een lijst van uw medicijnen mee.",
+   "Na het onderzoek krijgt u binnen vier weken een brief met ons besluit.",
+   "Met vriendelijke groet,\nGemeente Groningen, team Wmo"
+  ],
+  "qs": [
+   {
+    "nl": "Wat moet mevrouw De Jong eerst doen?",
+    "en": "What must Mrs De Jong do first?",
+    "o": [
+     "Een nieuwe aanvraag doen bij de gemeente.",
+     "Haar huisarts bellen.",
+     "Naar een arts van de GGD gaan."
+    ],
+    "a": 2,
+    "why": "“Voordat wij een besluit nemen” means: before we decide. First she has to see a doctor of the GGD."
+   },
+   {
+    "nl": "Wat neemt mevrouw De Jong mee naar de afspraak?",
+    "en": "What does Mrs De Jong take with her to the appointment?",
+    "o": [
+     "Haar parkeerkaart.",
+     "Een brief van haar huisarts.",
+     "Een lijst van haar medicijnen."
+    ],
+    "a": 2,
+    "why": "She takes her ID and “een lijst van uw medicijnen”. She doesn’t have the parking card yet."
+   },
+   {
+    "nl": "Wanneer hoort mevrouw De Jong of ze de kaart krijgt?",
+    "en": "When does Mrs De Jong hear if she gets the card?",
+    "o": [
+     "Binnen vier weken na het onderzoek.",
+     "Op 9 oktober.",
+     "Direct na het onderzoek bij de GGD."
+    ],
+    "a": 0,
+    "why": "“Na het onderzoek” is after the examination. The letter comes within four weeks of it. 9 October is the day of the appointment."
+   }
+  ]
+ },
+ {
+  "title": "Regels op de camping",
+  "text": [
+   "Welkom op camping De Duinen. De slagboom is open van 7.00 tot 23.00 uur. Na 23.00 uur parkeert u uw auto op de parkeerplaats bij de ingang.",
+   "Tussen 23.00 en 7.00 uur is het stil op de camping. Muziek is dan niet toegestaan.",
+   "Honden zijn welkom, maar ze moeten altijd aan de lijn. Op het strand voor de camping mogen honden niet komen.",
+   "Afval gooit u in de containers bij de receptie. Glas apart, graag."
+  ],
+  "qs": [
+   {
+    "nl": "U komt om 23.30 uur terug op de camping. Waar zet u uw auto?",
+    "en": "You come back to the campsite at 23.30. Where do you put your car?",
+    "o": [
+     "Op de parkeerplaats bij de ingang.",
+     "Naast uw tent op de camping.",
+     "Bij de receptie."
+    ],
+    "a": 0,
+    "why": "The barrier (slagboom) closes at 23.00. After that you park “op de parkeerplaats bij de ingang”, at the entrance."
+   },
+   {
+    "nl": "Waar mag uw hond niet komen?",
+    "en": "Where may your dog not come?",
+    "o": [
+     "Op de camping.",
+     "Bij de receptie.",
+     "Op het strand."
+    ],
+    "a": 2,
+    "why": "Dogs are welcome on the campsite, on a lead. They may not go on the beach (het strand)."
+   },
+   {
+    "nl": "Wat doet u met lege flessen?",
+    "en": "What do you do with empty bottles?",
+    "o": [
+     "U neemt ze mee naar huis.",
+     "U gooit ze apart weg.",
+     "U zet ze bij uw tent."
+    ],
+    "a": 1,
+    "why": "“Glas apart” means: keep glass separate from the other rubbish."
+   }
+  ]
+ },
+ {
+  "title": "Pakket retour",
+  "text": [
+   "Wij hebben uw pakket terug ontvangen. Bedankt!",
+   "U krijgt € 34,95 terug op uw rekening. Het geld staat binnen vijf werkdagen op uw rekening.",
+   "De kosten voor het terugsturen (€ 4,95) betaalt u zelf. Die krijgt u niet terug."
+  ],
+  "qs": [
+   {
+    "nl": "Hoeveel geld krijgt de klant terug?",
+    "en": "How much money does the customer get back?",
+    "o": [
+     "€ 34,95.",
+     "€ 39,90.",
+     "€ 4,95."
+    ],
+    "a": 0,
+    "why": "“U krijgt € 34,95 terug.” The € 4,95 is for sending the parcel back, and the customer doesn’t get that back."
+   },
+   {
+    "nl": "Wat betaalt de klant zelf?",
+    "en": "What does the customer pay?",
+    "o": [
+     "Het pakket zelf.",
+     "Het terugsturen.",
+     "Niets, alles is gratis."
+    ],
+    "a": 1,
+    "why": "“De kosten voor het terugsturen” are the costs of sending it back. “Betaalt u zelf”: you pay them yourself."
+   }
+  ]
+ },
+ {
+  "title": "Vacature: bezorger van de krant",
+  "text": [
+   "Wil jij wat extra verdienen? Wij zoeken bezorgers voor de ochtendkrant in de wijk Oosterpark. Je bent 15 jaar of ouder.",
+   "De kranten liggen om 5.30 uur bij jou voor de deur. Ze moeten voor 7.00 uur bij de lezers in de brievenbus zitten. Je werkt van maandag tot en met zaterdag.",
+   "Je hebt een fiets nodig. Een tas voor de kranten krijg je van ons.",
+   "Aanmelden kan op onze website. Je kunt meteen beginnen."
+  ],
+  "qs": [
+   {
+    "nl": "Hoe laat moeten de kranten bezorgd zijn?",
+    "en": "By what time must the newspapers be delivered?",
+    "o": [
+     "Om half zes.",
+     "Na zeven uur.",
+     "Voor zeven uur."
+    ],
+    "a": 2,
+    "why": "“Voor 7.00 uur” means before seven. Half zes (5.30) is when the papers arrive at your door."
+   },
+   {
+    "nl": "Wat moet de bezorger zelf hebben?",
+    "en": "What must the delivery person have?",
+    "o": [
+     "Een tas voor de kranten.",
+     "Een fiets.",
+     "Een auto."
+    ],
+    "a": 1,
+    "why": "“Je hebt een fiets nodig”: you need a bike. You get the bag from them."
+   },
+   {
+    "nl": "Wanneer werkt een bezorger niet?",
+    "en": "When does a delivery person not work?",
+    "o": [
+     "Op maandag.",
+     "Op zondag.",
+     "Op zaterdag."
+    ],
+    "a": 1,
+    "why": "You work “van maandag tot en met zaterdag”, Saturday included. So Sunday is the free day."
+   }
+  ]
+ }
+]

@@ -4,86 +4,161 @@ read them all); site/dutchy/practice/practice.js shows them one at a time.
 
 The data comes from the app (akhyarsadad/dutchy): level.json from src/engine/placement.ts, knm.json from the free KNM PDF,
 common-nouns.json from the top 1000, games.json (the nouns from the course of A1 to B1, the
-sentences made for the game) and dutchy/de-het/nouns.txt from the course and the word list (noun|d or h|English|plural)."""
+sentences made for the game) and dutchy/de-het/nouns.txt from the course and the word list (noun|d or h|English|plural).
+a2-reading.json and a2-listening.json are a part of one of the app's eight A2 papers: tools/practice_a2.py makes them.
+
+The tests also stand in other languages (LANGS): dutchy/tr/level-test/ and so on. Every English text goes through t(), which
+finds it in practice/i18n/<code>.json and stops the build when a translation is missing. The Dutch stays Dutch."""
 
 import html
 import json
+import re
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent / "content" / "dutchy" / "practice"
 CHECKED = "1 January 2027"
 e = html.escape
-LETTERS = "ABC"
+LANGS = {"tr": "Türkçe", "ar": "العربية", "pl": "Polski"}
+RTL = ("ar",)
+_lang, _words, _missing = "en", {}, []
+
+
+def t(text: str) -> str:
+    """An English text in the language of the page that is being made."""
+    if _lang == "en" or not text:
+        return text
+    if text not in _words:
+        _missing.append(f"{_lang}: {text}")
+    text = _words.get(text, text)
+    # Dutch between quotation marks keeps its own direction: without this its words change places over a line end.
+    return re.sub(r"«([^»]*[A-Za-z][^»]*)»", "«\u2066\\1\u2069»", text) if _lang in RTL else text
+
+
+def use(lang: str) -> None:
+    global _lang, _words
+    _lang = lang
+    _words = {} if lang == "en" else load(f"i18n/{lang}")
 
 
 def load(name: str):
     return json.loads((DATA / f"{name}.json").read_text(encoding="utf-8"))
 
 
-def question(n: int, total: int, text: str, options: list[str], answer: int, *, attrs: str = "", before: str = "", why: str = "", skip: str = "") -> str:
+def question(n: int, text: str, options: list[str], answer: int, *, attrs: str = "", before: str = "", why: str = "", skip: str = "") -> str:
     opts = "".join(f'<button type="button" class="opt" lang="nl">{e(o)}</button>' for o in options)
-    plain = f'<details class="plain"><summary>Answer</summary><p lang="nl"><b>{e(options[answer])}</b></p></details>'
+    plain = f'<details class="plain"><summary>{t("Answer")}</summary><p lang="nl"><b>{e(options[answer])}</b></p></details>'
+    gap = f'<span class="gap" aria-label="{t("missing word")}">…</span>'
     return f"""
       <div class="q" role="group" aria-labelledby="q{n}" data-a="{answer}"{attrs}>
-        <h2 id="q{n}" lang="nl" tabindex="-1">{e(text).replace('___', '<span class="gap" aria-label="missing word">…</span>')}</h2>
+        <h2 id="q{n}" lang="nl" tabindex="-1">{e(text).replace('___', gap)}</h2>
         {before}<div class="opts">{opts}{skip}</div>
         {plain}<div class="why" hidden>{why}</div>
       </div>"""
 
 
 def start(medium: str, play) -> str:
-    return f'<a class="go" data-get href="{play(medium)}">Start free</a>'
+    return f'<a class="go" data-get href="{play(medium, "" if _lang == "en" else _lang)}">{t("Start free")}</a>'
 
 
-def band(ink: str, h1: str, lead: str, art: str, d: str, w: int, h: int) -> str:
+def band(ink: str, h1: str, lead: str, art: str, d: str, w: int, h: int, slug: str = "") -> str:
     return f"""  <section class="top {ink}"><div class="wrap">
-    <div class="top-in"><h1>{h1}</h1><p class="lead">{lead}</p></div>
+    <div class="top-in"><h1>{t(h1)}</h1><p class="lead">{t(lead)}</p></div>
     <img class="top-art" src="{d}img/print/{art}.webp" alt="" width="{w}" height="{h}" fetchpriority="high">
-  </div></section>"""
+  </div></section>{tongues(slug, d)}"""
+
+
+def tongues(slug: str, d: str) -> str:
+    """The same page in the other languages."""
+    if slug not in TRANSLATED:
+        return ""
+    all_ = {"en": "English", **LANGS}
+    links = "".join(f'<b lang="{l}">{n}</b>' if l == _lang else f'<a href="{d}{"" if l == "en" else l + "/"}{slug}/" lang="{l}" hreflang="{l}">{n}</a>' for l, n in all_.items())
+    return f'<nav class="wrap tongues" aria-label="{t("Language")}">{links}</nav>'
 
 
 def faq(items: list[tuple[str, str]]) -> str:
-    rows = "".join(f"<details><summary><h3>{q}</h3></summary><div class=\"ans\"><p>{a}</p></div></details>" for q, a in items)
-    return f'<section class="wrap block" aria-labelledby="faq-h"><div class="split"><h2 id="faq-h">Good to know</h2><div class="qa">{rows}</div></div></section>'
+    rows = "".join(f"<details><summary><h3>{t(q)}</h3></summary><div class=\"ans\"><p>{home(t(a))}</p></div></details>" for q, a in items)
+    return f'<section class="wrap block" aria-labelledby="faq-h"><div class="split"><h2 id="faq-h">{t("Good to know")}</h2><div class="qa">{rows}</div></div></section>'
+
+
+def home(text: str) -> str:
+    """Links to pages that exist in English only, from a folder one deeper."""
+    return text if _lang == "en" else text.replace('href="../', 'href="../../')
 
 
 def more(here: str) -> str:
-    rows = "".join(f'<li><a class="lk" href="../{f}/">{t}</a></li>' for f, t, _, _ in CARDS if f != here)
-    return f'<section class="wrap block pr-more" aria-labelledby="more-h"><h2 id="more-h">More free practice</h2><ul>{rows}</ul></section>'
+    rows = "".join(f'<li><a class="lk" href="../{f}/">{t(name)}</a></li>' for f, name, _, _ in CARDS if f != here and (_lang == "en" or f in TRANSLATED))
+    return f'<section class="wrap block pr-more" aria-labelledby="more-h"><h2 id="more-h">{t("More free practice")}</h2><ul>{rows}</ul></section>'
 
 
 CARDS = [
-    ("games", "Dutch games", "De or het, and kick the verb. With a scoreboard.", "cover-games"),
     ("level-test", "Dutch level test", "A1 to C2, in about 5 minutes. With listening.", "cover-dutch-b1-exam"),
-    ("knm-test", "KNM practice test", "16 questions in Dutch, explained in English.", "cover-knm-exam"),
+    ("a2-reading-test", "A2 reading test", "5 short texts, 14 questions, every answer explained.", "cover-a2-reading-test"),
+    ("a2-listening-test", "A2 listening test", "9 short recordings, 14 questions, every answer explained.", "cover-a2-listening-test"),
+    ("knm-test", "KNM practice test", "16 questions in Dutch, with every answer explained.", "cover-knm-exam"),
+    ("games", "Dutch games", "De or het, and kick the verb. With a scoreboard.", "cover-games"),
     ("de-het", "De or het?", "Type a noun and see its article.", "cover-de-or-het"),
     ("knm-pdf", "40 KNM questions on paper", "The free PDF, with a source for every answer.", "cover-inburgering-exam-a2"),
 ]
+TRANSLATED = ("practice", "level-test", "a2-reading-test", "a2-listening-test", "knm-test")
+
+# What practice.js says, in the page's language (it has the English itself).
+SAYS = ["Question {n}, level {l}", "{n} of {m}", "Right", "The right answer", "Your answer", "See my score", "Next question", "Start", "Copied", "What went wrong",
+        "You are at the beginning, before A1. Choose “Beginner” when you open Dutchy.", "You passed every level in this test. Choose “C1” when you open Dutchy.",
+        "Next step: {next}. Choose “{l}” when you open Dutchy, and you start at {next}.", "Study first: {themes}.", "Everything right. Well done!",
+        "This is strong A2 work. Keep the other parts of the exam going too.", "Nearly there. Look at what went wrong, and practise a little every day.",
+        "A2 is still hard for you. That is fine: start with the easier lessons and come back.",
+        "I got {l} on this free Dutch level test. What is your level?", "A free Dutch level test. What is your level?",
+        "I got {n} of {m} on this free Dutch practice test. Can you beat me?"]
+
+
+def says() -> str:
+    if _lang == "en":
+        return ""
+    return f'<script type="application/json" id="says">{json.dumps({x: t(x) for x in SAYS}, ensure_ascii=False)}</script>'
+
+
+def result(kicker: str, button: str, small: str, links: str) -> str:
+    return f"""<div class="res" hidden tabindex="-1">
+      <p class="res-k">{t(kicker)}</p>
+      <p class="res-big"></p>
+      <p class="res-say"></p>
+      {button}
+      <p class="small">{t(small)}</p>
+      <p class="res-links">{links}</p>
+      <div class="res-list"></div>
+    </div>"""
+
+
+BAR = '<div class="bar" hidden><span class="count" role="status"></span><span class="track"><i></i></span></div>'
+
+
+def again(text: str) -> str:
+    return f'<button type="button" class="lk again">{t(text)}</button>'
+
+
+def share(text: str) -> str:
+    return f'<button type="button" class="lk share">{t(text)}</button>'
+
+
+def next_row() -> str:
+    return f'<p class="next-row" hidden><button type="button" class="go next-q">{t("Next question")}</button></p>'
 
 
 def level_test(play, D) -> tuple:
     data = load("level")
-    qs = data["q"]
     body = ""
-    for n, q in enumerate(qs, 1):
-        listen = f'<audio controls preload="none" src="{q["clip"]}"></audio>' if q.get("clip") else ""
-        body += question(n, len(qs), q["q"], q["options"], q["answer"], attrs=f' data-level="{q["level"]}"', before=listen,
-                         skip='<button type="button" class="opt skip">I don\'t know</button>')
-    main = f"""{band('yellow', 'What is your Dutch level?', 'A free test from A1 to C2. It stops when it knows your level, usually within 5 minutes. No account, no e-mail.', 'top-board', D, 816, 648)}
-  <section class="wrap quiz" id="test" data-quiz="level" data-fail='{json.dumps(data["fail"])}' aria-label="The test">
-    <div class="bar" hidden><span class="count" role="status"></span><span class="track"><i></i></span></div>{body}
-    <div class="res" hidden tabindex="-1">
-      <p class="res-k">Your Dutch level</p>
-      <p class="res-big"></p>
-      <p class="res-say"></p>
-      {start('level_test', play)}
-      <p class="small">The first unit is free, no account needed. Higher levels are in Dutchy Volledig.</p>
-      <p class="res-links"><button type="button" class="lk share">Share my level</button> <button type="button" class="lk again">Take it again</button></p>
-      <div class="res-list"></div>
-    </div>
-  </section>
+    for n, q in enumerate(data["q"], 1):
+        listen = f'<audio controls preload="none" src="{D}level-test/{q["clip"]}"></audio>' if q.get("clip") else ""
+        body += question(n, q["q"], q["options"], q["answer"], attrs=f' data-level="{q["level"]}"', before=listen,
+                         skip=f'<button type="button" class="opt skip">{t("I don’t know")}</button>')
+    main = f"""{band('yellow', 'What is your Dutch level?', 'A free test from A1 to C2. It stops when it knows your level, usually within 5 minutes. No account, no e-mail.', 'top-board', D, 816, 648, 'level-test')}
+  <section class="wrap quiz" id="test" data-quiz="level" data-fail='{json.dumps(data["fail"])}' aria-label="{t('The test')}">
+    {BAR}{body}
+    {result('Your Dutch level', start('level_test', play), 'The first unit is free, no account needed. Higher levels are in Dutchy Volledig.', share('Share my level') + ' ' + again('Take it again'))}
+  </section>{says()}
   {faq([
-      ("How does the test find my level?", "The questions go up from A1 to C2: grammar, words and four short listening questions. You need about two in three right to pass a level. When a level doesn't go well, the test stops and gives you the last one you passed."),
+      ("How does the test find my level?", "The questions go up from A1 to C2: grammar, words and four short listening questions. You need about two in three right to pass a level. When a level doesn’t go well, the test stops and gives you the last one you passed."),
       ("Is this an official result?", "No. It is an indication, made by Dutchy. It tests reading, grammar and listening, not your speaking or writing. Only an exam, such as the inburgering exam or the NT2 state exam, gives an official result."),
       ("Which level do I need for inburgering?", 'That depends on your route and on when your duty began. Read <a href="../blog/inburgering-exam-a2/">what the A2 exam asks</a> and <a href="../blog/dutch-b1-exam/">how the B1 exam works</a>, with the official sources.'),
       ("How long does the next level take?", 'We worked it out in hours and weeks, from a university timetable: <a href="../blog/how-long-to-learn-dutch/">how long it takes to learn Dutch</a>.'),
@@ -92,30 +167,78 @@ def level_test(play, D) -> tuple:
     return ("level-test", "Dutch level test: free, A1 to C2, no sign-up", "Find your Dutch level in about 5 minutes: a free test from A1 to C2 with grammar, words and listening. No account and no e-mail needed.", main, "cover-dutch-b1-exam", "A signpost at a fork in a cycle path: Inburgering one way, Staatsexamen the other")
 
 
+def why(q: dict, extra: str = "") -> str:
+    return f'<p class="ask">{e(t(q["en"]))}</p><p>{e(t(q["why"]))}</p>{extra}'
+
+
+def exam_set(head: str, qs: list, n: int, tail: str = "") -> str:
+    """One text or recording with its questions: they stay together on the screen."""
+    body = "".join(question(n + i, q["nl"], q["o"], q["a"], why=why(q)) for i, q in enumerate(qs))
+    return f'\n    <div class="set"><div class="set-in">{head}</div><div class="set-q">{body}{tail}</div></div>'
+
+
+DUO = 'DUO has its own free practice exams on <a href="https://www.inburgeren.nl/">inburgeren.nl</a>.'
+
+
+def reading_test(play, D) -> tuple:
+    body, n = "", 1
+    for x in load("a2-reading"):
+        text = "".join(f"<p>{e(p).replace(chr(10), '<br>')}</p>" for p in x["text"])
+        body += exam_set(f'<div class="text" lang="nl"><p class="text-t">{e(x["title"])}</p>{text}</div>', x["qs"], n)
+        n += len(x["qs"])
+    main = f"""{band('orange', 'Dutch A2 reading test', 'Five short texts, such as a letter and an advert, with 14 questions. After every answer you read why. Free, no account.', 'top-read', D, 782, 768, 'a2-reading-test')}
+  <section class="wrap quiz exam read-it" id="test" data-quiz="exam" aria-label="{t('The test')}">
+    {BAR}{body}
+    {next_row()}
+    {result('Your score', start('a2_reading', play), 'Starting is free. Full practice exams in the real format are in Dutchy Volledig.', again('Take it again') + ' ' + share('Share this test'))}
+  </section>{says()}
+  {faq([
+      ("Are these real exam questions?", "No. We wrote them ourselves, in the style of the A2 exam: everyday texts, and questions with three answers. " + DUO),
+      ("How long is the real A2 reading exam?", 'The reading part (<i lang="nl">Lezen</i>) of the inburgering exam takes 65 minutes, on a computer. Read <a href="../blog/inburgering-exam-a2/">what the A2 exam asks, part by part</a>, with the official sources.'),
+      ("How do I get better at reading?", "Read the question first, then look for the sentence that answers it. Every explanation here shows you that sentence. Watch out for small words such as niet, pas and voor: they often decide."),
+  ])}
+  {more('a2-reading-test')}"""
+    return ("a2-reading-test", "Dutch A2 reading test: free practice with answers", "Practise reading for the inburgering A2 exam: five short Dutch texts with 14 questions, and every answer explained. Free, no account needed.", main, "cover-a2-reading-test", "A letter from the municipality with one line marked, and a pair of glasses")
+
+
+def listening_test(play, D) -> tuple:
+    body, n = "", 1
+    for x in load("a2-listening"):
+        said = "".join(f'<p><b>{e(who)}:</b> {e(line)}</p>' for who, line in x["lines"])
+        head = f'<p class="intro" lang="nl">{e(x["intro"])}</p><audio controls preload="none" src="{D}a2-listening-test/{x["clip"]}"></audio>'
+        body += exam_set(head, x["qs"], n, f'<details class="said"><summary>{t("Read what they said")}</summary><div lang="nl">{said}</div></details>')
+        n += len(x["qs"])
+    main = f"""{band('blue', 'Dutch A2 listening test', 'Nine short recordings from daily life, with 14 questions. After every answer you read why. Free, no account.', 'top-listen', D, 864, 732, 'a2-listening-test')}
+  <section class="wrap quiz exam" id="test" data-quiz="exam" aria-label="{t('The test')}">
+    {BAR}{body}
+    {next_row()}
+    {result('Your score', start('a2_listening', play), 'Starting is free. Full practice exams in the real format are in Dutchy Volledig.', again('Take it again') + ' ' + share('Share this test'))}
+  </section>{says()}
+  {faq([
+      ("Are these real exam questions?", "No. We wrote them ourselves, in the style of the A2 exam: short conversations and messages, and questions with three answers. The voices are made by a computer. " + DUO),
+      ("How long is the real A2 listening exam?", 'The listening part (<i lang="nl">Luisteren</i>) of the inburgering exam takes 45 minutes, on a computer. Read <a href="../blog/inburgering-exam-a2/">what the A2 exam asks, part by part</a>, with the official sources.'),
+      ("May I listen twice?", "Here you may, as often as you like. To practise for the exam, read the question first and try to answer after listening once."),
+  ])}
+  {more('a2-listening-test')}"""
+    return ("a2-listening-test", "Dutch A2 listening test: free practice with answers", "Practise listening for the inburgering A2 exam: nine short Dutch recordings with 14 questions, and every answer explained. Free, no account.", main, "cover-a2-listening-test", "Big headphones with a speech bubble that says A2")
+
+
 def knm_test(play, D) -> tuple:
     body, n = "", 0
-    for t, theme in enumerate(load("knm")):
+    for i, theme in enumerate(load("knm")):
         for q in theme["qs"]:
             n += 1
-            src = ", ".join(f'<a href="{e(u)}">{e(l)}</a>' for l, u in q["src"])
-            body += question(n, 40, q["nl"], q["o"], q["a"], attrs=f' data-t="{t}" data-en="{e(theme["en"])}"', before=f'<p class="en">{e(q["en"])}</p>',
-                             why=f'<p>{e(q["why"])}</p><p class="src">Source: {src}</p>')
-    main = f"""{band('blue', 'KNM practice test', '16 questions in Dutch, two from each of the 8 themes. After every answer you read why, in English. Free, no account.', 'exam', D, 472, 572)}
-  <section class="wrap quiz" id="test" data-quiz="knm" aria-label="The test">
-    <div class="bar" hidden><span class="count" role="status"></span><span class="track"><i></i></span></div>{body}
-    <p class="next-row" hidden><button type="button" class="go next-q">Next question</button></p>
-    <div class="res" hidden tabindex="-1">
-      <p class="res-k">Your score</p>
-      <p class="res-big"></p>
-      <p class="res-say"></p>
-      {start('knm_test', play)}
-      <p class="small">Starting is free. The full KNM practice exams are in Dutchy Volledig.</p>
-      <p class="res-links"><button type="button" class="lk again">Try 16 others</button> <a class="lk" href="../knm-pdf/">All 40 as a free PDF</a> <button type="button" class="lk share">Share this test</button></p>
-      <div class="res-list"></div>
-    </div>
-  </section>
+            src = ", ".join(f'<a href="{e(u)}" lang="nl">{e(l)}</a>' for l, u in q["src"])
+            body += question(n, q["nl"], q["o"], q["a"], attrs=f' data-t="{i}" data-en="{e(t(theme["en"]))}"', before=f'<p class="en">{e(t(q["en"]))}</p>',
+                             why=f'<p>{e(t(q["why"]))}</p><p class="src">{t("Source")}: {src}</p>')
+    main = f"""{band('blue', 'KNM practice test', '16 questions in Dutch, two from each of the 8 themes. After every answer you read why, in English. Free, no account.', 'exam', D, 472, 572, 'knm-test')}
+  <section class="wrap quiz" id="test" data-quiz="knm" aria-label="{t('The test')}">
+    {BAR}{body}
+    {next_row()}
+    {result('Your score', start('knm_test', play), 'Starting is free. The full KNM practice exams are in Dutchy Volledig.', again('Try 16 others') + f' <a class="lk" href="{D}knm-pdf/">{t("All 40 as a free PDF")}</a> ' + share('Share this test'))}
+  </section>{says()}
   {faq([
-      ("Are these real exam questions?", "No. We wrote them ourselves, following the official list of what you need to know. DUO has its own free practice exams on <a href=\"https://www.inburgeren.nl/\">inburgeren.nl</a>."),
+      ("Are these real exam questions?", "No. We wrote them ourselves, following the official list of what you need to know. " + DUO),
       ("What is the KNM exam?", 'KNM stands for <i lang="nl">Kennis van de Nederlandse Maatschappij</i>, knowledge of Dutch society. Read <a href="../blog/knm-exam/">what it asks, theme by theme</a>.'),
       ("Who checked the answers?", f"Every answer names its source, such as the government, UWV or the Juridisch Loket. We checked them on 26 December 2026, and the amount for 2027 on {CHECKED}. Dutchy is not part of DUO."),
   ])}
@@ -232,27 +355,49 @@ def game_kick(play, D) -> tuple:
 
 
 def hub(D) -> tuple:
-    rows = "".join(f'<li class="read"><a href="../{f}/"><img src="{D}img/print/{img}.webp" alt="" width="1200" height="630"><h2>{t}</h2><p>{p}</p></a></li>' for f, t, p, img in CARDS)
-    main = f"""  <section class="wrap block pr-hub"><h1>Free Dutch practice</h1>
-    <p class="lead">Tests and tools for people who are learning Dutch. Free, and you don't need an account.</p>
-    <ul class="reads all">{rows}</ul></section>"""
-    return ("practice", "Free Dutch practice: level test, KNM test, games", "Free Dutch practice online: find your level, try a KNM practice test explained in English, and check if a noun takes de or het. No account needed.", main, "cover-dutch-b1-exam", "A signpost at a fork in a cycle path: Inburgering one way, Staatsexamen the other")
+    rows = "".join(f'<li class="read"><a href="../{f}/"><img src="{D}img/print/{img}.webp" alt="" width="1200" height="630"><h2>{t(name)}</h2><p>{t(p)}</p></a></li>'
+                   for f, name, p, img in CARDS if _lang == "en" or f in TRANSLATED)
+    rest = "" if _lang == "en" else f'<p class="next-row"><a class="lk" href="{D}practice/">{t("Games and more, in English")}</a></p>'
+    main = f"""  {tongues('practice', D)}<section class="wrap block pr-hub"><h1>{t('Free Dutch practice')}</h1>
+    <p class="lead">{t("Tests and tools for people who are learning Dutch. Free, and you don’t need an account.")}</p>
+    <ul class="reads all">{rows}</ul>{rest}</section>"""
+    return ("practice", "Free Dutch practice: level test, A2 tests, KNM", "Free Dutch practice online: find your level, try A2 reading and listening, and take a KNM practice test with explained answers. No account needed.", main, "cover-dutch-b1-exam", "A signpost at a fork in a cycle path: Inburgering one way, Staatsexamen the other")
 
 
 def pages(page, crumbs, newsletter, play, seo_tags) -> dict:
     out = {}
-    quizzes = [hub("../"), level_test(play, "../"), knm_test(play, "../"), de_het(play, "../")]
+    tests = lambda D: [hub(D), level_test(play, D), reading_test(play, D), listening_test(play, D), knm_test(play, D)]
     games = [game_list(play, "../"), game_de_het(play, "../../"), game_kick(play, "../../")]
-    for slug, title, description, main, image, alt in quizzes + games:
+    for slug, title, description, main, image, alt in tests("../") + [de_het(play, "../")] + games:
         folder = f"dutchy/{slug}"
         play_it = slug.startswith("games/")
-        name = {"practice": "Free practice"}.get(slug) or next(t for f, t, *_ in ([(f"games/{g[0]}", g[1]) for g in GAMES] + CARDS) if f == slug)
+        name = {"practice": "Free practice"}.get(slug) or next(x for f, x, *_ in ([(f"games/{g[0]}", g[1]) for g in GAMES] + CARDS) if f == slug)
         trail = [("Dutchy", "dutchy/")] + ([] if slug == "practice" else [("Free practice", "dutchy/practice/")]) + ([("Dutch games", "dutchy/games/")] if play_it else []) + [(name, folder + "/")]
-        ld = [{"@type": "WebPage" if slug in ("practice", "games") else ["Game", "LearningResource"] if play_it else "LearningResource", "name": title, "description": description, "url": "{{SITE_URL}}/" + folder + "/",
-               "inLanguage": "en", "isAccessibleForFree": True, "publisher": {"@id": "{{SITE_URL}}/#organization"}}, crumbs(*trail)]
         css, js = ("pages.css", "practice/practice.css"), "practice/practice.js"
         if slug.startswith("games"):
             css, js = css + ("games/games.css",), ("games/scenes.js",) + (("games/owly.js", "games/games.js") if play_it else ())
-        out[folder] = page(folder, title, description, main + "\n  " + newsletter(folder, "practice"), ld, seo_tags, image=f"dutchy/img/print/{image}.jpg", alt=alt,
-                           css=css, cls="pg", js=js)
+        kind = "WebPage" if slug in ("practice", "games") else ["Game", "LearningResource"] if play_it else "LearningResource"
+        out[folder] = page(folder, title, description, main + "\n  " + newsletter(folder, "practice"), [ld(kind, title, description, folder, "en"), crumbs(*trail)], seo_tags,
+                           image=f"dutchy/img/print/{image}.jpg", alt=alt, css=css, cls="pg", js=js, alts=twins(slug))
+    for lang in LANGS:
+        use(lang)
+        for slug, title, description, main, image, alt in tests("../../"):
+            folder = f"dutchy/{lang}/{slug}"
+            title, description = t(title), t(description)
+            trail = [("Dutchy", "dutchy/"), (t("Free Dutch practice"), f"dutchy/{lang}/practice/")] + ([] if slug == "practice" else [(title, folder + "/")])
+            out[folder] = page(folder, title, description, main, [ld("WebPage" if slug == "practice" else "LearningResource", title, description, folder, lang), crumbs(*trail)], seo_tags,
+                               image=f"dutchy/img/print/{image}.jpg", alt=alt, css=("pages.css", "practice/practice.css"), cls="pg", js="practice/practice.js",
+                               alts=twins(slug), lang=lang, rtl=lang in RTL)
+    use("en")
+    if _missing:
+        raise SystemExit("site/content/dutchy/practice/i18n: not translated yet\n" + "\n".join(dict.fromkeys(_missing)))
     return out
+
+
+def twins(slug: str) -> dict:
+    return {"en": f"dutchy/{slug}", **{l: f"dutchy/{l}/{slug}" for l in LANGS}} if slug in TRANSLATED else {}
+
+
+def ld(kind, title: str, description: str, folder: str, lang: str) -> dict:
+    return {"@type": kind, "name": title, "description": description, "url": "{{SITE_URL}}/" + folder + "/", "inLanguage": lang, "isAccessibleForFree": True,
+            "publisher": {"@id": "{{SITE_URL}}/#organization"}}

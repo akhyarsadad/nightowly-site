@@ -2,7 +2,8 @@
 (function () {
   'use strict'
   var d = document, LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
-  var box = d.getElementById('test')
+  var box = d.getElementById('test'), said = d.getElementById('says')
+  var SAYS = said ? JSON.parse(said.textContent) : {}
   if (!box) return
   if (box.classList.contains('dh')) checker(box)
   else quiz(box)
@@ -14,13 +15,18 @@
     return x
   }
 
+  // A text in the page's language (practice_pages.py, SAYS), with its {names} filled in.
+  function say(text, v) {
+    return (SAYS[text] || text).replace(/\{(\w+)\}/g, function (_, k) { return v[k] })
+  }
+
   function share(button, text) {
     button.onclick = function () {
       var url = location.origin + location.pathname, word = button.textContent
       if (navigator.share) { navigator.share({ text: text, url: url }).catch(function () {}); return }
       if (!navigator.clipboard) return
       navigator.clipboard.writeText(text + ' ' + url).then(function () {
-        button.textContent = 'Copied'
+        button.textContent = say('Copied')
         setTimeout(function () { button.textContent = word }, 2000)
       }, function () {})
     }
@@ -44,9 +50,9 @@
       return a
     }
 
-    // KNM: two of the five questions of each theme, the ones not seen yet first. The level test: all, in order.
+    // KNM: two of the five questions of each theme, the ones not seen yet first. The others: all, in order.
     function pick() {
-      if (kind === 'level') return all
+      if (kind !== 'knm') return all
       var out = []
       for (var t = 0; t < 8; t++) {
         var of = shuffle(all.filter(function (q) { return q.getAttribute('data-t') === String(t) }))
@@ -68,20 +74,27 @@
           if (m) m.remove()
         })
       })
+      ;[].forEach.call(box.querySelectorAll('.said'), function (x) { x.hidden = true; x.open = false })
       run = pick(); at = 0; given = []
       res.hidden = true; bar.hidden = false
       show(focus)
     }
 
     function show(focus) {
+      var set = run[at].closest('.set'), before = box.querySelector('.set.on')
       run.forEach(function (q, i) { q.classList.toggle('on', i === at) })
+      if (before !== set) {
+        if (before) before.classList.remove('on')
+        if (set) set.classList.add('on')
+      }
       if (next) next.hidden = true
       // The level test can end early, so it names the level it is testing, not a total that may never come.
-      box.querySelector('.count').textContent = kind === 'level' ? 'Question ' + (at + 1) + ', level ' + run[at].getAttribute('data-level') : (at + 1) + ' of ' + run.length
+      box.querySelector('.count').textContent = kind === 'level' ? say('Question {n}, level {l}', { n: at + 1, l: run[at].getAttribute('data-level') }) : say('{n} of {m}', { n: at + 1, m: run.length })
       box.querySelector('.track i').style.width = (at / run.length) * 100 + '%'
       if (focus) {
         run[at].querySelector('h2').focus({ preventScroll: true })
-        var top = box.getBoundingClientRect().top
+        // The next question about the same text: that text stays where it is.
+        var top = (set && set === before ? run[at] : box).getBoundingClientRect().top
         if (top < 0) window.scrollTo(0, window.pageYOffset + top)
       }
     }
@@ -95,13 +108,16 @@
       if (kind === 'level') { if (over()) end(); else { at++; show(true) } return }
       ;[].forEach.call(q.querySelectorAll('.opt'), function (b, n) {
         b.disabled = true
-        if (n === right) { b.classList.add('right'); b.appendChild(el('span', n === i ? 'Right' : 'The right answer', 'mark')) }
-        else if (n === i) { b.classList.add('wrong'); b.appendChild(el('span', 'Your answer', 'mark')) }
+        if (n === right) { b.classList.add('right'); b.appendChild(el('span', say(n === i ? 'Right' : 'The right answer'), 'mark')) }
+        else if (n === i) { b.classList.add('wrong'); b.appendChild(el('span', say('Your answer'), 'mark')) }
       })
       q.querySelector('.why').hidden = false
+      // What was said, once every question about it is answered.
+      var set = q.closest('.set'), text = set && set.querySelector('.said')
+      if (text && !(run[at + 1] && set.contains(run[at + 1]))) text.hidden = false
       next.hidden = false
       var go = next.querySelector('button')
-      go.textContent = at === run.length - 1 ? 'See my score' : 'Next question'
+      go.textContent = say(at === run.length - 1 ? 'See my score' : 'Next question')
       go.focus({ preventScroll: true })
     }
 
@@ -114,29 +130,33 @@
 
     function end() {
       run.forEach(function (q) { q.classList.remove('on') })
+      ;[].forEach.call(box.querySelectorAll('.set.on'), function (s) { s.classList.remove('on') })
       if (next) next.hidden = true
       bar.hidden = true
-      var big = box.querySelector('.res-big'), say = box.querySelector('.res-say'), list = box.querySelector('.res-list')
+      var big = box.querySelector('.res-big'), line = box.querySelector('.res-say'), list = box.querySelector('.res-list')
       list.textContent = ''
       var wrong = run.filter(function (q, i) { return i < given.length && !given[i] })
       if (kind === 'level') {
         var n = 0
         while (n < LEVELS.length && misses(LEVELS[n]) < fail[LEVELS[n]]) n++
         var level = n ? LEVELS[n - 1] : 'A0'
-        big.textContent = n ? level : 'Start'
-        say.textContent = !n ? 'You are at the beginning, before A1. Choose "Beginner" when you open Dutchy.'
-          : n === 6 ? 'You passed every level in this test. Choose "C1" when you open Dutchy.'
-          : 'Next step: ' + LEVELS[n] + '. Choose "' + level + '" when you open Dutchy, and you start at ' + LEVELS[n] + '.'
-        share(box.querySelector('.share'), n ? 'I got ' + level + ' on this free Dutch level test. What is your level?' : 'A free Dutch level test. What is your level?')
+        big.textContent = n ? level : say('Start')
+        line.textContent = !n ? say('You are at the beginning, before A1. Choose “Beginner” when you open Dutchy.')
+          : n === 6 ? say('You passed every level in this test. Choose “C1” when you open Dutchy.')
+          : say('Next step: {next}. Choose “{l}” when you open Dutchy, and you start at {next}.', { l: level, next: LEVELS[n] })
+        share(box.querySelector('.share'), n ? say('I got {l} on this free Dutch level test. What is your level?', { l: level }) : say('A free Dutch level test. What is your level?'))
       } else {
         var ok = given.filter(Boolean).length, themes = []
-        wrong.forEach(function (q) { var t = q.getAttribute('data-en'); if (themes.indexOf(t) < 0) themes.push(t) })
+        wrong.forEach(function (q) { var t = q.getAttribute('data-en'); if (t && themes.indexOf(t) < 0) themes.push(t) })
         big.textContent = ok + '/' + run.length
-        say.textContent = themes.length ? 'Study first: ' + themes.slice(0, 3).join('; ') + '.' : 'Everything right. Well done!'
-        share(box.querySelector('.share'), 'I got ' + ok + ' of ' + run.length + ' on this free KNM practice test. Can you beat me?')
+        line.textContent = !wrong.length ? say('Everything right. Well done!') : themes.length ? say('Study first: {themes}.', { themes: themes.slice(0, 3).join('; ') })
+          : say(ok / run.length >= 0.8 ? 'This is strong A2 work. Keep the other parts of the exam going too.'
+            : ok / run.length >= 0.55 ? 'Nearly there. Look at what went wrong, and practise a little every day.'
+            : 'A2 is still hard for you. That is fine: start with the easier lessons and come back.')
+        share(box.querySelector('.share'), say('I got {n} of {m} on this free Dutch practice test. Can you beat me?', { n: ok, m: run.length }))
       }
       if (wrong.length) {
-        list.appendChild(el('h3', 'What went wrong'))
+        list.appendChild(el('h3', say('What went wrong')))
         var ul = el('ul')
         wrong.forEach(function (q) {
           var li = el('li'), a = el('b', q.querySelectorAll('.opt')[+q.getAttribute('data-a')].firstChild.textContent), s = el('small', q.querySelector('h2').textContent.replace('…', ' … '))
