@@ -70,6 +70,8 @@ Rules for every session in this repository.
   `site/practice_pages.py`, played by `site/dutchy/games/games.js`. A word is alive and refuses a wrong answer (the owner: "if the word doesn't want to be kick then wrong"). The questions:
   `site/content/dutchy/practice/games.json`; a kicked sentence never has a part with a preposition that may also stay behind the verb ("omdat zij werkt in Utrecht" is Dutch too). The scoreboard is the
   app's Worker (`worker/src/scores.ts`); the owner hides a name on `/v1/board/admin`. Ten more ideas are drawn on the trial page of that day.
+- Never blunt (the owner, 2 Jan 2027: "stop this bluntness moving forward"): every text a visitor reads is warm and kind, says what is in it for them and puts worries to rest, with true
+  facts only. That goes for small print, errors and buttons too ("No, thanks", not "No").
 - The look: three inks (orange #e25c33, yellow #f8b829, Delft blue #2042a4) on cream #f8ecd4, printed with dots and grain;
   big flat areas; no gradients, no numbered circles, no thin line icons in pale circles. **Owly is never printed or
   redrawn.** `node tools/print/bake.cjs` prints the drawings of `tools/print/art.cjs` into `site/dutchy/img/print/`;

@@ -1,6 +1,6 @@
 # Privacyverklaring
 
-*Laatst bijgewerkt: 1 januari 2027*
+*Laatst bijgewerkt: 2 januari 2027*
 
 ## De korte versie
 
@@ -187,17 +187,17 @@ Hoe lang: tot je ons vraagt hem weg te halen, of tot je een jaar niet hebt gespe
 
 Dit gaat over de pagina’s van Dutchy op nightowly.dev. Het staat los van de app.
 
-Alleen als je ja zegt in de balk onderaan de pagina, tellen we bezoeken met Google Analytics. Daarvoor, en na een nee, wordt er niets van Google geladen en geen cookie geplaatst.
+We willen graag weten welke pagina’s mensen helpen, zodat we ze beter kunnen maken. Daarom vragen we in de balk onderaan de pagina of je mee wilt doen met Google Analytics. Dat mag je helemaal zelf weten: met een nee werkt de website precies hetzelfde. Er wordt niets van Google geladen en geen cookie geplaatst totdat je ja zegt.
 
-Wat Google Analytics dan krijgt: welke pagina’s van Dutchy je opent en wanneer, hoe ver je scrolt, van welke pagina of website je kwam, het soort apparaat, de browser en de taal, je land en stad, en of je op een knop naar een store, een betaalpagina of de nieuwsbrief drukt. Nooit wat je typt, zoals je e-mailadres, en nooit je naam of een cadeaucode; op de pagina die een cadeaucode toont, staat helemaal geen Google Analytics.
+Zeg je ja, dan krijgt Google Analytics dit: welke pagina’s van Dutchy je opent en wanneer, hoe ver je scrolt, van welke pagina of website je kwam, het soort apparaat, de browser en de taal, je land en stad, en of je op een knop naar een store, een betaalpagina of de nieuwsbrief drukt. Je naam, je e-mailadres en al het andere dat je typt, blijven erbuiten. Op de pagina die een cadeaucode toont, staat helemaal geen Google Analytics, dus je code blijft tussen jou en ons.
 
-De cookies: `_ga` en een waarvan de naam begint met `_ga_`. Er staat een willekeurig nummer in dat je browser bij een volgend bezoek herkent, hooguit twee jaar lang (sommige browsers wissen ze eerder).
+Er zijn twee cookies: `_ga` en een waarvan de naam begint met `_ga_`. Er staat een willekeurig nummer in, zodat je browser bij een volgend bezoek wordt herkend, hooguit twee jaar lang (sommige browsers wissen ze eerder).
 
 Wie het verwerkt: **Google** (Google Ireland Limited, Ierland; Google kan gegevens in de Verenigde Staten verwerken), als onze verwerker. Google zegt dat het het IP-adres van bezoekers uit de EU alleen gebruikt om een grove locatie te bepalen en het niet bewaart. De advertentiefuncties hebben we uitgezet. Meer bij Google: https://support.google.com/analytics/answer/12017362
 
 Hoe lang: gegevens over losse bezoeken blijven hooguit 14 maanden bewaard; daarna zijn er alleen nog totalen.
 
-Waarom, en op welke grondslag (AVG): om te zien welke pagina’s mensen helpen, met jouw toestemming (artikel 6 lid 1 onder a, en artikel 11.7a van de Telecommunicatiewet). Je trekt die net zo makkelijk in als je haar gaf: druk op Cookies onderaan een pagina van Dutchy en kies Nee. De cookies worden dan verwijderd en er wordt niets meer verstuurd. Je antwoord zelf blijft in je browser staan, zodat we het niet opnieuw vragen.
+Waarom, en op welke grondslag (AVG): om te zien welke pagina’s mensen helpen, met jouw toestemming (artikel 6 lid 1 onder a, en artikel 11.7a van de Telecommunicatiewet). Bedenk je je? Dat is prima, en net zo makkelijk als ja zeggen: druk op Cookies onderaan een pagina van Dutchy en kies ‘Nee, bedankt’. We verwijderen de cookies dan en sturen niets meer. Je browser onthoudt je antwoord, zodat we het je niet opnieuw hoeven te vragen.
 
 <!--end-->## Cookies en tracking
 
